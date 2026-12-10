@@ -1,7 +1,7 @@
 const crypto = require('node:crypto');
 
 let getConnectorStatus = () => ({ ok: true, mode: 'vercel' });
-for (const candidate of ['../server/connector', '../connector']) {
+for (const candidate of ['../connector', '../server/connector']) {
   try {
     const mod = require(candidate);
     if (mod && typeof mod.getConnectorStatus === 'function') {
@@ -195,10 +195,11 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const urlPath = new URL(req.url, `https://${req.headers.host || 'localhost'}`).pathname;
+  const rawPath = new URL(req.url, `https://${req.headers.host || 'localhost'}`).pathname;
+  const routePath = rawPath.replace(/^\/api(?=\/|$)/, '') || '/';
   const clientKey = getClientKey(req);
 
-  if (req.method === 'GET' && urlPath === '/api/challenge') {
+  if (req.method === 'GET' && routePath === '/challenge') {
     const limit = checkRateLimit(clientKey);
     if (!limit.allowed) {
       return sendJson(res, 429, { ok: false, retryAfterSec: limit.retryAfterSec, reason: limit.reason });
@@ -214,11 +215,15 @@ module.exports = async (req, res) => {
     });
   }
 
-  if (req.method === 'GET' && urlPath === '/api/connector/status') {
-    return sendJson(res, 200, getConnectorStatus());
+  if (req.method === 'GET' && routePath === '/connector/status') {
+    try {
+      return sendJson(res, 200, getConnectorStatus());
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, reason: err.message || 'Помилка статусу коннектора.' });
+    }
   }
 
-  if (req.method === 'POST' && urlPath === '/api/verify-human') {
+  if (req.method === 'POST' && routePath === '/verify-human') {
     const limit = checkRateLimit(clientKey);
     if (!limit.allowed) {
       return sendJson(res, 429, { ok: false, retryAfterSec: limit.retryAfterSec, reason: limit.reason });
@@ -267,7 +272,7 @@ module.exports = async (req, res) => {
     }
   }
 
-  if (req.method === 'POST' && urlPath === '/api/verify-token') {
+  if (req.method === 'POST' && routePath === '/verify-token') {
     try {
       const body = await parseJsonBody(req);
       const result = verifySignedToken(body?.token);
@@ -278,5 +283,5 @@ module.exports = async (req, res) => {
     }
   }
 
-  sendJson(res, 404, { ok: false, reason: 'Не знайдено.' });
+  sendJson(res, 404, { ok: false, reason: `Не знайдено: ${rawPath}` });
 };
