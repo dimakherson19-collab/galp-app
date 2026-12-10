@@ -1960,7 +1960,7 @@
         });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data?.ok) {
-          return { ok: false, reason: data?.reason || 'Помилка перевірки.' };
+          return { ok: false, reason: data?.reason || `Помилка перевірки (HTTP ${res.status})` };
         }
         return data;
       } catch {
