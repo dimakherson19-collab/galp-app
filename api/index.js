@@ -1,6 +1,6 @@
 const crypto = require('node:crypto');
 
-let getConnectorStatus = () => ({ ok: true, mode: 'vercel' });
+let getConnectorStatus = () => ({ ok: true, mode: 'vercel', status: 'online' });
 for (const candidate of ['../connector', '../server/connector']) {
   try {
     const mod = require(candidate);
@@ -195,11 +195,10 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const rawPath = new URL(req.url, `https://${req.headers.host || 'localhost'}`).pathname;
-  const routePath = rawPath.replace(/^\/api(?=\/|$)/, '') || '/';
+  const fullUrl = String(req.url || '');
   const clientKey = getClientKey(req);
 
-  if (req.method === 'GET' && routePath === '/challenge') {
+  if (req.method === 'GET' && fullUrl.includes('/challenge')) {
     const limit = checkRateLimit(clientKey);
     if (!limit.allowed) {
       return sendJson(res, 429, { ok: false, retryAfterSec: limit.retryAfterSec, reason: limit.reason });
@@ -215,7 +214,7 @@ module.exports = async (req, res) => {
     });
   }
 
-  if (req.method === 'GET' && routePath === '/connector/status') {
+  if (req.method === 'GET' && fullUrl.includes('/connector/status')) {
     try {
       return sendJson(res, 200, getConnectorStatus());
     } catch (err) {
@@ -223,7 +222,7 @@ module.exports = async (req, res) => {
     }
   }
 
-  if (req.method === 'POST' && routePath === '/verify-human') {
+  if (req.method === 'POST' && fullUrl.includes('/verify-human')) {
     const limit = checkRateLimit(clientKey);
     if (!limit.allowed) {
       return sendJson(res, 429, { ok: false, retryAfterSec: limit.retryAfterSec, reason: limit.reason });
@@ -272,7 +271,7 @@ module.exports = async (req, res) => {
     }
   }
 
-  if (req.method === 'POST' && routePath === '/verify-token') {
+  if (req.method === 'POST' && fullUrl.includes('/verify-token')) {
     try {
       const body = await parseJsonBody(req);
       const result = verifySignedToken(body?.token);
@@ -283,5 +282,5 @@ module.exports = async (req, res) => {
     }
   }
 
-  sendJson(res, 404, { ok: false, reason: `Не знайдено: ${rawPath}` });
+  sendJson(res, 404, { ok: false, reason: 'Не знайдено: ' + fullUrl });
 };
