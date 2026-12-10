@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d16" />
+  <title>GALP v0.5.7 — galpOS 0.6.7</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: #090d16;
+      color: #f3f4f6;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .os-brand {
+      display: inline-flex;
+      align-items: baseline;
+      font-weight: 700;
+    }
+
+    .os-galp {
+      color: #22c55e;
+    }
+
+    .os-letters {
+      color: #3b82f6;
+    }
+
+    .boot-corner-controls {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    body.main-open .boot-corner-controls {
+      display: none;
+    }
+
+    .corner-btn-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .corner-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid #374151;
+      background: rgba(17, 24, 39, 0.92);
+      color: #f3f4f6;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+
+    .corner-icon-btn:hover {
+      border-color: #22c55e;
+      background: #182234;
+      transform: translateY(-1px);
+    }
+
+    .skip-os-btn {
+      display: none;
+      border-color: rgba(59, 130, 246, 0.55);
+      color: #60a5fa;
+    }
+
+    .skip-os-btn.visible {
+      display: inline-flex;
+    }
+
+    .skip-os-btn:hover {
+      border-color: #3b82f6;
+      color: #93c5fd;
+    }
+
+    .corner-tooltip {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      background: #111827;
+      color: #f3f4f6;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      pointer-events: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      z-index: 220;
+    }
+
+    .corner-btn-wrap:hover .corner-tooltip,
+    .corner-icon-btn:focus-visible + .corner-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .cmd-monitor-panel {
+      display: none;
+      position: fixed;
+      top: 66px;
+      left: 16px;
+      width: min(460px, calc(100vw - 32px));
+      max-height: 340px;
+      background: #0f1623;
+      border: 1px solid #2b3648;
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7);
+      z-index: 210;
+      flex-direction: column;
+    }
+
+    .cmd-monitor-panel.open {
+      display: flex;
+    }
+
+    body.main-open .cmd-monitor-panel {
+      display: none !important;
+    }
+
+    .cmd-monitor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #151f30;
+      border-bottom: 1px solid #243044;
+      border-radius: 12px 12px 0 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .cmd-close-btn {
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .cmd-close-btn:hover {
+      color: #ffffff;
+    }
+
+    .antibot-mode-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: #121b2b;
+      border-bottom: 1px solid #243044;
+      flex-wrap: wrap;
+    }
+
+    .antibot-mode-bar.visible {
+      display: flex;
+    }
+
+    .mode-switch-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid #374151;
+      background: #182234;
+      color: #e5e7eb;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-switch-btn:hover {
+      border-color: #3b82f6;
+    }
+
+    .mode-switch-btn.active {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: #4ade80;
+      color: #4ade80;
+    }
+
+    .cmd-monitor-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.8rem;
+      text-align: left;
+    }
+
+    .cmd-line {
+      line-height: 1.45;
+      color: #cbd5e1;
+      word-break: break-word;
+    }
+
+    .cmd-line.active-cmd {
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .cmd-line.done-cmd {
+      color: #94a3b8;
+    }
+
+    .cmd-line.warn-cmd {
+      color: #facc15;
+    }
+
+    .boot-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 100vh;
+      width: 100%;
+      padding: 72px 16px 90px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .boot-screen.active {
+      display: flex;
+    }
+
+    .boot-box {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .studio-brand {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      color: #ffffff;
+    }
+
+    .studio-word-main {
+      font-size: clamp(3.2rem, 11vw, 5.2rem);
+      font-weight: 800;
+      letter-spacing: 3px;
+      line-height: 1;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .studio-divider {
+      width: 100%;
+      height: 4px;
+      background-color: #ffffff;
+      margin: 12px 0 10px;
+      border-radius: 1px;
+    }
+
+    .studio-word-sub {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(4px, 1.2vw, 8px);
+      font-size: clamp(0.95rem, 3vw, 1.35rem);
+      font-weight: 600;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: #f3f4f6;
+      min-height: 1.5em;
+      overflow: visible;
+    }
+
+    .drop-letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(-48px) scale(1.12);
+      animation: letterDrop 0.45s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+    }
+
+    .drop-letter:nth-child(1) { animation-delay: 0.25s; }
+    .drop-letter:nth-child(2) { animation-delay: 0.43s; }
+    .drop-letter:nth-child(3) { animation-delay: 0.61s; }
+    .drop-letter:nth-child(4) { animation-delay: 0.79s; }
+    .drop-letter:nth-child(5) { animation-delay: 0.97s; }
+    .drop-letter:nth-child(6) { animation-delay: 1.15s; }
+
+    @keyframes letterDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-48px) scale(1.12);
+      }
+      72% {
+        opacity: 1;
+        transform: translateY(4px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .status-text {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #e5e7eb;
+    }
+
+    .progress-wrapper {
+      width: 100%;
+      background-color: #1f2937;
+      border-radius: 10px;
+      height: 16px;
+      overflow: hidden;
+      border: 1px solid #374151;
+      box-shadow: 0 0 15px rgba(34, 197, 94, 0.15);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, #22c55e, #4ade80);
+      transition: width 0.1s linear;
+    }
+
+    .percent-text {
+      margin-top: 10px;
+      font-size: 1.05rem;
+      font-family: monospace;
+      color: #4ade80;
+      font-weight: bold;
+    }
+
+    .circle-spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(59, 130, 246, 0.2);
+      border-top-color: #22c55e;
+      border-right-color: #3b82f6;
+      border-radius: 50%;
+      animation: spinCircle 0.85s linear infinite;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
+      flex-shrink: 0;
+    }
+
+    @keyframes spinCircle {
+      to { transform: rotate(360deg); }
+    }
+
+    .antibot-card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      padding: 26px 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      width: 100%;
+    }
+
+    .connector-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .connector-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f3f4f6;
+      line-height: 1.35;
+    }
+
+    .connector-probe-status {
+      margin-top: 10px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #93c5fd;
+      text-align: left;
+    }
+
+    .inline-info-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 12px;
+      background: #162033;
+      border: 1px solid #26344d;
+      text-align: left;
+      max-width: 100%;
+    }
+
+    .connector-info-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #162033;
+      border: 1px solid #26344d;
+      text-align: left;
+    }
+
+    .connector-info-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid #60a5fa;
+      color: #60a5fa;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .connector-info-text {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .connector-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .connector-next-btn {
+      width: 52px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid #4ade80;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #090d16;
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.28);
+      transition: transform 0.14s ease, filter 0.15s ease;
+    }
+
+    .connector-next-btn:hover {
+      transform: translateX(2px);
+      filter: brightness(1.08);
+    }
+
+    .connector-next-btn:active {
+      transform: scale(0.97);
+    }
+
+    .antibot-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .antibot-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #f3f4f6;
+      text-align: left;
+    }
+
+    .square-check-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 2px solid #4ade80;
+      background: #131c2e;
+      color: #090d16;
+      font-size: 1.2rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.35);
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .square-check-btn:hover:not(:disabled) {
+      transform: scale(1.05);
+    }
+
+    .square-check-btn.checked {
+      background: #22c55e;
+      border-color: #4ade80;
+      color: #090d16;
+    }
+
+    .square-check-btn:disabled {
+      cursor: default;
+    }
+
+    .antibot-wait-row {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #93c5fd;
+    }
+
+    .antibot-wait-row.active {
+      display: flex;
+    }
+
+    .extra-check-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid #1f2937;
+      width: 100%;
+    }
+
+    .extra-check-box.active {
+      display: flex;
+    }
+
+    .extra-check-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f3f4f6;
+    }
+
+    .dial-wrapper {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dial-svg {
+      width: 156px;
+      height: 156px;
+      transform: rotate(-90deg);
+    }
+
+    .dial-center-label {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .dial-segments-count {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #4ade80;
+      line-height: 1.1;
+    }
+
+    .dial-sec-sub {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .hold-trigger-btn {
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: 1px solid #38bdf8;
+      background: linear-gradient(135deg, #0284c7, #16a34a);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .hold-trigger-btn:active,
+    .hold-trigger-btn.holding {
+      transform: scale(0.97);
+      filter: brightness(1.12);
+    }
+
+    .antibot-error-msg {
+      display: none;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #f87171;
+    }
+
+    .antibot-error-msg.active {
+      display: block;
+    }
+
+    .launch-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .launch-row .status-text {
+      margin-bottom: 0;
+      font-size: 1.65rem;
+    }
+
+    #screen-main {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      flex-direction: column;
+      background: #090d16;
+    }
+
+    #screen-main.active {
+      display: flex;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 22px;
+      background: #111827;
+      border-bottom: 1px solid #1f2937;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-toggle {
+      background: #182234;
+      color: #f3f4f6;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover {
+      border-color: #3b82f6;
+    }
+
+    .brand-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .brand-powered-small {
+      font-size: 0.7rem;
+      letter-spacing: 0.8px;
+      color: #9ca3af;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+
+    .brand-title-big {
+      font-size: 1.68rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .version-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #e5e7eb;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 90;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 285px;
+      height: 100vh;
+      background: #111827;
+      border-right: 1px solid #1f2937;
+      z-index: 100;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: left 0.22s ease;
+      overflow-y: auto;
+    }
+
+    .side-drawer.open {
+      left: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .close-drawer {
+      background: transparent;
+      color: #9ca3af;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .close-drawer:hover {
+      color: #ffffff;
+    }
+
+    .drawer-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #e5e7eb;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .drawer-item:hover {
+      background: #182234;
+    }
+
+    .drawer-item.active {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    .wip-tag {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .full-content {
+      flex: 1;
+      width: 100%;
+      padding: 28px 24px;
+    }
+
+    .section-panel {
+      display: none;
+      width: 100%;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .hero-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 28px;
+      width: 100%;
+    }
+
+    .hero-text {
+      flex: 1 1 380px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .hero-message {
+      color: #d1d5db;
+      font-size: 1.02rem;
+      line-height: 1.65;
+    }
+
+    .plus-emblem-box {
+      width: 185px;
+      height: 225px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #2a3446;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .plus-emblem-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .home-blocks-stack {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .home-info-block {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 24px 28px;
+      width: 100%;
+    }
+
+    .jump-banner-text {
+      font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: #f3f4f6;
+    }
+
+    .jump-here-btn {
+      display: inline;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #60a5fa;
+      font: inherit;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .jump-here-btn:hover {
+      color: #93c5fd;
+    }
+
+    .block-heading {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .block-copy {
+      color: #d1d5db;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .block-copy + .block-copy {
+      margin-top: 12px;
+    }
+
+    .archive-link {
+      color: #60a5fa;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      word-break: break-word;
+    }
+
+    .archive-link:hover {
+      color: #93c5fd;
+    }
+
+    .articles-section {
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    .articles-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #e5e7eb;
+      margin-bottom: 14px;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    .article-card-btn {
+      text-align: left;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 18px;
+      color: #f3f4f6;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .article-card-btn:hover {
+      border-color: #22c55e;
+      transform: translateY(-2px);
+    }
+
+    .article-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .article-card-desc {
+      font-size: 0.86rem;
+      color: #9ca3af;
+      line-height: 1.45;
+    }
+
+    .article-view-box {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 28px;
+      width: 100%;
+      color: #e5e7eb;
+    }
+
+    .article-view-title {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .article-view-body p {
+      color: #d1d5db;
+      font-size: 1rem;
+      line-height: 1.68;
+      margin-bottom: 14px;
+    }
+
+    .article-view-body h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 18px 0 10px;
+    }
+
+    .article-view-body ul {
+      padding-left: 22px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #d1d5db;
+      line-height: 1.6;
+    }
+
+    .c-red { color: #f87171; font-weight: 700; }
+    .c-green { color: #4ade80; font-weight: 700; }
+    .c-yellow { color: #facc15; font-weight: 700; }
+
+    .btn-back-home {
+      margin-top: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid #374151;
+      background: #182234;
+      color: #f3f4f6;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-back-home:hover {
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+
+    .site-bottom-footer {
+      width: 100%;
+      padding: 18px 24px 22px;
+      background: #111827;
+      border-top: 1px solid #1f2937;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #9ca3af;
+      line-height: 1.5;
+    }
+
+    .bot-trap-form {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .footer-os {
+      position: fixed;
+      bottom: 34px;
+      left: 0;
+      width: 100%;
+      z-index: 9999;
+      text-align: center;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      color: #9ca3af;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    body.main-open .footer-os {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="boot-corner-controls" class="boot-corner-controls">
+    <div class="corner-btn-wrap">
+      <button
+        id="btn-cmd-monitor"
+        class="corner-icon-btn"
+        type="button"
+        aria-label="Монітор команд"
+        aria-expanded="false"
+      >☰</button>
+      <div class="corner-tooltip">Монітор команд</div>
+    </div>
+
+    <div class="corner-btn-wrap">
+      <button
+        id="btn-skip-galpos"
+        class="corner-icon-btn skip-os-btn"
+        type="button"
+        aria-label="Пропустити встановлення galpOS (тільки на Бета)"
+      >→</button>
+      <div class="corner-tooltip">Пропустити встановлення galpOS (тільки на Бета)</div>
+    </div>
+  </div>
+
+  <div id="cmd-monitor-panel" class="cmd-monitor-panel" aria-label="Монітор команд">
+    <div class="cmd-monitor-header">
+      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.7</span>
+      <button id="btn-close-monitor" class="cmd-close-btn" type="button" aria-label="Закрити монітор команд">✕</button>
+    </div>
+    <div id="antibot-mode-bar" class="antibot-mode-bar">
+      <button id="btn-mode-part-1" class="mode-switch-btn active" type="button">1-ша частина</button>
+      <button id="btn-mode-part-2" class="mode-switch-btn" type="button">2-га частина (0.5)</button>
+    </div>
+    <div id="cmd-monitor-body" class="cmd-monitor-body">
+      <div class="cmd-line">Очікування запуску команд...</div>
+    </div>
+  </div>
+
+  <!-- 1. ГАЛП + полоска + падаючі літери STUDIO -->
+  <div id="screen-studio" class="boot-screen active">
+    <div class="boot-box">
+      <div class="studio-brand" aria-label="ГАЛП STUDIO">
+        <div class="studio-word-main">ГАЛП</div>
+        <div class="studio-divider"></div>
+        <div class="studio-word-sub">
+          <span class="drop-letter">S</span>
+          <span class="drop-letter">T</span>
+          <span class="drop-letter">U</span>
+          <span class="drop-letter">D</span>
+          <span class="drop-letter">I</span>
+          <span class="drop-letter">O</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2–5. Екрани прогрес-бару -->
+  <div id="screen-progress" class="boot-screen">
+    <div class="boot-box">
+      <div id="progress-title" class="status-text">
+        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.7
+      </div>
+      <div class="progress-wrapper">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+      <div id="progress-percent" class="percent-text">0%</div>
+    </div>
+  </div>
+
+  <!-- 6. Перевірка з'єднання з сервером galpConnectorSystem 1.0 -->
+  <div id="screen-connector" class="boot-screen">
+    <div class="boot-box">
+      <div class="antibot-card">
+        <div class="connector-header-row">
+          <div class="connector-title">Перевірка з'єднання з сервером galpConnectorSystem 1.0</div>
+          <div class="circle-spinner" aria-hidden="true"></div>
+        </div>
+
+        <div id="connector-probe-status" class="connector-probe-status">
+          Статус: сервер не відповів
+        </div>
+
+        <div class="connector-info-box">
+          <span class="connector-info-badge" aria-hidden="true">i</span>
+          <div class="connector-info-text">
+            Сервер знаходиться в розробці, натисніть на стрілочку нище щоб перейти далі
+          </div>
+        </div>
+
+        <div class="connector-actions">
+          <button
+            id="btn-connector-next"
+            class="connector-next-btn"
+            type="button"
+            aria-label="Перейти далі"
+          >→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Вікно galpAntiBot 3.0 -->
+  <div id="screen-human" class="boot-screen">
+    <div class="boot-box">
+      <div class="antibot-card">
+        <div class="antibot-top-row">
+          <div class="antibot-title">Перевірка на бота galpAntiBot 3.0</div>
+          <button
+            id="btn-square-check"
+            class="square-check-btn"
+            type="button"
+            aria-label="Перевірка на бота galpAntiBot 3.0"
+          ></button>
+        </div>
+
+        <div id="antibot-wait-row" class="antibot-wait-row">
+          <div class="circle-spinner"></div>
+          <span>Очікування відповіді від сервера...</span>
+        </div>
+
+        <div id="extra-check-box" class="extra-check-box">
+          <div class="extra-check-heading">Додаткова перевірка galpAntiBot 3.0</div>
+
+          <div class="dial-wrapper">
+            <svg class="dial-svg" viewBox="0 0 140 140" aria-hidden="true">
+              <circle class="dial-seg" cx="70" cy="70" r="54" fill="none" stroke="#1f2937" stroke-width="12" stroke-dasharray="54 13.86" stroke-dashoffset="0" />
+              <circle class="dial-seg" cx="70" cy="70" r="54" fill="none" stroke="#1f2937" stroke-width="12" stroke-dasharray="54 13.86" stroke-dashoffset="-67.86" />
+              <circle class="dial-seg" cx="70" cy="70" r="54" fill="none" stroke="#1f2937" stroke-width="12" stroke-dasharray="54 13.86" stroke-dashoffset="-135.72" />
+              <circle class="dial-seg" cx="70" cy="70" r="54" fill="none" stroke="#1f2937" stroke-width="12" stroke-dasharray="54 13.86" stroke-dashoffset="-203.58" />
+              <circle class="dial-seg" cx="70" cy="70" r="54" fill="none" stroke="#1f2937" stroke-width="12" stroke-dasharray="54 13.86" stroke-dashoffset="-271.44" />
+            </svg>
+            <div class="dial-center-label">
+              <div id="dial-segments-text" class="dial-segments-count">0 / 5</div>
+              <div id="dial-timer-text" class="dial-sec-sub">5.0 с</div>
+            </div>
+          </div>
+
+          <button id="btn-hold-5s" class="hold-trigger-btn" type="button">
+            Утримуйте 5 сек
+          </button>
+        </div>
+
+        <div id="antibot-error-msg" class="antibot-error-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Прихована форма-пастка (honeypot) -->
+  <form id="bot-honeypot-form" class="bot-trap-form" aria-hidden="true" tabindex="-1">
+    <label for="bot-trap-name">Bot Name</label>
+    <input id="bot-trap-name" name="bot_name" type="text" tabindex="-1" autocomplete="off" />
+    <label for="bot-trap-code">Bot Code</label>
+    <input id="bot-trap-code" name="bot_code" type="text" tabindex="-1" autocomplete="off" />
+    <label for="bot-trap-extra">Bot Extra</label>
+    <input id="bot-trap-extra" name="bot_extra" type="text" tabindex="-1" autocomplete="off" />
+    <button id="bot-trap-submit" type="submit" tabindex="-1">Submit</button>
+  </form>
+
+  <!-- 8. Запуск додатку GALP -->
+  <div id="screen-galp-app" class="boot-screen">
+    <div class="boot-box">
+      <div class="launch-row">
+        <div class="status-text">Запуск додатку GALP</div>
+        <div class="circle-spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+  <aside id="side-drawer" class="side-drawer" aria-label="Бічне меню">
+    <div class="drawer-header">
+      <span style="font-weight: 700; color: #ffffff;">Навігація GALP</span>
+      <button id="close-drawer" class="close-drawer" type="button" aria-label="Закрити меню">✕</button>
+    </div>
+    <button type="button" class="drawer-item active" data-tab="home">
+      <span>Головна сторінка</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="lvl-0-1">
+      <span>Рівень 0.1</span>
+      <span class="wip-tag">Клас небезпеки: 4</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="lvl-37">
+      <span>Рівень 37</span>
+      <span class="wip-tag">Клас небезпеки: 1</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="lvl-hub">
+      <span>Рівень Хаб</span>
+      <span class="wip-tag">Клас небезпеки: -1</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="lvl-end-num">
+      <span>Рівень 9223372036854775999</span>
+      <span class="wip-tag">Клас небезпеки: 4</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="lvl-run">
+      <span>Рівень !</span>
+      <span class="wip-tag">Клас небезпеки: +5</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="lvl-fun">
+      <span>Рівень Веселощі</span>
+      <span class="wip-tag">Клас небезпеки: 5</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="lvl-fun-plus">
+      <span>Рівень Веселощі+</span>
+      <span class="wip-tag">Клас небезпеки: +5</span>
+    </button>
+  </aside>
+
+  <div id="screen-main">
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="open-drawer" class="menu-toggle" type="button" aria-label="Відкрити меню">☰</button>
+        <div class="brand-side">
+          <div class="brand-powered-small">
+            Powered by <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>
+          </div>
+          <div class="brand-title-big">GALP</div>
+        </div>
+      </div>
+
+      <div class="version-badge">
+        GALP v0.5.7 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.7 (Бета)
+      </div>
+    </header>
+
+    <main class="full-content">
+      <div id="tab-home" class="section-panel active">
+        <div class="hero-layout">
+          <div class="hero-text">
+            <h1 class="hero-title">Глобальний Архів Лімінальних Просторів</h1>
+            <p id="beta-message" class="hero-message">
+              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.7 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
+            </p>
+          </div>
+
+          <div class="plus-emblem-box" aria-label="Емблема з плюсом">
+            <svg viewBox="0 0 185 225" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="92.5" height="225" fill="#f7c600" />
+              <rect x="92.5" y="0" width="92.5" height="82" fill="#b9e63b" />
+              <rect x="92.5" y="82" width="92.5" height="72" fill="#f43f8e" />
+              <rect x="92.5" y="154" width="92.5" height="71" fill="#47515a" />
+              <circle cx="92.5" cy="112.5" r="54" fill="none" stroke="#090a0c" stroke-width="8" />
+              <rect x="88.5" y="86.5" width="8" height="52" fill="#090a0c" />
+              <rect x="66.5" y="108.5" width="52" height="8" fill="#090a0c" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="home-blocks-stack">
+          <div class="home-info-block">
+            <p class="jump-banner-text">
+              Щоб перейти до основної частини інформації натисніть
+              <button type="button" id="btn-jump-articles" class="jump-here-btn">СЮДИ</button>
+            </p>
+          </div>
+
+          <div class="home-info-block">
+            <h2 class="block-heading">Вітаємо в Архіві!</h2>
+            <p class="block-copy">
+              Вітаємо! Ми перший додаток, та сайт який розповідає про Бекрумс, Дрімкор, Вейркор, Травмакор.
+            </p>
+            <div class="inline-info-box">
+              <span class="connector-info-badge" aria-hidden="true">i</span>
+              <span class="connector-info-text">
+                Ми розповідаємо про лімінальні простори як реальні, фізичні місця, ми не використовуємо це як маркетинг або введеня в оману
+              </span>
+            </div>
+            <p class="block-copy">
+              Деяка наша інформація або зображеня захищені авторським правом (©), цю інформацію не можна брати без вказування посилання на наш сайт (
+              <a
+                class="archive-link"
+                href="https://sites.google.com/view/global-backrooms-archive/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >https://sites.google.com/view/global-backrooms-archive/</a>
+              )
+            </p>
+          </div>
+
+          <div class="home-info-block">
+            <h2 class="block-heading">Наше програмне забезпечення</h2>
+            <p class="block-copy">
+              Тепер в нас є своє програмне забезпечення для нашого додатку:
+              <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>!
+              Воно знаходиться у активній розробці та в фазі покращення.
+            </p>
+          </div>
+        </div>
+
+        <section id="main-articles-section" class="articles-section" aria-label="Статті та розділи архіву">
+          <div class="articles-heading">Розділи та статті архіву</div>
+          <div class="articles-grid">
+            <button type="button" class="article-card-btn" data-tab="lvl-0-1">
+              <span class="article-card-title">Рівень 0.1</span>
+              <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Є</span>
+            </button>
+            <button type="button" class="article-card-btn" data-tab="lvl-37">
+              <span class="article-card-title">Рівень 37</span>
+              <span class="article-card-desc">Клас небезпеки: 1 • Мигдальна вода: Є (дуже рідко)</span>
+            </button>
+            <button type="button" class="article-card-btn" data-tab="lvl-hub">
+              <span class="article-card-title">Рівень Хаб</span>
+              <span class="article-card-desc">Клас небезпеки: -1 • Мигдальна вода: Є</span>
+            </button>
+            <button type="button" class="article-card-btn" data-tab="lvl-end-num">
+              <span class="article-card-title">Рівень 9223372036854775999</span>
+              <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Немає</span>
+            </button>
+            <button type="button" class="article-card-btn" data-tab="lvl-run">
+              <span class="article-card-title">Рівень !</span>
+              <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є</span>
+            </button>
+            <button type="button" class="article-card-btn" data-tab="lvl-fun">
+              <span class="article-card-title">Рівень Веселощі</span>
+              <span class="article-card-desc">Клас небезпеки: 5 • Мигдальна вода: Є</span>
+            </button>
+            <button type="button" class="article-card-btn" data-tab="lvl-fun-plus">
+              <span class="article-card-title">Рівень Веселощі+</span>
+              <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div id="tab-lvl-0-1" class="section-panel">
+        <div class="article-view-box">
+          <h2 class="article-view-title">Рівень 0.1</h2>
+          <div class="article-view-body">
+            <p>
+              Рівень <span class="c-yellow">0.1</span> — небезпечний підрівень, між рівнями 0 та 1. Увесь простір має жовто-оранжевий відтінок, порвані шпалери та брудний килим. Чим далі ви просуваєтеся, тим сильніше рівень здається зруйнованим.
+            </p>
+            <p>
+              Кожні 4 години всі лампи гаснуть, і в темряві з’являються сутності. Більшість із сутностей досі не вивчена. Щоб покинути рівень, потрібно знайти скляні двері — вони ведуть на рівень <span class="c-yellow">1.1</span>.
+            </p>
+            <p>
+              Клас небезпеки: <span class="c-red">4</span><br />
+              Мигдальна вода: <span class="c-green">Є</span>
+            </p>
+            <h3>Виходи:</h3>
+            <ul>
+              <li>Щоб потрапити на рівень <span class="c-yellow">1</span>, потрібно шукати «неправильні» стіни, підлогу.</li>
+              <li>Щоб повернутися на рівень <span class="c-yellow">0</span>, потрібно знайти місце, де лампи та стіни стають жовтими, і рухатися в цьому напрямку.</li>
+              <li>У рідкісних випадках можна потрапити на рівень <span class="c-yellow">Хаб</span>. Для цього потрібно знайти місце, де шпалери стають сірими або з’являються подвійні металеві двері.</li>
+              <li>Якщо ви побачите двері з написом EXIT, не заходьте в них. Це пастка, яка веде на рівень <span class="c-red">Кінець</span>, звідки майже неможливо вибратися.</li>
+              <li>Щоб потрапити на рівень <span class="c-yellow">2</span>, потрібно знайти місце, де килим стає мокрим, а зі стелі капає гаряча вода. Після цього йдіть на звук пари.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+        </div>
+      </div>
+
+      <div id="tab-lvl-37" class="section-panel">
+        <div class="article-view-box">
+          <h2 class="article-view-title">Рівень 37</h2>
+          <div class="article-view-body">
+            <p>
+              Рівень 37 — це величезний комплекс взаємопов'язаних кімнат, коридорів та залів, що повністю заповнені теплою водою. Усе навколо — стіни, підлога, колони — вкрите білою керамічною плиткою. Але пити цю воду дуже не рекомендується так як в ній є дуже високий вміст хлору а також іноді під видом води там ховається Рідкий біль. Суттностей майже немає але іноді зустрічаються Гідроліти (безпечні) та Провідники (корисні)
+            </p>
+            <p>
+              Клас небезпеки: <span class="c-green">1</span><br />
+              Мигдальна вода: <span class="c-green">Є</span> <span class="c-red">(але зустрічається дуже рідко)</span><br />
+              Інші припаси: <span class="c-green">Є</span> <span class="c-red">(але зустрічається дуже рідко)</span>
+            </p>
+            <h3>Виходи:</h3>
+            <ul>
+              <li>Якщо знайти найтемнішу ділянку на дні глибокого басейну і пірнути туди, можна потрапити на Рівень <span class="c-yellow">7</span> (але обережно, він набагато небезпечніший!)</li>
+              <li>Іноді можна знайти звичайні металеві двері, що ведуть на Рівень <span class="c-yellow">34</span> або назад на Рівень <span class="c-yellow">0</span>.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+        </div>
+      </div>
+
+      <div id="tab-lvl-hub" class="section-panel">
+        <div class="article-view-box">
+          <h2 class="article-view-title">Рівень Хаб</h2>
+          <div class="article-view-body">
+            <p>
+              Хаб виглядає як нескінченний підземний тунель або паркінг із бетонними стінами та підлогою. Його головна фішка — величезна кількість дверей, кожна з яких веде на певний рівень.
+            </p>
+            <p>
+              На цьому рівні завжди прохолода. Деякі двері зачинені а ключі від них розкидані по інших рівнях. Тут дуже часто тримає всій пост група дослідників (Одна з баз Б.И.Г.) Також будь-яка агресія в Хабі карається самим рівнем. Дуже багато людей залишаються тут перепочити, або навіть жити так, як рівень повністю безпечний.
+            </p>
+            <p>
+              Клас небезпеки: <span class="c-green">-1</span><br />
+              Мигдальна вода: <span class="c-green">Є</span><br />
+              Інші припаси: <span class="c-green">Є</span>
+            </p>
+            <p>На мою думку це найголовніший та найбезпечніший рівень.</p>
+            <p>
+              Саме тут збирається дуже багато людей щоб обмінятися ресурсами. Також тут роздають медикаменти, Мигдальну воду та інші корисні ресурси тим кому це треба. Моя особиста порада: якщо ви потрапите на цей рівень залишіться там хоча б на декілька тижнів.
+            </p>
+          </div>
+          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+        </div>
+      </div>
+
+      <div id="tab-lvl-end-num" class="section-panel">
+        <div class="article-view-box">
+          <h2 class="article-view-title">Рівень 9223372036854775999</h2>
+          <div class="article-view-body">
+            <p>
+              Рівень 9223372036854775999 є одним з найзагадковіших рівнів в бекрумс, так як цей рівень теоретично може бути останнім. Але відомо про нього дуже мало.
+            </p>
+            <p>
+              Рівень складається з бетонних кільцевих сходів з бетонною опорою по середині. Б.И.Г. або інших організацій там немає.
+            </p>
+            <p>
+              Клас небезпеки: <span class="c-red">4</span><br />
+              Мигдальна вода: <span class="c-red">Немає</span><br />
+              Інші припаси: <span class="c-red">Немає</span>
+            </p>
+            <p>
+              Суттностей тут немає, але є легенда що на самій останній сходинці стоїть Охоронець Межі, він або поверне вас назад у реальність або просто зітре. Головне прийти туди з збереженим самовладанням та людяністю.
+            </p>
+            <p>Нажаль на даний момент більше інформації не відомо...</p>
+          </div>
+          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+        </div>
+      </div>
+
+      <div id="tab-lvl-run" class="section-panel">
+        <div class="article-view-box">
+          <h2 class="article-view-title">Рівень !</h2>
+          <div class="article-view-body">
+            <p>
+              Один з найвідоміших та найнебезпечніших рівнів в бекрумс. Як тільки ви потрапляєте на рівень відразу пролунає звук сирени. Приблизно за 100 метрів позаду вас з’явиться велика кількість сутностей. Сам рівень виглядає як коридор в лікарні, скрізь червоні лампи. Також по всьому коридору розташовані лікарняні ліжка, каталки та інше медичне обладнання.
+            </p>
+            <p>
+              Довжина коридору приблизно 10 кілометрів. Щоб вийти потрібно пробігти всю довжину, в самому кінці будуть двері якщо ви встигнете зайти в них і зачинити, то опинитесь на безпечнішому рівні (зазвичай це рівень 4 або Хаб)
+            </p>
+            <p>
+              Клас небезпеки: <span class="c-red">+5</span><br />
+              Мигдальна вода: <span class="c-green">Є</span><br />
+              Інші припаси: <span class="c-green">Є</span>
+            </p>
+            <p>Не можна зупинятися не на секунду.</p>
+          </div>
+          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+        </div>
+      </div>
+
+      <div id="tab-lvl-fun" class="section-panel">
+        <div class="article-view-box">
+          <h2 class="article-view-title">Рівень Веселощі</h2>
+          <div class="article-view-body">
+            <p>
+              З першого погляду це схоже на ідеальну дитячу кімнату для святкування днів народження. Нескінченні залі, заставлені довгими столами, накритими яскравими скатертинами. На столах стоїть купа тортів, кексів, солодощів та склянок із мигдальною водою (але пити її тут не можна, вона отруєна!) Стіни обклеєні шпалерами з малюнками повітряних кульок, скрізь розкидані іграшки, конфетті, свічки та святкові ковпаки. Освітлення дуже яскраве, а на фоні постійно грає моторошна, зациклена дитяча музика, від якої можна збожеволіти.
+            </p>
+            <p>Але не все так добре як здається... Насправді торти і т.д. зроблені трошки не з глазурі та коржів а з люд*ни.</p>
+            <p>
+              Як тільки ви потрапите на рівень то Тусовщики відразу почнуть за вами гнатися щоб перетворити на той самий торт або кекс.
+            </p>
+            <p>
+              Клас небезпеки: <span class="c-red">5</span><br />
+              Мигдальна вода: <span class="c-green">Є</span> <span class="c-yellow">(Але обережно та вода яка стоїть розлита по стаканах це не зовсім мигдальна вода!)</span><br />
+              Інші припаси: <span class="c-green">Є</span> <span class="c-yellow">(Але безпечні припаси знаходяться тільки в покинутих рюкзаках інших людей)</span>
+            </p>
+            <h3>Виходи:</h3>
+            <p>
+              Особиста порада: Як тільки ви потрапили на цей рівень відразу старайтеся провалитися крізь текстури щоб з’явитися на безпечнішому рівні.
+            </p>
+          </div>
+          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+        </div>
+      </div>
+
+      <div id="tab-lvl-fun-plus" class="section-panel">
+        <div class="article-view-box">
+          <h2 class="article-view-title">Рівень Веселощі+</h2>
+          <div class="article-view-body">
+            <p>
+              Зовні цей рівень виглядає як нескінченний лабіринт із дитячих ігрових кімнат, залів для святкування днів народження та коридорів, прикрашених яскравими кульками, конфетті й пластиковими меблями. Але не все так кольорово як здається. Кольори тут викручені на максимум, що викликає сильний головний біль. А в повітрі стоїть нудотно-солодкий запах гнилого цукру та старої пластмаси. Стеля повністю завішена кольоровими прапорцями, які приховують оголені дроти та труби, з яких іноді капає невідома жовтувата рідина. Це ще більш ускладнена версія рівня Веселощі. Шанс вибратись з відси становить менше ніж 1%.
+            </p>
+            <p>
+              Рівень Веселощі+ працює як хижа рослина-мухоловка. Головна зброя цього місця — акустичні та візуальні галюцинації. Мандрівники починають чути глухий дитячий сміх за стінами, звуки лопання кульок та далеку приглушену музику, яка здається знайомою з дитинства.
+            </p>
+            <p>
+              Це зроблено для того, щоб виманити людину, змусити її бігти на звук і втратити пильність. Як тільки ти піддаєшся ілюзії, що тут безпечно — ти програв. Тут є Тусовщики, Шкірокради, Сміхотуни і це далеко не всі.
+            </p>
+            <p>
+              Клас небезпеки: <span class="c-red">+5</span><br />
+              Мигдальна вода: <span class="c-green">Є</span> <span class="c-yellow">(Але обережно та вода яка стоїть розлита по стаканах це не зовсім мигдальна вода!)</span><br />
+              Інші припаси: <span class="c-green">Є</span> <span class="c-yellow">(Але безпечні припаси знаходяться тільки в покинутих рюкзаках інших людей)</span>
+            </p>
+          </div>
+          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-bottom-footer">
+      © 2026 ГАЛП (Глобальний Архів Лімінальних Просторів) Усі права захищено.
+    </footer>
+  </div>
+
+  <div class="footer-os">
+    Powered by <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const API_BASE = 'http://127.0.0.1:3000';
+    // Коли з'явиться дата-центр, впиши його URL сюди (наприклад, 'https://dc.example.com/api/connector/status')
+    const DATACENTER_STATUS_URL = '';
+    const CONNECTOR_FALLBACK_CODE = 'GALP-CONN-10-FB';
+    const skipOsBtn = document.getElementById('btn-skip-galpos');
+    const cmdMonitorBtn = document.getElementById('btn-cmd-monitor');
+    const cmdMonitorPanel = document.getElementById('cmd-monitor-panel');
+    const cmdCloseBtn = document.getElementById('btn-close-monitor');
+    const cmdMonitorBody = document.getElementById('cmd-monitor-body');
+    const antibotModeBar = document.getElementById('antibot-mode-bar');
+    const modePart1Btn = document.getElementById('btn-mode-part-1');
+    const modePart2Btn = document.getElementById('btn-mode-part-2');
+
+    let skipGalpOsRequested = false;
+    let activeSkipResolver = null;
+    let serverChallengeId = null;
+    let serverToken = null;
+    let accessBlocked = false;
+    let selectedForceMode = 'allow';
+    const commandEntries = [];
+
+    function setAntiBotModeBarVisible(visible) {
+      antibotModeBar.classList.toggle('visible', visible);
+    }
+
+    function applyForceMode(mode) {
+      selectedForceMode = mode;
+      modePart1Btn.classList.toggle('active', mode === 'allow');
+      modePart2Btn.classList.toggle('active', mode === '0.5');
+      if (mode === '0.5') {
+        pushCommand('galpAntiBot 3.0 --mode=0.5 (2-га частина)', 'warn');
+      } else {
+        pushCommand('galpAntiBot 3.0 --mode=1.0 (1-ша частина)', 'done');
+      }
+    }
+
+    modePart1Btn.addEventListener('click', () => applyForceMode('allow'));
+    modePart2Btn.addEventListener('click', () => applyForceMode('0.5'));
+
+    function renderCommands() {
+      if (commandEntries.length === 0) {
+        cmdMonitorBody.innerHTML = '<div class="cmd-line">Немає активних команд.</div>';
+        return;
+      }
+
+      cmdMonitorBody.innerHTML = commandEntries
+        .map((entry) => {
+          const cls =
+            entry.state === 'active'
+              ? 'cmd-line active-cmd'
+              : entry.state === 'warn'
+              ? 'cmd-line warn-cmd'
+              : 'cmd-line done-cmd';
+          const prefix = entry.state === 'active' ? '▶ ' : entry.state === 'warn' ? '! ' : '✓ ';
+          return `<div class="${cls}">${prefix}${entry.text}</div>`;
+        })
+        .join('');
+
+      cmdMonitorBody.scrollTop = cmdMonitorBody.scrollHeight;
+    }
+
+    function pushCommand(text, state = 'active') {
+      commandEntries.forEach((item) => {
+        if (item.state === 'active') item.state = 'done';
+      });
+      commandEntries.push({ text, state });
+      renderCommands();
+    }
+
+    function updateLastCommand(text, state = 'active') {
+      if (commandEntries.length === 0) {
+        pushCommand(text, state);
+        return;
+      }
+      const last = commandEntries[commandEntries.length - 1];
+      last.text = text;
+      last.state = state;
+      renderCommands();
+    }
+
+    cmdMonitorBtn.addEventListener('click', () => {
+      const isOpen = cmdMonitorPanel.classList.toggle('open');
+      cmdMonitorBtn.setAttribute('aria-expanded', String(isOpen));
+      renderCommands();
+    });
+
+    cmdCloseBtn.addEventListener('click', () => {
+      cmdMonitorPanel.classList.remove('open');
+      cmdMonitorBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    function setSkipButtonVisible(visible) {
+      skipOsBtn.classList.toggle('visible', visible);
+    }
+
+    skipOsBtn.addEventListener('click', () => {
+      skipGalpOsRequested = true;
+      setSkipButtonVisible(false);
+      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.6.7', 'warn');
+      if (typeof activeSkipResolver === 'function') {
+        const fn = activeSkipResolver;
+        activeSkipResolver = null;
+        fn();
+      }
+    });
+
+    function showScreen(id) {
+      document.querySelectorAll('.boot-screen, #screen-main').forEach((el) => {
+        el.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+      const isMain = id === 'screen-main';
+      document.body.classList.toggle('main-open', isMain);
+      if (isMain) {
+        cmdMonitorPanel.classList.remove('open');
+        cmdMonitorBtn.setAttribute('aria-expanded', 'false');
+        setSkipButtonVisible(false);
+        setAntiBotModeBarVisible(false);
+      }
+    }
+
+    function wait(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function formatStageTitle(title) {
+      return title.replace(
+        /galpOS/g,
+        '<span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>'
+      );
+    }
+
+    function runProgress(title, speedMode, cmdLabel) {
+      return new Promise((resolve) => {
+        if (skipGalpOsRequested) {
+          resolve();
+          return;
+        }
+
+        const titleEl = document.getElementById('progress-title');
+        const barEl = document.getElementById('progress-bar');
+        const percentEl = document.getElementById('progress-percent');
+
+        titleEl.innerHTML = formatStageTitle(title);
+        let current = 0;
+        barEl.style.width = '0%';
+        percentEl.textContent = '0%';
+        showScreen('screen-progress');
+        pushCommand(`${cmdLabel} [0%]`, 'active');
+
+        let finished = false;
+        let stepTimer = null;
+        let pauseTimer = null;
+
+        const finishStage = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(stepTimer);
+          clearTimeout(pauseTimer);
+          if (activeSkipResolver === finishStage) {
+            activeSkipResolver = null;
+          }
+          updateLastCommand(`${cmdLabel} [100% — завершено]`, 'done');
+          resolve();
+        };
+
+        activeSkipResolver = finishStage;
+        const pauseAt99 = speedMode === 'install-slow' || speedMode === 'verify-slow';
+
+        function nextStep() {
+          if (finished || skipGalpOsRequested) {
+            finishStage();
+            return;
+          }
+
+          if (speedMode === 'very-fast') {
+            current += Math.floor(Math.random() * 16) + 10;
+            if (current >= 100) current = 100;
+            barEl.style.width = current + '%';
+            percentEl.textContent = current + '%';
+            updateLastCommand(`${cmdLabel} [${current}%]`, 'active');
+
+            if (current < 100) {
+              stepTimer = setTimeout(nextStep, 35);
+            } else {
+              pauseTimer = setTimeout(finishStage, 300);
+            }
+          } else if (pauseAt99) {
+            if (current < 99) {
+              const stepVal = Math.random() > 0.75 ? 2 : 1;
+              current = Math.min(99, current + stepVal);
+              barEl.style.width = current + '%';
+              percentEl.textContent = current + '%';
+              updateLastCommand(`${cmdLabel} [${current}%]`, 'active');
+
+              const delay = Math.floor(Math.random() * 220) + 180;
+              stepTimer = setTimeout(nextStep, delay);
+            } else if (current === 99) {
+              barEl.style.width = '99%';
+              percentEl.textContent = '99%';
+              updateLastCommand(`${cmdLabel} [99% — очікування 4s]`, 'active');
+              pauseTimer = setTimeout(() => {
+                if (finished || skipGalpOsRequested) {
+                  finishStage();
+                  return;
+                }
+                current = 100;
+                barEl.style.width = '100%';
+                percentEl.textContent = '100%';
+                updateLastCommand(`${cmdLabel} [100%]`, 'active');
+                pauseTimer = setTimeout(finishStage, 450);
+              }, 4000);
+            }
+          } else {
+            const stepVal = Math.floor(Math.random() * 4) + 2;
+            current += stepVal;
+            if (current >= 100) current = 100;
+            barEl.style.width = current + '%';
+            percentEl.textContent = current + '%';
+            updateLastCommand(`${cmdLabel} [${current}%]`, 'active');
+
+            const delay = Math.floor(Math.random() * 75) + 65;
+            if (current < 100) {
+              stepTimer = setTimeout(nextStep, delay);
+            } else {
+              pauseTimer = setTimeout(finishStage, 350);
+            }
+          }
+        }
+
+        stepTimer = setTimeout(nextStep, 200);
+      });
+    }
+
+    async function pingUrl(url, timeoutMs = 2000) {
+      if (!url || typeof url !== 'string' || !url.trim()) {
+        return false;
+      }
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url.trim(), {
+          cache: 'no-store',
+          signal: controller.signal,
+        });
+        return Boolean(res && res.ok);
+      } catch {
+        return false;
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    async function probeDataCenterWithFallback() {
+      const primaryResponded = await pingUrl(DATACENTER_STATUS_URL, 2000);
+      if (primaryResponded) {
+        return { responded: true, viaFallback: false };
+      }
+
+      // Запасна перевірка, якщо основна не спрацювала
+      const fallbackUrl = DATACENTER_STATUS_URL
+        ? `${DATACENTER_STATUS_URL.replace(/\/+$/, '')}/fallback`
+        : '';
+      const fallbackResponded = await pingUrl(fallbackUrl, 1500);
+      return {
+        responded: fallbackResponded,
+        viaFallback: true,
+        fallbackCode: CONNECTOR_FALLBACK_CODE,
+      };
+    }
+
+    function runConnectorCheck() {
+      return new Promise(async (resolve) => {
+        showScreen('screen-connector');
+        const probeEl = document.getElementById('connector-probe-status');
+
+        probeEl.textContent = 'Статус: сервер не відповів';
+        pushCommand('galpConnectorSystem 1.0 --ping-datacenter', 'active');
+
+        const result = await probeDataCenterWithFallback();
+
+        if (result.responded) {
+          probeEl.textContent = 'Статус: сервер відповів';
+          updateLastCommand('galpConnectorSystem 1.0 -> сервер відповів', 'done');
+        } else {
+          probeEl.textContent = 'Статус: сервер не відповів';
+          updateLastCommand(
+            `galpConnectorSystem 1.0 -> сервер не відповів (${result.fallbackCode || CONNECTOR_FALLBACK_CODE})`,
+            'done'
+          );
+        }
+
+        const nextBtn = document.getElementById('btn-connector-next');
+        nextBtn.onclick = () => {
+          nextBtn.onclick = null;
+          resolve();
+        };
+      });
+    }
+
+    let trapTriggered = false;
+    const trapNameInput = document.getElementById('bot-trap-name');
+    const trapCodeInput = document.getElementById('bot-trap-code');
+    const trapExtraInput = document.getElementById('bot-trap-extra');
+    const trapForm = document.getElementById('bot-honeypot-form');
+
+    function checkTrapFields() {
+      if (
+        trapNameInput.value.trim() !== '' ||
+        trapCodeInput.value.trim() !== '' ||
+        trapExtraInput.value.trim() !== ''
+      ) {
+        trapTriggered = true;
+      }
+    }
+
+    [trapNameInput, trapCodeInput, trapExtraInput].forEach((input) => {
+      input.addEventListener('input', checkTrapFields);
+      input.addEventListener('change', checkTrapFields);
+    });
+
+    trapForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      trapTriggered = true;
+    });
+
+    async function fetchServerChallenge() {
+      try {
+        const res = await fetch(`${API_BASE}/api/challenge`, { cache: 'no-store' });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) {
+          return { ok: false, reason: data?.reason || 'Сервер недоступний.' };
+        }
+        return { ok: true, challengeId: data.challengeId };
+      } catch {
+        return { ok: false, reason: 'Сервер недоступний.' };
+      }
+    }
+
+    async function verifyWithServer(payload) {
+      try {
+        const res = await fetch(`${API_BASE}/api/verify-human`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) {
+          return { ok: false, reason: data?.reason || 'Помилка перевірки.' };
+        }
+        return data;
+      } catch {
+        return { ok: false, reason: 'Помилка з’єднання з сервером.' };
+      }
+    }
+
+    async function verifyTokenOnServer(token) {
+      if (!token) return { ok: false };
+      try {
+        const res = await fetch(`${API_BASE}/api/verify-token`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token }),
+        });
+        return await res.json().catch(() => ({ ok: false }));
+      } catch {
+        return { ok: false };
+      }
+    }
+
+    function runAntiBot3() {
+      return new Promise(async (resolve) => {
+        showScreen('screen-human');
+        setAntiBotModeBarVisible(true);
+        applyForceMode(selectedForceMode);
+
+        serverToken = null;
+        accessBlocked = false;
+
+        const squareBtn = document.getElementById('btn-square-check');
+        const waitRow = document.getElementById('antibot-wait-row');
+        const extraBox = document.getElementById('extra-check-box');
+        const holdBtn = document.getElementById('btn-hold-5s');
+        const segmentsText = document.getElementById('dial-segments-text');
+        const timerText = document.getElementById('dial-timer-text');
+        const dialSegments = Array.from(document.querySelectorAll('.dial-seg'));
+        const errorMsg = document.getElementById('antibot-error-msg');
+
+        squareBtn.classList.remove('checked');
+        squareBtn.textContent = '';
+        squareBtn.disabled = true;
+        waitRow.classList.remove('active');
+        extraBox.classList.remove('active');
+        errorMsg.classList.remove('active');
+        errorMsg.textContent = '';
+
+        let pendingHoldChallengeId = null;
+        let holdStartTime = 0;
+        let holdRafId = null;
+        let holdSubmitting = false;
+
+        function updateDialVisual(filledCount, remainingSec) {
+          dialSegments.forEach((seg, idx) => {
+            seg.setAttribute('stroke', idx < filledCount ? '#4ade80' : '#1f2937');
+          });
+          segmentsText.textContent = `${filledCount} / 5`;
+          timerText.textContent = `${Math.max(0, remainingSec).toFixed(1)} с`;
+        }
+
+        function resetDial() {
+          cancelAnimationFrame(holdRafId);
+          holdRafId = null;
+          holdStartTime = 0;
+          holdBtn.classList.remove('holding');
+          updateDialVisual(0, 5.0);
+        }
+
+        resetDial();
+
+        async function initChallenge() {
+          pushCommand('galpAntiBot 3.0 --challenge', 'active');
+          const res = await fetchServerChallenge();
+          if (!res.ok) {
+            serverChallengeId = null;
+            squareBtn.disabled = false;
+            errorMsg.textContent = res.reason;
+            errorMsg.classList.add('active');
+            updateLastCommand(`galpAntiBot 3.0 -> ${res.reason}`, 'warn');
+            return false;
+          }
+          serverChallengeId = res.challengeId;
+          squareBtn.disabled = false;
+          updateLastCommand('galpAntiBot 3.0 --ready', 'done');
+          return true;
+        }
+
+        await initChallenge();
+
+        async function completeHoldVerification(durationMs) {
+          if (!pendingHoldChallengeId || holdSubmitting) return;
+          holdSubmitting = true;
+          holdBtn.disabled = true;
+          extraBox.classList.remove('active');
+          errorMsg.classList.remove('active');
+          errorMsg.textContent = '';
+          waitRow.classList.add('active');
+          pushCommand('galpAntiBot 3.0 --verify-hold-5s', 'active');
+
+          const result = await verifyWithServer({
+            challengeId: pendingHoldChallengeId,
+            holdCompleted: true,
+            holdDurationMs: Math.round(durationMs),
+          });
+
+          waitRow.classList.remove('active');
+          holdSubmitting = false;
+          holdBtn.disabled = false;
+
+          if (!result.ok) {
+            resetDial();
+            extraBox.classList.add('active');
+            errorMsg.textContent = result.reason;
+            errorMsg.classList.add('active');
+            updateLastCommand(`galpAntiBot 3.0 -> ${result.reason}`, 'warn');
+            return;
+          }
+
+          if (result.status === 'blocked') {
+            accessBlocked = true;
+            setAntiBotModeBarVisible(false);
+            squareBtn.classList.remove('checked');
+            squareBtn.textContent = '';
+            errorMsg.textContent = result.reason || 'Заблоковано.';
+            errorMsg.classList.add('active');
+            updateLastCommand('galpAntiBot 3.0 -> BLOCKED', 'warn');
+            return;
+          }
+
+          serverToken = result.token || null;
+          setAntiBotModeBarVisible(false);
+          updateLastCommand(`galpAntiBot 3.0 -> CONFIRMED (score ${result.score})`, 'done');
+          resolve();
+        }
+
+        function stepHoldLoop() {
+          if (!holdStartTime || holdSubmitting) return;
+          const elapsed = performance.now() - holdStartTime;
+          const filled = Math.min(5, Math.floor(elapsed / 1000));
+          const remainingSec = Math.max(0, (5000 - elapsed) / 1000);
+          updateDialVisual(filled, remainingSec);
+
+          if (elapsed >= 5000) {
+            updateDialVisual(5, 0);
+            holdStartTime = 0;
+            holdBtn.classList.remove('holding');
+            completeHoldVerification(elapsed);
+            return;
+          }
+
+          holdRafId = requestAnimationFrame(stepHoldLoop);
+        }
+
+        function startHold() {
+          if (!pendingHoldChallengeId || holdSubmitting) return;
+          errorMsg.classList.remove('active');
+          errorMsg.textContent = '';
+          holdBtn.classList.add('holding');
+          holdStartTime = performance.now();
+          cancelAnimationFrame(holdRafId);
+          holdRafId = requestAnimationFrame(stepHoldLoop);
+        }
+
+        function cancelHold() {
+          if (!holdStartTime || holdSubmitting) return;
+          const elapsed = performance.now() - holdStartTime;
+          resetDial();
+          if (elapsed < 5000) {
+            errorMsg.textContent = 'Утримуйте кнопку безперервно 5 секунд, щоб заповнилися всі 5 поділок.';
+            errorMsg.classList.add('active');
+          }
+        }
+
+        holdBtn.onpointerdown = (e) => {
+          e.preventDefault();
+          startHold();
+        };
+        holdBtn.onpointerup = cancelHold;
+        holdBtn.onpointerleave = cancelHold;
+        holdBtn.onpointercancel = cancelHold;
+
+        squareBtn.onclick = async () => {
+          if (!serverChallengeId) {
+            const ok = await initChallenge();
+            if (!ok) return;
+          }
+
+          squareBtn.disabled = true;
+          squareBtn.classList.add('checked');
+          squareBtn.textContent = '✓';
+          errorMsg.classList.remove('active');
+          errorMsg.textContent = '';
+          waitRow.classList.add('active');
+          pushCommand('galpAntiBot 3.0 --check-score', 'active');
+
+          checkTrapFields();
+          const result = await verifyWithServer({
+            challengeId: serverChallengeId,
+            trapName: trapNameInput.value,
+            trapCode: trapCodeInput.value,
+            trapExtra: trapExtraInput.value,
+            trapTriggered,
+            forceMode: selectedForceMode,
+          });
+
+          waitRow.classList.remove('active');
+          serverChallengeId = null;
+
+          if (!result.ok) {
+            squareBtn.classList.remove('checked');
+            squareBtn.textContent = '';
+            squareBtn.disabled = false;
+            errorMsg.textContent = result.reason;
+            errorMsg.classList.add('active');
+            updateLastCommand(`galpAntiBot 3.0 -> ${result.reason}`, 'warn');
+            return;
+          }
+
+          if (result.status === 'blocked') {
+            accessBlocked = true;
+            setAntiBotModeBarVisible(false);
+            squareBtn.classList.remove('checked');
+            squareBtn.textContent = '';
+            errorMsg.textContent = result.reason || 'Заблоковано.';
+            errorMsg.classList.add('active');
+            updateLastCommand(`galpAntiBot 3.0 -> BLOCKED (score ${result.score})`, 'warn');
+            return;
+          }
+
+          if (result.status === 'extra_check') {
+            pendingHoldChallengeId = result.nextChallengeId;
+            resetDial();
+            extraBox.classList.add('active');
+            updateLastCommand('galpAntiBot 3.0 -> EXTRA_CHECK (5 поділок / 5 сек)', 'warn');
+            return;
+          }
+
+          serverToken = result.token || null;
+          setAntiBotModeBarVisible(false);
+          updateLastCommand(`galpAntiBot 3.0 -> CONFIRMED (score ${result.score})`, 'done');
+          resolve();
+        };
+      });
+    }
+
+    const drawer = document.getElementById('side-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const openBtn = document.getElementById('open-drawer');
+    const closeBtn = document.getElementById('close-drawer');
+    const drawerItems = document.querySelectorAll('.drawer-item');
+    const sectionPanels = document.querySelectorAll('.section-panel');
+    const tabTriggers = document.querySelectorAll('[data-tab]');
+    const jumpArticlesBtn = document.getElementById('btn-jump-articles');
+    const mainArticlesSection = document.getElementById('main-articles-section');
+
+    function toggleDrawer(open) {
+      drawer.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
+    }
+
+    function openTab(target) {
+      drawerItems.forEach((el) => {
+        el.classList.toggle('active', el.dataset.tab === target);
+      });
+      sectionPanels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `tab-${target}`);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    openBtn.addEventListener('click', () => toggleDrawer(true));
+    closeBtn.addEventListener('click', () => toggleDrawer(false));
+    backdrop.addEventListener('click', () => toggleDrawer(false));
+
+    tabTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        openTab(trigger.dataset.tab);
+        toggleDrawer(false);
+      });
+    });
+
+    if (jumpArticlesBtn && mainArticlesSection) {
+      jumpArticlesBtn.addEventListener('click', () => {
+        mainArticlesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    async function bootSequence() {
+      showScreen('screen-studio');
+      pushCommand('boot_splash --studio="ГАЛП STUDIO" (2800ms)', 'active');
+      await wait(2800);
+      updateLastCommand('boot_splash --studio="ГАЛП STUDIO" [завершено]', 'done');
+
+      skipGalpOsRequested = false;
+      setSkipButtonVisible(true);
+
+      await runProgress(
+        'Встановлення galpOS 0.6.7',
+        'install-slow',
+        'galpos_install --version=0.6.7'
+      );
+      await runProgress(
+        'Розпакування файлів galpOS',
+        'very-fast',
+        'galpos_unpack --archive=base.pkg'
+      );
+      await runProgress(
+        'Перевірка файлів galpOS',
+        'verify-slow',
+        'galpos_verify --integrity-check'
+      );
+      await runProgress(
+        'Запуск galpOS 0.6.7',
+        'medium',
+        'galpos_boot --service=kernel-0.6.7'
+      );
+
+      setSkipButtonVisible(false);
+      skipGalpOsRequested = false;
+      activeSkipResolver = null;
+
+      await runConnectorCheck();
+      await runAntiBot3();
+
+      if (accessBlocked) {
+        return;
+      }
+
+      showScreen('screen-galp-app');
+      pushCommand('app_launch --target=GALP --version=0.5.7 (5000ms)', 'active');
+      await wait(5000);
+      updateLastCommand('app_launch --target=GALP [готово]', 'done');
+
+      pushCommand('auth_token --verify (127.0.0.1:3000)', 'active');
+      const tokenCheck = await verifyTokenOnServer(serverToken);
+
+      if (!tokenCheck || !tokenCheck.ok) {
+        updateLastCommand('auth_token -> WARN', 'warn');
+      } else {
+        updateLastCommand('auth_token -> OK', 'done');
+      }
+
+      pushCommand('ui_render --screen=main (GALP v0.5.7)', 'done');
+      showScreen('screen-main');
+    }
+
+    bootSequence();
+  </script>
+</body>
+</html>
