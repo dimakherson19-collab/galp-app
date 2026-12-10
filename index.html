@@ -1940,7 +1940,7 @@
 
     async function fetchServerChallenge() {
       try {
-        const res = await fetch(`${API_BASE}/api/challenge`, { cache: 'no-store' });
+        const res = await fetch('https://galp-app-1.vercel.app/api/challenge', { cache: 'no-store' });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data?.ok) {
           return { ok: false, reason: data?.reason || 'Сервер недоступний.' };
