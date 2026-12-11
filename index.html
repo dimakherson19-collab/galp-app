@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090d16" />
-  <title>GALP v0.6.1 — galpOS 0.8.1</title>
+  <title>GALP v0.6.2 — galpOS 0.8.2</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <style>
@@ -50,18 +50,19 @@
       --border-ctrl: #9ca3af;
     }
 
+    /* М'яка "Жовта" тема — теплий режим читання без різкого жовтого засвіту */
     body.theme-yellow {
-      --bg-main: #facc15;
-      --bg-surface: #fef08a;
-      --bg-elevated: #fde047;
-      --bg-btn: #fef9c3;
-      --text-main: #111827;
-      --text-strong: #090d16;
-      --text-copy: #1f2937;
-      --text-muted: #3f3f46;
-      --border-main: #eab308;
-      --border-soft: #ca8a04;
-      --border-ctrl: #a16207;
+      --bg-main: #f5efe0;
+      --bg-surface: #fbf7ee;
+      --bg-elevated: #eee4cc;
+      --bg-btn: #f7f1e3;
+      --text-main: #29241c;
+      --text-strong: #17140f;
+      --text-copy: #363026;
+      --text-muted: #665e50;
+      --border-main: #dfd3b8;
+      --border-soft: #d1c2a0;
+      --border-ctrl: #b8a67e;
     }
 
     body.theme-newyear {
@@ -584,9 +585,10 @@
     }
 
     .theme-btn-yellow {
-      background: #facc15;
-      color: #111827;
-      border-color: #ca8a04;
+      background: #f5efe0;
+      color: #29241c;
+      border-color: #c7b792;
+      box-shadow: 0 0 10px rgba(180, 155, 105, 0.18);
     }
 
     .theme-btn-newyear {
@@ -1347,8 +1349,8 @@
     .side-drawer {
       position: fixed;
       top: 0;
-      left: -300px;
-      width: 285px;
+      left: -310px;
+      width: 295px;
       height: 100vh;
       background: var(--bg-surface);
       border-right: 1px solid var(--border-main);
@@ -1370,7 +1372,7 @@
       align-items: center;
       justify-content: space-between;
       padding-bottom: 12px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       border-bottom: 1px solid var(--border-main);
     }
 
@@ -1385,6 +1387,95 @@
 
     .close-drawer:hover {
       color: var(--text-strong);
+    }
+
+    /* Фільтр класу небезпеки у бічному меню */
+    .drawer-filter-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .drawer-filter-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-ctrl);
+      background: var(--bg-btn);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .drawer-filter-btn:hover,
+    .drawer-filter-btn.open,
+    .drawer-filter-btn.has-filter {
+      border-color: #22c55e;
+    }
+
+    .drawer-filter-badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.18);
+      color: #15803d;
+    }
+
+    body.theme-dark .drawer-filter-badge,
+    body.theme-newyear .drawer-filter-badge,
+    body.theme-gasmask .drawer-filter-badge {
+      color: #4ade80;
+    }
+
+    .drawer-filter-options {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-main);
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .drawer-filter-options.open {
+      display: flex;
+    }
+
+    .danger-filter-chip {
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-ctrl);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .danger-filter-chip:hover {
+      border-color: #3b82f6;
+    }
+
+    .danger-filter-chip.active {
+      background: #16a34a;
+      border-color: #4ade80;
+      color: #ffffff;
+    }
+
+    .drawer-filter-status {
+      margin-top: 7px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.35;
     }
 
     .drawer-item {
@@ -1416,6 +1507,10 @@
     body.theme-newyear .drawer-item.active,
     body.theme-gasmask .drawer-item.active {
       color: #4ade80;
+    }
+
+    .drawer-item.filtered-hidden {
+      display: none;
     }
 
     .wip-tag {
@@ -1600,11 +1695,37 @@
       width: 100%;
     }
 
+    .articles-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
     .articles-heading {
       font-size: 1.15rem;
       font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 14px;
+    }
+
+    .active-filter-reset-btn {
+      display: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #22c55e;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .active-filter-reset-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .articles-grid {
@@ -1631,6 +1752,24 @@
     .article-card-btn:hover {
       border-color: #22c55e;
       transform: translateY(-2px);
+    }
+
+    .article-card-btn.filtered-hidden {
+      display: none;
+    }
+
+    .filter-empty-note {
+      display: none;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-main);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .filter-empty-note.visible {
+      display: block;
     }
 
     .article-card-title {
@@ -1846,7 +1985,7 @@
       </svg>
     </div>
     <div class="cmd-monitor-header">
-      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1</span>
+      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.2</span>
       <button id="btn-close-monitor" class="cmd-close-btn" type="button" aria-label="Закрити монітор команд">✕</button>
     </div>
     <div id="antibot-mode-bar" class="antibot-mode-bar">
@@ -1878,7 +2017,7 @@
   <div id="screen-progress" class="boot-screen">
     <div class="boot-box">
       <div id="progress-title" class="status-text">
-        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1
+        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.2
       </div>
       <div class="progress-wrapper">
         <div id="progress-bar" class="progress-fill"></div>
@@ -2011,34 +2150,63 @@
       <span style="font-weight: 700; color: var(--text-strong);">Навігація GALP</span>
       <button id="close-drawer" class="close-drawer" type="button" aria-label="Закрити меню">✕</button>
     </div>
+
+    <div class="drawer-filter-box" aria-label="Фільтр класу небезпеки">
+      <button
+        id="btn-drawer-danger-filter"
+        class="drawer-filter-btn"
+        type="button"
+        aria-expanded="false"
+      >
+        <span>Фільтр класу небезпеки</span>
+        <span id="drawer-filter-badge" class="drawer-filter-badge">Усі</span>
+      </button>
+
+      <div id="drawer-filter-options" class="drawer-filter-options">
+        <button type="button" class="danger-filter-chip active" data-danger="all">Усі</button>
+        <button type="button" class="danger-filter-chip" data-danger="-1">-1</button>
+        <button type="button" class="danger-filter-chip" data-danger="0">0</button>
+        <button type="button" class="danger-filter-chip" data-danger="1">1</button>
+        <button type="button" class="danger-filter-chip" data-danger="2">2</button>
+        <button type="button" class="danger-filter-chip" data-danger="3">3</button>
+        <button type="button" class="danger-filter-chip" data-danger="4">4</button>
+        <button type="button" class="danger-filter-chip" data-danger="5">5</button>
+        <button type="button" class="danger-filter-chip" data-danger="+5">+5</button>
+      </div>
+
+      <div id="drawer-filter-status" class="drawer-filter-status">
+        Показано всі рівні (-1..+5).
+      </div>
+    </div>
+
     <button type="button" class="drawer-item active" data-tab="home">
       <span>Головна сторінка</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-0-1">
+    <button type="button" class="drawer-item" data-tab="lvl-0-1" data-danger-class="4">
       <span>Рівень 0.1</span>
       <span class="wip-tag">Клас небезпеки: 4</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-37">
+    <button type="button" class="drawer-item" data-tab="lvl-37" data-danger-class="1">
       <span>Рівень 37</span>
       <span class="wip-tag">Клас небезпеки: 1</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-hub">
+    <button type="button" class="drawer-item" data-tab="lvl-hub" data-danger-class="-1">
       <span>Рівень Хаб</span>
       <span class="wip-tag">Клас небезпеки: -1</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-end-num">
+    <button type="button" class="drawer-item" data-tab="lvl-end-num" data-danger-class="4">
       <span>Рівень 9223372036854775999</span>
       <span class="wip-tag">Клас небезпеки: 4</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-run">
+    <button type="button" class="drawer-item" data-tab="lvl-run" data-danger-class="+5">
       <span>Рівень !</span>
       <span class="wip-tag">Клас небезпеки: +5</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-fun">
+    <button type="button" class="drawer-item" data-tab="lvl-fun" data-danger-class="5">
       <span>Рівень Веселощі</span>
       <span class="wip-tag">Клас небезпеки: 5</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-fun-plus">
+    <button type="button" class="drawer-item" data-tab="lvl-fun-plus" data-danger-class="+5">
       <span>Рівень Веселощі+</span>
       <span class="wip-tag">Клас небезпеки: +5</span>
     </button>
@@ -2061,7 +2229,7 @@
       </div>
 
       <div class="version-badge">
-        GALP v0.6.1 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1 (Бета)
+        GALP v0.6.2 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.2 (Бета)
       </div>
     </header>
 
@@ -2082,7 +2250,7 @@
           <div class="hero-text">
             <h1 class="hero-title">Глобальний Архів Лімінальних Просторів</h1>
             <p id="beta-message" class="hero-message">
-              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
+              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.2 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
             </p>
           </div>
 
@@ -2213,9 +2381,19 @@
         </div>
 
         <section id="main-articles-section" class="articles-section" aria-label="Статті та розділи архіву">
-          <div class="articles-heading">Розділи та статті архіву</div>
+          <div class="articles-header-row">
+            <div id="articles-section-heading" class="articles-heading">Розділи та статті архіву</div>
+            <button id="btn-reset-danger-filter" class="active-filter-reset-btn" type="button">
+              ✕ Скинути фільтр небезпеки
+            </button>
+          </div>
+
+          <div id="filter-empty-note" class="filter-empty-note">
+            Для обраного класу небезпеки наразі немає рівнів у цьому списку.
+          </div>
+
           <div class="articles-grid">
-            <button type="button" class="article-card-btn" data-tab="lvl-0-1">
+            <button type="button" class="article-card-btn" data-tab="lvl-0-1" data-danger-class="4">
               <div class="ny-window-decor">
                 <div class="ny-garland-strip">
                   <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
@@ -2230,7 +2408,7 @@
               <span class="article-card-title">Рівень 0.1</span>
               <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Є</span>
             </button>
-            <button type="button" class="article-card-btn" data-tab="lvl-37">
+            <button type="button" class="article-card-btn" data-tab="lvl-37" data-danger-class="1">
               <div class="ny-window-decor">
                 <div class="ny-garland-strip">
                   <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
@@ -2245,7 +2423,7 @@
               <span class="article-card-title">Рівень 37</span>
               <span class="article-card-desc">Клас небезпеки: 1 • Мигдальна вода: Є (дуже рідко)</span>
             </button>
-            <button type="button" class="article-card-btn" data-tab="lvl-hub">
+            <button type="button" class="article-card-btn" data-tab="lvl-hub" data-danger-class="-1">
               <div class="ny-window-decor">
                 <div class="ny-garland-strip">
                   <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
@@ -2260,7 +2438,7 @@
               <span class="article-card-title">Рівень Хаб</span>
               <span class="article-card-desc">Клас небезпеки: -1 • Мигдальна вода: Є</span>
             </button>
-            <button type="button" class="article-card-btn" data-tab="lvl-end-num">
+            <button type="button" class="article-card-btn" data-tab="lvl-end-num" data-danger-class="4">
               <div class="ny-window-decor">
                 <div class="ny-garland-strip">
                   <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
@@ -2275,7 +2453,7 @@
               <span class="article-card-title">Рівень 9223372036854775999</span>
               <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Немає</span>
             </button>
-            <button type="button" class="article-card-btn" data-tab="lvl-run">
+            <button type="button" class="article-card-btn" data-tab="lvl-run" data-danger-class="+5">
               <div class="ny-window-decor">
                 <div class="ny-garland-strip">
                   <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
@@ -2290,7 +2468,7 @@
               <span class="article-card-title">Рівень !</span>
               <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є</span>
             </button>
-            <button type="button" class="article-card-btn" data-tab="lvl-fun">
+            <button type="button" class="article-card-btn" data-tab="lvl-fun" data-danger-class="5">
               <div class="ny-window-decor">
                 <div class="ny-garland-strip">
                   <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
@@ -2305,7 +2483,7 @@
               <span class="article-card-title">Рівень Веселощі</span>
               <span class="article-card-desc">Клас небезпеки: 5 • Мигдальна вода: Є</span>
             </button>
-            <button type="button" class="article-card-btn" data-tab="lvl-fun-plus">
+            <button type="button" class="article-card-btn" data-tab="lvl-fun-plus" data-danger-class="+5">
               <div class="ny-window-decor">
                 <div class="ny-garland-strip">
                   <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
@@ -2641,7 +2819,7 @@
     const THEME_META_COLORS = {
       dark: '#090d16',
       light: '#f3f4f6',
-      yellow: '#facc15',
+      yellow: '#f5efe0',
       newyear: '#05070c',
       gasmask: '#070c08',
     };
@@ -2883,7 +3061,7 @@
     skipOsBtn.addEventListener('click', () => {
       skipGalpOsRequested = true;
       setSkipButtonVisible(false);
-      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.8.1', 'warn');
+      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.8.2', 'warn');
       if (typeof activeSkipResolver === 'function') {
         const fn = activeSkipResolver;
         activeSkipResolver = null;
@@ -3417,6 +3595,85 @@
     const jumpArticlesBtn = document.getElementById('btn-jump-articles');
     const mainArticlesSection = document.getElementById('main-articles-section');
 
+    /* Фільтр класу небезпеки (-1..+5) */
+    const drawerFilterBtn = document.getElementById('btn-drawer-danger-filter');
+    const drawerFilterOptions = document.getElementById('drawer-filter-options');
+    const drawerFilterBadge = document.getElementById('drawer-filter-badge');
+    const drawerFilterStatus = document.getElementById('drawer-filter-status');
+    const dangerChips = document.querySelectorAll('.danger-filter-chip');
+    const articleCards = document.querySelectorAll('.article-card-btn');
+    const articlesSectionHeading = document.getElementById('articles-section-heading');
+    const resetDangerFilterBtn = document.getElementById('btn-reset-danger-filter');
+    const filterEmptyNote = document.getElementById('filter-empty-note');
+
+    let activeDangerFilter = 'all';
+
+    function applyDangerFilter(dangerValue) {
+      activeDangerFilter = dangerValue;
+
+      dangerChips.forEach((chip) => {
+        chip.classList.toggle('active', chip.dataset.danger === dangerValue);
+      });
+
+      const isFiltered = dangerValue !== 'all';
+      drawerFilterBtn.classList.toggle('has-filter', isFiltered);
+      drawerFilterBadge.textContent = isFiltered ? `Клас ${dangerValue}` : 'Усі';
+      resetDangerFilterBtn.classList.toggle('visible', isFiltered);
+
+      let matchedCount = 0;
+
+      drawerItems.forEach((item) => {
+        const itemDanger = item.dataset.dangerClass;
+        if (!itemDanger) {
+          item.classList.remove('filtered-hidden');
+          return;
+        }
+        const matches = !isFiltered || itemDanger === dangerValue;
+        item.classList.toggle('filtered-hidden', !matches);
+      });
+
+      articleCards.forEach((card) => {
+        const cardDanger = card.dataset.dangerClass;
+        if (!cardDanger) {
+          card.classList.toggle('filtered-hidden', isFiltered);
+          return;
+        }
+        const matches = !isFiltered || cardDanger === dangerValue;
+        card.classList.toggle('filtered-hidden', !matches);
+        if (matches) matchedCount += 1;
+      });
+
+      if (!isFiltered) {
+        drawerFilterStatus.textContent = 'Показано всі рівні (-1..+5).';
+        articlesSectionHeading.textContent = 'Розділи та статті архіву';
+        filterEmptyNote.classList.remove('visible');
+      } else if (matchedCount > 0) {
+        drawerFilterStatus.textContent = `Клас небезпеки ${dangerValue}: знайдено рівнів — ${matchedCount}.`;
+        articlesSectionHeading.textContent = `Рівні з класом небезпеки: ${dangerValue} (${matchedCount})`;
+        filterEmptyNote.classList.remove('visible');
+      } else {
+        drawerFilterStatus.textContent = `Клас небезпеки ${dangerValue}: рівнів у базі немає.`;
+        articlesSectionHeading.textContent = `Рівні з класом небезпеки: ${dangerValue}`;
+        filterEmptyNote.classList.add('visible');
+      }
+    }
+
+    drawerFilterBtn.addEventListener('click', () => {
+      const isOpen = drawerFilterOptions.classList.toggle('open');
+      drawerFilterBtn.classList.toggle('open', isOpen);
+      drawerFilterBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    dangerChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        applyDangerFilter(chip.dataset.danger);
+      });
+    });
+
+    resetDangerFilterBtn.addEventListener('click', () => {
+      applyDangerFilter('all');
+    });
+
     function toggleDrawer(open) {
       drawer.classList.toggle('open', open);
       backdrop.classList.toggle('open', open);
@@ -3459,9 +3716,9 @@
       setSkipButtonVisible(true);
 
       await runProgress(
-        'Встановлення galpOS 0.8.1',
+        'Встановлення galpOS 0.8.2',
         'install-slow',
-        'galpos_install --version=0.8.1'
+        'galpos_install --version=0.8.2'
       );
       await runProgress(
         'Розпакування файлів galpOS',
@@ -3474,9 +3731,9 @@
         'galpos_verify --integrity-check'
       );
       await runProgress(
-        'Запуск galpOS 0.8.1',
+        'Запуск galpOS 0.8.2',
         'medium',
-        'galpos_boot --service=kernel-0.8.1'
+        'galpos_boot --service=kernel-0.8.2'
       );
 
       setSkipButtonVisible(false);
@@ -3491,7 +3748,7 @@
       }
 
       showScreen('screen-galp-app');
-      pushCommand('app_launch --target=GALP --version=0.6.1 (5000ms)', 'active');
+      pushCommand('app_launch --target=GALP --version=0.6.2 (5000ms)', 'active');
       await wait(5000);
       updateLastCommand('app_launch --target=GALP [готово]', 'done');
 
@@ -3504,7 +3761,7 @@
         updateLastCommand('auth_token -> OK', 'done');
       }
 
-      pushCommand('ui_render --screen=main (GALP v0.6.1)', 'done');
+      pushCommand('ui_render --screen=main (GALP v0.6.2)', 'done');
       showScreen('screen-main');
     }
 
