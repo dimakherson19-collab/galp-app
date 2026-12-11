@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090d16" />
-  <title>GALP v6.0 — galpOS 7.0</title>
+  <title>GALP v0.6 — galpOS 0.7</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <style>
@@ -1420,7 +1420,7 @@
 
   <div id="cmd-monitor-panel" class="cmd-monitor-panel" aria-label="Монітор команд">
     <div class="cmd-monitor-header">
-      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 7.0</span>
+      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.7</span>
       <button id="btn-close-monitor" class="cmd-close-btn" type="button" aria-label="Закрити монітор команд">✕</button>
     </div>
     <div id="antibot-mode-bar" class="antibot-mode-bar">
@@ -1454,7 +1454,7 @@
   <div id="screen-progress" class="boot-screen">
     <div class="boot-box">
       <div id="progress-title" class="status-text">
-        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 7.0
+        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.7
       </div>
       <div class="progress-wrapper">
         <div id="progress-bar" class="progress-fill"></div>
@@ -1619,7 +1619,7 @@
       </div>
 
       <div class="version-badge">
-        GALP v6.0 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 7.0 (Бета)
+        GALP v0.6 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.7 (Бета)
       </div>
     </header>
 
@@ -1629,7 +1629,7 @@
           <div class="hero-text">
             <h1 class="hero-title">Глобальний Архів Лімінальних Просторів</h1>
             <p id="beta-message" class="hero-message">
-              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 7.0 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
+              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.7 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
             </p>
           </div>
 
@@ -2101,7 +2101,7 @@
     skipOsBtn.addEventListener('click', () => {
       skipGalpOsRequested = true;
       setSkipButtonVisible(false);
-      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 7.0', 'warn');
+      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.7', 'warn');
       if (typeof activeSkipResolver === 'function') {
         const fn = activeSkipResolver;
         activeSkipResolver = null;
@@ -2677,9 +2677,9 @@
       setSkipButtonVisible(true);
 
       await runProgress(
-        'Встановлення galpOS 7.0',
+        'Встановлення galpOS 0.7',
         'install-slow',
-        'galpos_install --version=7.0'
+        'galpos_install --version=0.7'
       );
       await runProgress(
         'Розпакування файлів galpOS',
@@ -2692,9 +2692,9 @@
         'galpos_verify --integrity-check'
       );
       await runProgress(
-        'Запуск galpOS 7.0',
+        'Запуск galpOS 0.7',
         'medium',
-        'galpos_boot --service=kernel-7.0'
+        'galpos_boot --service=kernel-0.7'
       );
 
       setSkipButtonVisible(false);
@@ -2709,7 +2709,7 @@
       }
 
       showScreen('screen-galp-app');
-      pushCommand('app_launch --target=GALP --version=6.0 (5000ms)', 'active');
+      pushCommand('app_launch --target=GALP --version=0.6 (5000ms)', 'active');
       await wait(5000);
       updateLastCommand('app_launch --target=GALP [готово]', 'done');
 
@@ -2722,7 +2722,7 @@
         updateLastCommand('auth_token -> OK', 'done');
       }
 
-      pushCommand('ui_render --screen=main (GALP v6.0)', 'done');
+      pushCommand('ui_render --screen=main (GALP v0.6)', 'done');
       showScreen('screen-main');
     }
 
