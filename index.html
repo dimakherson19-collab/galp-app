@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090d16" />
-  <title>GALP v0.5.9 — galpOS 0.6.9</title>
+  <title>GALP v6.0 — galpOS 7.0</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <style>
@@ -82,43 +82,6 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .update-banner {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 99999;
-      background: #14532d;
-      border-bottom: 2px solid #4ade80;
-      color: #ffffff;
-      padding: 10px 16px;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
-    }
-
-    .update-banner.visible {
-      display: flex;
-    }
-
-    .update-banner-btn {
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: 1px solid #4ade80;
-      background: #22c55e;
-      color: #090d16;
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .update-banner-btn:hover {
-      filter: brightness(1.08);
-    }
-
     .os-brand {
       display: inline-flex;
       align-items: baseline;
@@ -145,11 +108,17 @@
       position: fixed;
       top: 16px;
       left: 16px;
+      right: 16px;
       z-index: 200;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 0;
       flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .boot-corner-controls > * {
+      pointer-events: auto;
     }
 
     body.main-open .boot-corner-controls {
@@ -160,6 +129,8 @@
       position: relative;
       display: inline-flex;
       align-items: center;
+      margin-right: 10px;
+      transition: margin-right 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .corner-icon-btn {
@@ -185,8 +156,30 @@
       transform: translateY(-1px);
     }
 
+    .skip-btn-wrap {
+      max-width: 0;
+      opacity: 0;
+      margin-right: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transform: translateX(-8px);
+      transition:
+        max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        margin-right 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .skip-btn-wrap.visible {
+      max-width: 52px;
+      opacity: 1;
+      margin-right: 10px;
+      overflow: visible;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
     .skip-os-btn {
-      display: none;
       border-color: rgba(59, 130, 246, 0.55);
       color: #2563eb;
     }
@@ -195,12 +188,20 @@
       color: #60a5fa;
     }
 
-    .skip-os-btn.visible {
-      display: inline-flex;
-    }
-
     .skip-os-btn:hover {
       border-color: #3b82f6;
+    }
+
+    .top-theme-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-main);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .corner-tooltip {
@@ -231,30 +232,11 @@
       transform: translateY(0);
     }
 
-    .pre-main-theme-switcher {
-      margin-top: 18px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-main);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-    }
-
-    .pre-main-theme-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
     .theme-buttons-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -262,18 +244,25 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       border: 2px solid transparent;
       transition: transform 0.14s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
+    .home-theme-btns .theme-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      gap: 8px;
+    }
+
     .theme-btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     .theme-btn-dark {
@@ -300,7 +289,7 @@
     }
 
     .theme-check {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 900;
       color: #16a34a;
     }
@@ -312,11 +301,11 @@
     .theme-new-badge {
       background: #ef4444;
       color: #ffffff;
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       font-weight: 900;
-      letter-spacing: 0.6px;
-      padding: 2px 6px;
-      border-radius: 6px;
+      letter-spacing: 0.5px;
+      padding: 2px 5px;
+      border-radius: 5px;
       text-transform: uppercase;
       line-height: 1.1;
     }
@@ -324,7 +313,7 @@
     .cmd-monitor-panel {
       display: none;
       position: fixed;
-      top: 66px;
+      top: 68px;
       left: 16px;
       width: min(460px, calc(100vw - 32px));
       max-height: 340px;
@@ -458,7 +447,7 @@
       text-align: center;
       min-height: 100vh;
       width: 100%;
-      padding: 72px 16px 90px;
+      padding: 96px 16px 90px;
       animation: fadeIn 0.25s ease;
     }
 
@@ -1387,13 +1376,6 @@
 </head>
 <body class="theme-dark">
 
-  <div id="app-update-banner" class="update-banner" role="alert">
-    <span>Доступна нова версія додатка!</span>
-    <button id="btn-update-app" class="update-banner-btn" type="button">
-      Оновити додаток
-    </button>
-  </div>
-
   <div id="boot-corner-controls" class="boot-corner-controls">
     <div class="corner-btn-wrap">
       <button
@@ -1406,7 +1388,7 @@
       <div class="corner-tooltip">Монітор команд</div>
     </div>
 
-    <div class="corner-btn-wrap">
+    <div id="skip-btn-wrap" class="corner-btn-wrap skip-btn-wrap">
       <button
         id="btn-skip-galpos"
         class="corner-icon-btn skip-os-btn"
@@ -1415,11 +1397,30 @@
       >→</button>
       <div class="corner-tooltip">Пропустити встановлення galpOS (тільки на Бета)</div>
     </div>
+
+    <div class="top-theme-bar" aria-label="Тема оформлення">
+      <div class="theme-buttons-row">
+        <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
+          <span>Чорна</span>
+          <span class="theme-check" data-theme-check="dark"></span>
+        </button>
+        <button type="button" class="theme-btn theme-btn-light" data-theme="light">
+          <span>Біла</span>
+          <span class="theme-new-badge">NEW</span>
+          <span class="theme-check" data-theme-check="light"></span>
+        </button>
+        <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
+          <span>Жовта</span>
+          <span class="theme-new-badge">NEW</span>
+          <span class="theme-check" data-theme-check="yellow"></span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <div id="cmd-monitor-panel" class="cmd-monitor-panel" aria-label="Монітор команд">
     <div class="cmd-monitor-header">
-      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.9</span>
+      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 7.0</span>
       <button id="btn-close-monitor" class="cmd-close-btn" type="button" aria-label="Закрити монітор команд">✕</button>
     </div>
     <div id="antibot-mode-bar" class="antibot-mode-bar">
@@ -1446,26 +1447,6 @@
           <span class="drop-letter">O</span>
         </div>
       </div>
-
-      <div class="pre-main-theme-switcher" aria-label="Тема оформлення">
-        <div class="pre-main-theme-label">Тема оформлення:</div>
-        <div class="theme-buttons-row">
-          <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
-            <span>Чорна</span>
-            <span class="theme-check" data-theme-check="dark"></span>
-          </button>
-          <button type="button" class="theme-btn theme-btn-light" data-theme="light">
-            <span>Біла</span>
-            <span class="theme-new-badge">NEW</span>
-            <span class="theme-check" data-theme-check="light"></span>
-          </button>
-          <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
-            <span>Жовта</span>
-            <span class="theme-new-badge">NEW</span>
-            <span class="theme-check" data-theme-check="yellow"></span>
-          </button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -1473,32 +1454,12 @@
   <div id="screen-progress" class="boot-screen">
     <div class="boot-box">
       <div id="progress-title" class="status-text">
-        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.9
+        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 7.0
       </div>
       <div class="progress-wrapper">
         <div id="progress-bar" class="progress-fill"></div>
       </div>
       <div id="progress-percent" class="percent-text">0%</div>
-
-      <div class="pre-main-theme-switcher" aria-label="Тема оформлення">
-        <div class="pre-main-theme-label">Тема оформлення:</div>
-        <div class="theme-buttons-row">
-          <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
-            <span>Чорна</span>
-            <span class="theme-check" data-theme-check="dark"></span>
-          </button>
-          <button type="button" class="theme-btn theme-btn-light" data-theme="light">
-            <span>Біла</span>
-            <span class="theme-new-badge">NEW</span>
-            <span class="theme-check" data-theme-check="light"></span>
-          </button>
-          <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
-            <span>Жовта</span>
-            <span class="theme-new-badge">NEW</span>
-            <span class="theme-check" data-theme-check="yellow"></span>
-          </button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -1529,26 +1490,6 @@
             type="button"
             aria-label="Перейти далі"
           >→</button>
-        </div>
-      </div>
-
-      <div class="pre-main-theme-switcher" aria-label="Тема оформлення">
-        <div class="pre-main-theme-label">Тема оформлення:</div>
-        <div class="theme-buttons-row">
-          <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
-            <span>Чорна</span>
-            <span class="theme-check" data-theme-check="dark"></span>
-          </button>
-          <button type="button" class="theme-btn theme-btn-light" data-theme="light">
-            <span>Біла</span>
-            <span class="theme-new-badge">NEW</span>
-            <span class="theme-check" data-theme-check="light"></span>
-          </button>
-          <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
-            <span>Жовта</span>
-            <span class="theme-new-badge">NEW</span>
-            <span class="theme-check" data-theme-check="yellow"></span>
-          </button>
         </div>
       </div>
     </div>
@@ -1597,26 +1538,6 @@
 
         <div id="antibot-error-msg" class="antibot-error-msg"></div>
       </div>
-
-      <div class="pre-main-theme-switcher" aria-label="Тема оформлення">
-        <div class="pre-main-theme-label">Тема оформлення:</div>
-        <div class="theme-buttons-row">
-          <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
-            <span>Чорна</span>
-            <span class="theme-check" data-theme-check="dark"></span>
-          </button>
-          <button type="button" class="theme-btn theme-btn-light" data-theme="light">
-            <span>Біла</span>
-            <span class="theme-new-badge">NEW</span>
-            <span class="theme-check" data-theme-check="light"></span>
-          </button>
-          <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
-            <span>Жовта</span>
-            <span class="theme-new-badge">NEW</span>
-            <span class="theme-check" data-theme-check="yellow"></span>
-          </button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -1637,26 +1558,6 @@
       <div class="launch-row">
         <div class="status-text">Запуск додатку GALP</div>
         <div class="circle-spinner"></div>
-      </div>
-
-      <div class="pre-main-theme-switcher" aria-label="Тема оформлення">
-        <div class="pre-main-theme-label">Тема оформлення:</div>
-        <div class="theme-buttons-row">
-          <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
-            <span>Чорна</span>
-            <span class="theme-check" data-theme-check="dark"></span>
-          </button>
-          <button type="button" class="theme-btn theme-btn-light" data-theme="light">
-            <span>Біла</span>
-            <span class="theme-new-badge">NEW</span>
-            <span class="theme-check" data-theme-check="light"></span>
-          </button>
-          <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
-            <span>Жовта</span>
-            <span class="theme-new-badge">NEW</span>
-            <span class="theme-check" data-theme-check="yellow"></span>
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -1718,7 +1619,7 @@
       </div>
 
       <div class="version-badge">
-        GALP v0.5.9 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.9 (Бета)
+        GALP v6.0 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 7.0 (Бета)
       </div>
     </header>
 
@@ -1728,7 +1629,7 @@
           <div class="hero-text">
             <h1 class="hero-title">Глобальний Архів Лімінальних Просторів</h1>
             <p id="beta-message" class="hero-message">
-              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.9 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
+              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 7.0 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
             </p>
           </div>
 
@@ -2026,7 +1927,7 @@
             <h3>Що буде описано у фінальній версії:</h3>
             <ul>
               <li>Які дані використовуються для перевірки доступу та роботи сервісів архіву.</li>
-              <li>Як зберігаються локальні налаштування (наприклад, версія застосунку та кеш).</li>
+              <li>Як зберігаються локальні налаштування (наприклад, тема оформлення та кеш).</li>
               <li>Правила роботи з зовнішніми посиланнями та матеріалами проєкту.</li>
             </ul>
           </div>
@@ -2045,8 +1946,6 @@
   </div>
 
   <script>
-    const CURRENT_APP_VERSION = '0.5.9';
-    const VERSION_STORAGE_KEY = 'galp_seen_version';
     const THEME_STORAGE_KEY = 'galp_theme';
 
     const THEME_META_COLORS = {
@@ -2091,53 +1990,10 @@
       });
     });
 
-    const updateBanner = document.getElementById('app-update-banner');
-    const updateAppBtn = document.getElementById('btn-update-app');
-
-    function showUpdateBanner() {
-      if (updateBanner) {
-        updateBanner.classList.add('visible');
-      }
-    }
-
-    async function applyAppUpdate() {
-      if ('caches' in window) {
-        const keys = await caches.keys();
-        await Promise.all(keys.map((key) => caches.delete(key)));
-      }
-      localStorage.setItem(VERSION_STORAGE_KEY, CURRENT_APP_VERSION);
-      window.location.reload();
-    }
-
-    if (updateAppBtn) {
-      updateAppBtn.addEventListener('click', applyAppUpdate);
-    }
-
-    const lastSeenVersion = localStorage.getItem(VERSION_STORAGE_KEY);
-    if (!lastSeenVersion) {
-      localStorage.setItem(VERSION_STORAGE_KEY, CURRENT_APP_VERSION);
-    } else if (lastSeenVersion !== CURRENT_APP_VERSION) {
-      showUpdateBanner();
-    }
-
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           reg.update().catch(() => {});
-
-          if (reg.waiting) {
-            showUpdateBanner();
-          }
-
-          reg.addEventListener('updatefound', () => {
-            const newWorker = reg.installing;
-            if (!newWorker) return;
-            newWorker.addEventListener('statechange', () => {
-              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                showUpdateBanner();
-              }
-            });
-          });
         }).catch(() => {});
       });
     }
@@ -2148,6 +2004,7 @@
     // Коли з'явиться дата-центр, впиши його URL сюди (наприклад, 'https://dc.example.com/api/connector/status')
     const DATACENTER_STATUS_URL = '';
     const CONNECTOR_FALLBACK_CODE = 'GALP-CONN-10-FB';
+    const skipBtnWrap = document.getElementById('skip-btn-wrap');
     const skipOsBtn = document.getElementById('btn-skip-galpos');
     const cmdMonitorBtn = document.getElementById('btn-cmd-monitor');
     const cmdMonitorPanel = document.getElementById('cmd-monitor-panel');
@@ -2236,13 +2093,15 @@
     });
 
     function setSkipButtonVisible(visible) {
-      skipOsBtn.classList.toggle('visible', visible);
+      if (skipBtnWrap) {
+        skipBtnWrap.classList.toggle('visible', visible);
+      }
     }
 
     skipOsBtn.addEventListener('click', () => {
       skipGalpOsRequested = true;
       setSkipButtonVisible(false);
-      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.6.9', 'warn');
+      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 7.0', 'warn');
       if (typeof activeSkipResolver === 'function') {
         const fn = activeSkipResolver;
         activeSkipResolver = null;
@@ -2818,9 +2677,9 @@
       setSkipButtonVisible(true);
 
       await runProgress(
-        'Встановлення galpOS 0.6.9',
+        'Встановлення galpOS 7.0',
         'install-slow',
-        'galpos_install --version=0.6.9'
+        'galpos_install --version=7.0'
       );
       await runProgress(
         'Розпакування файлів galpOS',
@@ -2833,9 +2692,9 @@
         'galpos_verify --integrity-check'
       );
       await runProgress(
-        'Запуск galpOS 0.6.9',
+        'Запуск galpOS 7.0',
         'medium',
-        'galpos_boot --service=kernel-0.6.9'
+        'galpos_boot --service=kernel-7.0'
       );
 
       setSkipButtonVisible(false);
@@ -2850,7 +2709,7 @@
       }
 
       showScreen('screen-galp-app');
-      pushCommand('app_launch --target=GALP --version=0.5.9 (5000ms)', 'active');
+      pushCommand('app_launch --target=GALP --version=6.0 (5000ms)', 'active');
       await wait(5000);
       updateLastCommand('app_launch --target=GALP [готово]', 'done');
 
@@ -2863,7 +2722,7 @@
         updateLastCommand('auth_token -> OK', 'done');
       }
 
-      pushCommand('ui_render --screen=main (GALP v0.5.9)', 'done');
+      pushCommand('ui_render --screen=main (GALP v6.0)', 'done');
       showScreen('screen-main');
     }
 
