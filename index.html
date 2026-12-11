@@ -64,7 +64,6 @@
       --border-ctrl: #a16207;
     }
 
-    /* Новорічна тема — завжди чорний фон, гірлянди, ялинки та багато снігу */
     body.theme-newyear {
       --bg-main: #05070c;
       --bg-surface: #0b111e;
@@ -121,12 +120,12 @@
       color: #3b82f6;
     }
 
-    /* Шаруватий снігопад поверх усього екрана у темі "Новорічна" */
+    /* Сніг тільки на фоні — позаду вікон та карток */
     #newyear-snow-layer {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 150;
+      z-index: 1;
       pointer-events: none;
       overflow: hidden;
     }
@@ -159,7 +158,12 @@
       }
     }
 
-    /* Гірлянди та ялинки на вікнах/картках у темі "Новорічна" */
+    .boot-screen,
+    #screen-main {
+      position: relative;
+      z-index: 10;
+    }
+
     .ny-window-decor {
       display: none;
       position: relative;
@@ -227,7 +231,6 @@
       filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.55));
     }
 
-    /* Багато снігу, що лежить внизу вікон та блоків */
     body.theme-newyear .antibot-card,
     body.theme-newyear .hero-layout,
     body.theme-newyear .home-info-block,
@@ -453,7 +456,6 @@
       border-color: #ca8a04;
     }
 
-    /* Кнопка "Новорічна": чорний фон, ялинка спереду, сніг поряд */
     .theme-btn-newyear {
       background: #05070c;
       color: #ffffff;
@@ -507,6 +509,7 @@
       line-height: 1.1;
     }
 
+    /* Монітор команд відкривається без опускання активного вікна */
     .cmd-monitor-panel {
       display: none;
       position: fixed;
@@ -1588,7 +1591,6 @@
 </head>
 <body class="theme-dark">
 
-  <!-- Шар снігопаду для теми "Новорічна" -->
   <div id="newyear-snow-layer" aria-hidden="true"></div>
 
   <div id="boot-corner-controls" class="boot-corner-controls">
@@ -1662,7 +1664,6 @@
     </div>
   </div>
 
-  <!-- 1. ГАЛП + полоска + падаючі літери STUDIO -->
   <div id="screen-studio" class="boot-screen active">
     <div class="boot-box">
       <div class="studio-brand" aria-label="ГАЛП STUDIO">
@@ -1680,7 +1681,6 @@
     </div>
   </div>
 
-  <!-- 2–5. Екрани прогрес-бару -->
   <div id="screen-progress" class="boot-screen">
     <div class="boot-box">
       <div id="progress-title" class="status-text">
@@ -1693,7 +1693,6 @@
     </div>
   </div>
 
-  <!-- 6. Перевірка з'єднання з сервером galpConnectorSystem 1.0 -->
   <div id="screen-connector" class="boot-screen">
     <div class="boot-box">
       <div class="antibot-card">
@@ -1731,7 +1730,6 @@
     </div>
   </div>
 
-  <!-- 7. Вікно galpAntiBot 3.0 -->
   <div id="screen-human" class="boot-screen">
     <div class="boot-box">
       <div class="antibot-card">
@@ -1783,7 +1781,6 @@
     </div>
   </div>
 
-  <!-- Прихована форма-пастка (honeypot) -->
   <form id="bot-honeypot-form" class="bot-trap-form" aria-hidden="true" tabindex="-1">
     <label for="bot-trap-name">Bot Name</label>
     <input id="bot-trap-name" name="bot_name" type="text" tabindex="-1" autocomplete="off" />
@@ -1794,7 +1791,6 @@
     <button id="bot-trap-submit" type="submit" tabindex="-1">Submit</button>
   </form>
 
-  <!-- 8. Запуск додатку GALP -->
   <div id="screen-galp-app" class="boot-screen">
     <div class="boot-box">
       <div class="launch-row">
@@ -2412,7 +2408,6 @@
     const API_BASE = window.location.origin.includes('vercel.app')
       ? ''
       : 'https://galp-app-1.vercel.app';
-    // Коли з'явиться дата-центр, впиши його URL сюди (наприклад, 'https://dc.example.com/api/connector/status')
     const DATACENTER_STATUS_URL = '';
     const CONNECTOR_FALLBACK_CODE = 'GALP-CONN-10-FB';
     const skipBtnWrap = document.getElementById('skip-btn-wrap');
