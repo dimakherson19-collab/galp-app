@@ -25,6 +25,43 @@
       position: relative;
     }
 
+    .update-banner {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 99999;
+      background: #14532d;
+      border-bottom: 2px solid #4ade80;
+      color: #ffffff;
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .update-banner.visible {
+      display: flex;
+    }
+
+    .update-banner-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid #4ade80;
+      background: #22c55e;
+      color: #090d16;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .update-banner-btn:hover {
+      filter: brightness(1.08);
+    }
+
     .os-brand {
       display: inline-flex;
       align-items: baseline;
@@ -1106,6 +1143,13 @@
 </head>
 <body>
 
+  <div id="app-update-banner" class="update-banner" role="alert">
+    <span>Доступна нова версія додатка!</span>
+    <button id="btn-update-app" class="update-banner-btn" type="button">
+      Оновити додаток
+    </button>
+  </div>
+
   <div id="boot-corner-controls" class="boot-corner-controls">
     <div class="corner-btn-wrap">
       <button
@@ -1606,9 +1650,57 @@
   </div>
 
   <script>
+    const CURRENT_APP_VERSION = '0.5.7';
+    const VERSION_STORAGE_KEY = 'galp_seen_version';
+
+    const updateBanner = document.getElementById('app-update-banner');
+    const updateAppBtn = document.getElementById('btn-update-app');
+
+    function showUpdateBanner() {
+      if (updateBanner) {
+        updateBanner.classList.add('visible');
+      }
+    }
+
+    async function applyAppUpdate() {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((key) => caches.delete(key)));
+      }
+      localStorage.setItem(VERSION_STORAGE_KEY, CURRENT_APP_VERSION);
+      window.location.reload();
+    }
+
+    if (updateAppBtn) {
+      updateAppBtn.addEventListener('click', applyAppUpdate);
+    }
+
+    const lastSeenVersion = localStorage.getItem(VERSION_STORAGE_KEY);
+    if (!lastSeenVersion) {
+      localStorage.setItem(VERSION_STORAGE_KEY, CURRENT_APP_VERSION);
+    } else if (lastSeenVersion !== CURRENT_APP_VERSION) {
+      showUpdateBanner();
+    }
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          reg.update().catch(() => {});
+
+          if (reg.waiting) {
+            showUpdateBanner();
+          }
+
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                showUpdateBanner();
+              }
+            });
+          });
+        }).catch(() => {});
       });
     }
 
