@@ -212,7 +212,7 @@
       right: 22px;
       bottom: 18px;
       width: 240px;
-      height: 220px;
+      height: 230px;
       z-index: 950;
       cursor: pointer;
       image-rendering: pixelated;
@@ -2157,7 +2157,7 @@
   </div>
 
   <!-- Піксельне полотно пасхалки Софії -->
-  <canvas id="sofia-egg-stage" width="240" height="220" title="Пасхалка Софії"></canvas>
+  <canvas id="sofia-egg-stage" width="240" height="230" title="Пасхалка Софії"></canvas>
 
   <div class="footer-os">
     Powered by <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>
@@ -2307,7 +2307,7 @@
       });
     }
 
-    /* Пасхалка Софії: кольорове яйце, зелений протигаз з двома очима */
+    /* Пасхалка Софії: один зелений протигаз з 2 лінзами і фільтром на персонажі + збільшене тіло */
     (() => {
       const canvas = document.getElementById('sofia-egg-stage');
       if (!canvas) return;
@@ -2336,37 +2336,35 @@
         '...1122222211...',
         '.....111111.....',
       ];
-      const SOFIA = [
+
+      /* Голова у зеленому протигазі (2 лінзи + фільтр) — розмір голови збережено, тіло збільшене */
+      const SOFIA_HEAD = [
         '.....777777.....',
-        '....77444477....',
-        '...77445554477...',
-        '...74456665447...',
-        '...74456065447...',
-        '...74456665447...',
-        '...77444444477...',
-        '....774466447...',
-        '.....74466447...',
-        '......446644....',
-        '....8888668888..',
-        '...888888888888.',
-        '...88.888888.88.',
-        '......88..88....',
-        '.....77....77...',
-        '................',
+        '....77222277....',
+        '...77222222277...',
+        '...723332233327...',
+        '...723432234327...',
+        '...723332233327...',
+        '...7722255522277..',
+        '....77225652277...',
+        '.....722555227....',
+        '......222222......',
       ];
-      /* Зелений протигаз з 2 лінзами/очима */
-      const GASMASK_2EYES = [
-        '.......111111.......',
-        '.....1122222211.....',
-        '....122222222221....',
-        '...122333322333321...',
-        '...122344322344321...',
-        '...122333322333321...',
-        '...122222555222221...',
-        '....1222256522221...',
-        '.....112222222211...',
-        '.......11111111.....',
+
+      /* Збільшене тіло та ноги */
+      const SOFIA_BODY_LARGE = [
+        '..88888888888888..',
+        '.8888888888888888.',
+        '8888.88888888.8888',
+        '8888.88888888.8888',
+        '8888.88888888.8888',
+        '.....88888888.....',
+        '.....88888888.....',
+        '.....888..888.....',
+        '.....888..888.....',
+        '....7777..7777....',
       ];
+
       const UFO = [
         '.......777777.......',
         '.....7744444477.....',
@@ -2377,15 +2375,16 @@
         '.....33......33.....',
         '....................',
       ];
+
       const PAL = {
-        '1': '#ef4444', // червоний / темно-зелений контур
-        '2': '#22c55e', // яскраво-зелений (протигаз і смуги)
-        '3': '#38bdf8', // блакитний / лінзи
-        '4': '#facc15', // золотисто-жовтий / зіниці
-        '5': '#a855f7', // фіолетовий / фільтр
-        '6': '#ec4899', // рожевий / вогники
-        '7': '#f97316', // оранжевий / купол тарілки
-        '8': '#f8fafc', // світлий
+        '1': '#ef4444', // червоний
+        '2': '#22c55e', // яскраво-зелений протигаз
+        '3': '#38bdf8', // блакитні лінзи
+        '4': '#facc15', // жовтий відблиск лінз
+        '5': '#15803d', // темніший зелений фільтр
+        '6': '#a3e635', // салатова деталь фільтра
+        '7': '#f97316', // оранжевий
+        '8': '#f8fafc', // біле тіло
       };
 
       function drawGrid(grid, x, y, scale = PX) {
@@ -2398,6 +2397,14 @@
             ctx.fillRect(Math.round(x + c * scale), Math.round(y + r * scale), scale, scale);
           }
         }
+      }
+
+      function drawCharacter(x, y, scale = PX) {
+        /* Центруємо ширше тіло під головою */
+        const bodyOffsetX = -1 * scale;
+        const headBottomY = y + SOFIA_HEAD.length * scale;
+        drawGrid(SOFIA_BODY_LARGE, x + bodyOffsetX, headBottomY, scale);
+        drawGrid(SOFIA_HEAD, x, y, scale);
       }
 
       let stage = 'egg';
@@ -2419,28 +2426,25 @@
           const t = (now - t0) / 1000;
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           const bx = 72;
-          const by = 158;
+          const by = 172;
 
           if (stage === 'egg') {
             const shake = (t % 2.2) < 0.45 ? Math.sin(t * 55) * 4 : 0;
             drawGrid(EGG_TOP, bx + shake, by - EGG_TOP.length * PX);
             drawGrid(EGG_BOTTOM, bx + shake, by);
-            /* Маленький зелений протигаз з двома очима поруч із яйцем */
-            drawGrid(GASMASK_2EYES, bx - 68, by - 58, 3);
           } else if (stage === 'dance') {
             drawGrid(EGG_BOTTOM, bx, by);
-            const beamW = 50 + Math.sin(t * 12) * 6;
-            const g = ctx.createLinearGradient(0, by, 0, 18);
+            const beamW = 54 + Math.sin(t * 12) * 6;
+            const g = ctx.createLinearGradient(0, by, 0, 12);
             g.addColorStop(0, 'rgba(250, 204, 21, 0.85)');
             g.addColorStop(0.5, 'rgba(56, 189, 248, 0.35)');
-            g.addColorStop(1, 'rgba(236, 72, 153, 0)');
+            g.addColorStop(1, 'rgba(74, 222, 128, 0)');
             ctx.fillStyle = g;
-            ctx.fillRect(bx + 48 - beamW / 2, 18, beamW, by - 18);
+            ctx.fillRect(bx + 48 - beamW / 2, 12, beamW, by - 12);
 
-            const jump = Math.abs(Math.sin(t * 6)) * 24;
+            const jump = Math.abs(Math.sin(t * 6)) * 20;
             const tilt = Math.sin(t * 10) * 10;
-            drawGrid(SOFIA, bx + tilt, by - 78 - jump);
-            drawGrid(GASMASK_2EYES, bx - 66, by - 64 - jump * 0.6, 3);
+            drawCharacter(bx + tilt, by - 114 - jump, PX);
           } else {
             drawGrid(EGG_BOTTOM, bx, by);
             const p = Math.min(1, t / 0.8);
@@ -2462,9 +2466,9 @@
               ctx.fill();
 
               const lift = Math.min(1, (t - 0.5) / 1.4);
-              const sy = (by - 78) * (1 - lift) + (uy + 34) * lift;
+              const sy = (by - 114) * (1 - lift) + (uy + 34) * lift;
               const sc = Math.max(2, Math.round(PX * Math.max(0.25, 1 - lift * 0.65)));
-              drawGrid(SOFIA, bx + Math.sin(t * 14) * 8 + lift * 24, sy, sc);
+              drawCharacter(bx + Math.sin(t * 14) * 8 + lift * 24, sy, sc);
             }
             drawGrid(UFO, ux, uy);
           }
