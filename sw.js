@@ -1,4 +1,4 @@
-const CACHE_NAME = 'galpos-v0.6.7';
+const CACHE_NAME = 'galpos-v0.6.9';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
