@@ -4,10 +4,66 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090d16" />
-  <title>GALP v0.5.7 — galpOS 0.6.7</title>
+  <title>GALP v0.5.9 — galpOS 0.6.9</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-surface: #111827;
+      --bg-elevated: #162033;
+      --bg-btn: #182234;
+      --text-main: #f3f4f6;
+      --text-strong: #ffffff;
+      --text-copy: #d1d5db;
+      --text-muted: #9ca3af;
+      --border-main: #1f2937;
+      --border-soft: #26344d;
+      --border-ctrl: #374151;
+    }
+
+    body.theme-dark {
+      --bg-main: #090d16;
+      --bg-surface: #111827;
+      --bg-elevated: #162033;
+      --bg-btn: #182234;
+      --text-main: #f3f4f6;
+      --text-strong: #ffffff;
+      --text-copy: #d1d5db;
+      --text-muted: #9ca3af;
+      --border-main: #1f2937;
+      --border-soft: #26344d;
+      --border-ctrl: #374151;
+    }
+
+    body.theme-light {
+      --bg-main: #f3f4f6;
+      --bg-surface: #ffffff;
+      --bg-elevated: #e5e7eb;
+      --bg-btn: #f9fafb;
+      --text-main: #111827;
+      --text-strong: #090d16;
+      --text-copy: #1f2937;
+      --text-muted: #4b5563;
+      --border-main: #d1d5db;
+      --border-soft: #cbd5e1;
+      --border-ctrl: #9ca3af;
+    }
+
+    body.theme-yellow {
+      --bg-main: #facc15;
+      --bg-surface: #fef08a;
+      --bg-elevated: #fde047;
+      --bg-btn: #fef9c3;
+      --text-main: #111827;
+      --text-strong: #090d16;
+      --text-copy: #1f2937;
+      --text-muted: #3f3f46;
+      --border-main: #eab308;
+      --border-soft: #ca8a04;
+      --border-ctrl: #a16207;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -16,13 +72,14 @@
     }
 
     body {
-      background-color: #090d16;
-      color: #f3f4f6;
+      background-color: var(--bg-main);
+      color: var(--text-main);
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
       width: 100%;
       overflow-x: hidden;
       position: relative;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .update-banner {
@@ -69,10 +126,18 @@
     }
 
     .os-galp {
-      color: #22c55e;
+      color: #16a34a;
     }
 
     .os-letters {
+      color: #2563eb;
+    }
+
+    body.theme-dark .os-galp {
+      color: #22c55e;
+    }
+
+    body.theme-dark .os-letters {
       color: #3b82f6;
     }
 
@@ -84,6 +149,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     body.main-open .boot-corner-controls {
@@ -100,28 +166,32 @@
       width: 42px;
       height: 42px;
       border-radius: 10px;
-      border: 1px solid #374151;
-      background: rgba(17, 24, 39, 0.92);
-      color: #f3f4f6;
+      border: 1px solid var(--border-ctrl);
+      background: var(--bg-surface);
+      color: var(--text-main);
       font-size: 1.15rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
       transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
     }
 
     .corner-icon-btn:hover {
       border-color: #22c55e;
-      background: #182234;
+      background: var(--bg-btn);
       transform: translateY(-1px);
     }
 
     .skip-os-btn {
       display: none;
       border-color: rgba(59, 130, 246, 0.55);
+      color: #2563eb;
+    }
+
+    body.theme-dark .skip-os-btn {
       color: #60a5fa;
     }
 
@@ -131,16 +201,15 @@
 
     .skip-os-btn:hover {
       border-color: #3b82f6;
-      color: #93c5fd;
     }
 
     .corner-tooltip {
       position: absolute;
       top: calc(100% + 8px);
       left: 0;
-      background: #111827;
-      color: #f3f4f6;
-      border: 1px solid #374151;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-ctrl);
       border-radius: 8px;
       padding: 6px 10px;
       font-size: 0.78rem;
@@ -151,7 +220,7 @@
       transform: translateY(-4px);
       transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
       pointer-events: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
       z-index: 220;
     }
 
@@ -162,6 +231,96 @@
       transform: translateY(0);
     }
 
+    .pre-main-theme-switcher {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .pre-main-theme-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .theme-buttons-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .theme-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.14s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .theme-btn-dark {
+      background: #0f172a;
+      color: #f9fafb;
+      border-color: #475569;
+    }
+
+    .theme-btn-light {
+      background: #ffffff;
+      color: #111827;
+      border-color: #9ca3af;
+    }
+
+    .theme-btn-yellow {
+      background: #facc15;
+      color: #111827;
+      border-color: #ca8a04;
+    }
+
+    .theme-btn.active {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.45);
+    }
+
+    .theme-check {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #16a34a;
+    }
+
+    body.theme-dark .theme-check {
+      color: #4ade80;
+    }
+
+    .theme-new-badge {
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
     .cmd-monitor-panel {
       display: none;
       position: fixed;
@@ -169,10 +328,10 @@
       left: 16px;
       width: min(460px, calc(100vw - 32px));
       max-height: 340px;
-      background: #0f1623;
-      border: 1px solid #2b3648;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-ctrl);
       border-radius: 12px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
       z-index: 210;
       flex-direction: column;
     }
@@ -190,25 +349,25 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      background: #151f30;
-      border-bottom: 1px solid #243044;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-main);
       border-radius: 12px 12px 0 0;
       font-size: 0.85rem;
       font-weight: 700;
-      color: #e5e7eb;
+      color: var(--text-main);
     }
 
     .cmd-close-btn {
       background: transparent;
       border: none;
-      color: #9ca3af;
+      color: var(--text-muted);
       font-size: 1rem;
       cursor: pointer;
       padding: 2px 6px;
     }
 
     .cmd-close-btn:hover {
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     .antibot-mode-bar {
@@ -216,8 +375,8 @@
       align-items: center;
       gap: 8px;
       padding: 8px 14px;
-      background: #121b2b;
-      border-bottom: 1px solid #243044;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-main);
       flex-wrap: wrap;
     }
 
@@ -228,9 +387,9 @@
     .mode-switch-btn {
       padding: 5px 10px;
       border-radius: 7px;
-      border: 1px solid #374151;
-      background: #182234;
-      color: #e5e7eb;
+      border: 1px solid var(--border-ctrl);
+      background: var(--bg-btn);
+      color: var(--text-main);
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
@@ -242,6 +401,11 @@
 
     .mode-switch-btn.active {
       background: rgba(34, 197, 94, 0.18);
+      border-color: #16a34a;
+      color: #15803d;
+    }
+
+    body.theme-dark .mode-switch-btn.active {
       border-color: #4ade80;
       color: #4ade80;
     }
@@ -259,21 +423,31 @@
 
     .cmd-line {
       line-height: 1.45;
-      color: #cbd5e1;
+      color: var(--text-copy);
       word-break: break-word;
     }
 
     .cmd-line.active-cmd {
-      color: #4ade80;
+      color: #15803d;
       font-weight: 700;
     }
 
+    body.theme-dark .cmd-line.active-cmd {
+      color: #4ade80;
+    }
+
     .cmd-line.done-cmd {
-      color: #94a3b8;
+      color: var(--text-muted);
     }
 
     .cmd-line.warn-cmd {
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    body.theme-dark .cmd-line.warn-cmd {
       color: #facc15;
+      font-weight: 400;
     }
 
     .boot-screen {
@@ -309,7 +483,7 @@
       display: inline-flex;
       flex-direction: column;
       align-items: stretch;
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     .studio-word-main {
@@ -318,13 +492,13 @@
       letter-spacing: 3px;
       line-height: 1;
       text-transform: uppercase;
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     .studio-divider {
       width: 100%;
       height: 4px;
-      background-color: #ffffff;
+      background-color: var(--text-strong);
       margin: 12px 0 10px;
       border-radius: 1px;
     }
@@ -338,7 +512,7 @@
       font-weight: 600;
       line-height: 1.1;
       text-transform: uppercase;
-      color: #f3f4f6;
+      color: var(--text-main);
       min-height: 1.5em;
       overflow: visible;
     }
@@ -376,16 +550,16 @@
       font-size: 1.35rem;
       font-weight: 600;
       margin-bottom: 20px;
-      color: #e5e7eb;
+      color: var(--text-main);
     }
 
     .progress-wrapper {
       width: 100%;
-      background-color: #1f2937;
+      background-color: var(--bg-elevated);
       border-radius: 10px;
       height: 16px;
       overflow: hidden;
-      border: 1px solid #374151;
+      border: 1px solid var(--border-ctrl);
       box-shadow: 0 0 15px rgba(34, 197, 94, 0.15);
     }
 
@@ -400,8 +574,12 @@
       margin-top: 10px;
       font-size: 1.05rem;
       font-family: monospace;
-      color: #4ade80;
+      color: #15803d;
       font-weight: bold;
+    }
+
+    body.theme-dark .percent-text {
+      color: #4ade80;
     }
 
     .circle-spinner {
@@ -421,11 +599,11 @@
     }
 
     .antibot-card {
-      background: #111827;
-      border: 1px solid #1f2937;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-main);
       padding: 26px 24px;
       border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
       width: 100%;
     }
 
@@ -440,7 +618,7 @@
     .connector-title {
       font-size: 1.15rem;
       font-weight: 700;
-      color: #f3f4f6;
+      color: var(--text-main);
       line-height: 1.35;
     }
 
@@ -448,8 +626,12 @@
       margin-top: 10px;
       font-family: Consolas, 'Courier New', monospace;
       font-size: 0.88rem;
-      color: #93c5fd;
+      color: #1d4ed8;
       text-align: left;
+    }
+
+    body.theme-dark .connector-probe-status {
+      color: #93c5fd;
     }
 
     .inline-info-box {
@@ -459,8 +641,8 @@
       padding: 10px 14px;
       margin: 12px 0;
       border-radius: 12px;
-      background: #162033;
-      border: 1px solid #26344d;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
       text-align: left;
       max-width: 100%;
     }
@@ -472,8 +654,8 @@
       margin-top: 14px;
       padding: 14px 16px;
       border-radius: 12px;
-      background: #162033;
-      border: 1px solid #26344d;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
       text-align: left;
     }
 
@@ -482,8 +664,8 @@
       height: 24px;
       border-radius: 50%;
       background: rgba(59, 130, 246, 0.18);
-      border: 1px solid #60a5fa;
-      color: #60a5fa;
+      border: 1px solid #2563eb;
+      color: #2563eb;
       font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
       font-weight: 700;
@@ -495,10 +677,15 @@
       margin-top: 1px;
     }
 
+    body.theme-dark .connector-info-badge {
+      border-color: #60a5fa;
+      color: #60a5fa;
+    }
+
     .connector-info-text {
       font-size: 0.92rem;
       line-height: 1.5;
-      color: #cbd5e1;
+      color: var(--text-copy);
     }
 
     .connector-actions {
@@ -543,7 +730,7 @@
     .antibot-title {
       font-size: 1.2rem;
       font-weight: 700;
-      color: #f3f4f6;
+      color: var(--text-main);
       text-align: left;
     }
 
@@ -551,8 +738,8 @@
       width: 36px;
       height: 36px;
       border-radius: 8px;
-      border: 2px solid #4ade80;
-      background: #131c2e;
+      border: 2px solid #22c55e;
+      background: var(--bg-btn);
       color: #090d16;
       font-size: 1.2rem;
       font-weight: 900;
@@ -585,6 +772,10 @@
       gap: 10px;
       margin-top: 14px;
       font-size: 0.9rem;
+      color: #1d4ed8;
+    }
+
+    body.theme-dark .antibot-wait-row {
       color: #93c5fd;
     }
 
@@ -599,7 +790,7 @@
       gap: 16px;
       margin-top: 18px;
       padding-top: 18px;
-      border-top: 1px solid #1f2937;
+      border-top: 1px solid var(--border-main);
       width: 100%;
     }
 
@@ -610,7 +801,7 @@
     .extra-check-heading {
       font-size: 1.15rem;
       font-weight: 700;
-      color: #f3f4f6;
+      color: var(--text-main);
     }
 
     .dial-wrapper {
@@ -640,13 +831,17 @@
     .dial-segments-count {
       font-size: 1.5rem;
       font-weight: 800;
-      color: #4ade80;
+      color: #15803d;
       line-height: 1.1;
+    }
+
+    body.theme-dark .dial-segments-count {
+      color: #4ade80;
     }
 
     .dial-sec-sub {
       font-size: 0.78rem;
-      color: #9ca3af;
+      color: var(--text-muted);
       margin-top: 2px;
     }
 
@@ -675,6 +870,10 @@
       margin-top: 14px;
       font-size: 0.92rem;
       font-weight: 700;
+      color: #dc2626;
+    }
+
+    body.theme-dark .antibot-error-msg {
       color: #f87171;
     }
 
@@ -699,7 +898,7 @@
       min-height: 100vh;
       width: 100%;
       flex-direction: column;
-      background: #090d16;
+      background: var(--bg-main);
     }
 
     #screen-main.active {
@@ -713,8 +912,8 @@
       gap: 14px;
       flex-wrap: wrap;
       padding: 14px 22px;
-      background: #111827;
-      border-bottom: 1px solid #1f2937;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-main);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -727,9 +926,9 @@
     }
 
     .menu-toggle {
-      background: #182234;
-      color: #f3f4f6;
-      border: 1px solid #374151;
+      background: var(--bg-btn);
+      color: var(--text-main);
+      border: 1px solid var(--border-ctrl);
       border-radius: 8px;
       padding: 8px 12px;
       font-size: 1.1rem;
@@ -750,7 +949,7 @@
     .brand-powered-small {
       font-size: 0.7rem;
       letter-spacing: 0.8px;
-      color: #9ca3af;
+      color: var(--text-muted);
       line-height: 1.1;
       margin-bottom: 2px;
     }
@@ -759,16 +958,16 @@
       font-size: 1.68rem;
       font-weight: 800;
       letter-spacing: 2px;
-      color: #ffffff;
+      color: var(--text-strong);
       line-height: 1;
     }
 
     .version-badge {
       display: inline-block;
       padding: 5px 12px;
-      background: rgba(34, 197, 94, 0.12);
-      color: #e5e7eb;
-      border: 1px solid rgba(59, 130, 246, 0.35);
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--text-main);
+      border: 1px solid rgba(59, 130, 246, 0.45);
       border-radius: 20px;
       font-size: 0.84rem;
       font-weight: 600;
@@ -792,8 +991,8 @@
       left: -300px;
       width: 285px;
       height: 100vh;
-      background: #111827;
-      border-right: 1px solid #1f2937;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-main);
       z-index: 100;
       padding: 18px 14px;
       display: flex;
@@ -813,12 +1012,12 @@
       justify-content: space-between;
       padding-bottom: 12px;
       margin-bottom: 8px;
-      border-bottom: 1px solid #1f2937;
+      border-bottom: 1px solid var(--border-main);
     }
 
     .close-drawer {
       background: transparent;
-      color: #9ca3af;
+      color: var(--text-muted);
       border: none;
       font-size: 1.3rem;
       cursor: pointer;
@@ -826,7 +1025,7 @@
     }
 
     .close-drawer:hover {
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     .drawer-item {
@@ -836,7 +1035,7 @@
       border-radius: 8px;
       border: none;
       background: transparent;
-      color: #e5e7eb;
+      color: var(--text-main);
       font-size: 0.95rem;
       cursor: pointer;
       display: flex;
@@ -845,18 +1044,22 @@
     }
 
     .drawer-item:hover {
-      background: #182234;
+      background: var(--bg-btn);
     }
 
     .drawer-item.active {
-      background: rgba(34, 197, 94, 0.14);
+      background: rgba(34, 197, 94, 0.16);
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    body.theme-dark .drawer-item.active {
       color: #4ade80;
-      font-weight: 600;
     }
 
     .wip-tag {
       font-size: 0.75rem;
-      color: #9ca3af;
+      color: var(--text-muted);
     }
 
     .full-content {
@@ -880,29 +1083,36 @@
       justify-content: space-between;
       gap: 28px;
       flex-wrap: wrap;
-      background: #111827;
-      border: 1px solid #1f2937;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-main);
       border-radius: 16px;
       padding: 28px;
       width: 100%;
     }
 
     .hero-text {
-      flex: 1 1 380px;
+      flex: 1 1 360px;
     }
 
     .hero-title {
       font-size: clamp(1.7rem, 3.2vw, 2.5rem);
       font-weight: 800;
       line-height: 1.2;
-      color: #ffffff;
+      color: var(--text-strong);
       margin-bottom: 14px;
     }
 
     .hero-message {
-      color: #d1d5db;
+      color: var(--text-copy);
       font-size: 1.02rem;
       line-height: 1.65;
+    }
+
+    .hero-visual-side {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
     }
 
     .plus-emblem-box {
@@ -910,8 +1120,8 @@
       height: 225px;
       border-radius: 8px;
       overflow: hidden;
-      border: 1px solid #2a3446;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border-ctrl);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
       flex-shrink: 0;
     }
 
@@ -919,6 +1129,28 @@
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+    .home-theme-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+    }
+
+    .home-theme-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .home-theme-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .home-blocks-stack {
@@ -930,8 +1162,8 @@
     }
 
     .home-info-block {
-      background: #111827;
-      border: 1px solid #1f2937;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-main);
       border-radius: 16px;
       padding: 24px 28px;
       width: 100%;
@@ -941,7 +1173,7 @@
       font-size: clamp(1.25rem, 2.4vw, 1.8rem);
       font-weight: 700;
       line-height: 1.45;
-      color: #f3f4f6;
+      color: var(--text-main);
     }
 
     .jump-here-btn {
@@ -949,7 +1181,7 @@
       background: transparent;
       border: none;
       padding: 0;
-      color: #60a5fa;
+      color: #2563eb;
       font: inherit;
       font-weight: 800;
       text-decoration: underline;
@@ -957,20 +1189,24 @@
       cursor: pointer;
     }
 
+    body.theme-dark .jump-here-btn {
+      color: #60a5fa;
+    }
+
     .jump-here-btn:hover {
-      color: #93c5fd;
+      opacity: 0.85;
     }
 
     .block-heading {
       font-size: clamp(1.55rem, 2.8vw, 2.15rem);
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-strong);
       margin-bottom: 14px;
       line-height: 1.25;
     }
 
     .block-copy {
-      color: #d1d5db;
+      color: var(--text-copy);
       font-size: 1rem;
       line-height: 1.65;
     }
@@ -980,14 +1216,18 @@
     }
 
     .archive-link {
-      color: #60a5fa;
+      color: #1d4ed8;
       text-decoration: underline;
       text-underline-offset: 3px;
       word-break: break-word;
     }
 
+    body.theme-dark .archive-link {
+      color: #60a5fa;
+    }
+
     .archive-link:hover {
-      color: #93c5fd;
+      opacity: 0.85;
     }
 
     .articles-section {
@@ -998,7 +1238,7 @@
     .articles-heading {
       font-size: 1.15rem;
       font-weight: 700;
-      color: #e5e7eb;
+      color: var(--text-main);
       margin-bottom: 14px;
     }
 
@@ -1011,11 +1251,11 @@
 
     .article-card-btn {
       text-align: left;
-      background: #111827;
-      border: 1px solid #1f2937;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-main);
       border-radius: 14px;
       padding: 18px;
-      color: #f3f4f6;
+      color: var(--text-main);
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -1031,33 +1271,33 @@
     .article-card-title {
       font-size: 1.05rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     .article-card-desc {
       font-size: 0.86rem;
-      color: #9ca3af;
+      color: var(--text-muted);
       line-height: 1.45;
     }
 
     .article-view-box {
-      background: #111827;
-      border: 1px solid #1f2937;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-main);
       border-radius: 16px;
       padding: 28px;
       width: 100%;
-      color: #e5e7eb;
+      color: var(--text-main);
     }
 
     .article-view-title {
       font-size: clamp(1.65rem, 3vw, 2.2rem);
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-strong);
       margin-bottom: 18px;
     }
 
     .article-view-body p {
-      color: #d1d5db;
+      color: var(--text-copy);
       font-size: 1rem;
       line-height: 1.68;
       margin-bottom: 14px;
@@ -1066,7 +1306,7 @@
     .article-view-body h3 {
       font-size: 1.25rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-strong);
       margin: 18px 0 10px;
     }
 
@@ -1076,21 +1316,25 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      color: #d1d5db;
+      color: var(--text-copy);
       line-height: 1.6;
     }
 
-    .c-red { color: #f87171; font-weight: 700; }
-    .c-green { color: #4ade80; font-weight: 700; }
-    .c-yellow { color: #facc15; font-weight: 700; }
+    .c-red { color: #dc2626; font-weight: 700; }
+    .c-green { color: #15803d; font-weight: 700; }
+    .c-yellow { color: #b45309; font-weight: 700; }
+
+    body.theme-dark .c-red { color: #f87171; }
+    body.theme-dark .c-green { color: #4ade80; }
+    body.theme-dark .c-yellow { color: #facc15; }
 
     .btn-back-home {
       margin-top: 8px;
       padding: 10px 16px;
       border-radius: 10px;
-      border: 1px solid #374151;
-      background: #182234;
-      color: #f3f4f6;
+      border: 1px solid var(--border-ctrl);
+      background: var(--bg-btn);
+      color: var(--text-main);
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
@@ -1098,17 +1342,17 @@
 
     .btn-back-home:hover {
       border-color: #22c55e;
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     .site-bottom-footer {
       width: 100%;
       padding: 18px 24px 22px;
-      background: #111827;
-      border-top: 1px solid #1f2937;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-main);
       text-align: center;
       font-size: 0.9rem;
-      color: #9ca3af;
+      color: var(--text-muted);
       line-height: 1.5;
     }
 
@@ -1131,7 +1375,7 @@
       text-align: center;
       font-size: 1.15rem;
       letter-spacing: 2px;
-      color: #9ca3af;
+      color: var(--text-muted);
       font-weight: 700;
       pointer-events: none;
     }
@@ -1141,7 +1385,7 @@
     }
   </style>
 </head>
-<body>
+<body class="theme-dark">
 
   <div id="app-update-banner" class="update-banner" role="alert">
     <span>Доступна нова версія додатка!</span>
@@ -1175,7 +1419,7 @@
 
   <div id="cmd-monitor-panel" class="cmd-monitor-panel" aria-label="Монітор команд">
     <div class="cmd-monitor-header">
-      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.7</span>
+      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.9</span>
       <button id="btn-close-monitor" class="cmd-close-btn" type="button" aria-label="Закрити монітор команд">✕</button>
     </div>
     <div id="antibot-mode-bar" class="antibot-mode-bar">
@@ -1202,6 +1446,26 @@
           <span class="drop-letter">O</span>
         </div>
       </div>
+
+      <div class="pre-main-theme-switcher" aria-label="Тема оформлення">
+        <div class="pre-main-theme-label">Тема оформлення:</div>
+        <div class="theme-buttons-row">
+          <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
+            <span>Чорна</span>
+            <span class="theme-check" data-theme-check="dark"></span>
+          </button>
+          <button type="button" class="theme-btn theme-btn-light" data-theme="light">
+            <span>Біла</span>
+            <span class="theme-new-badge">NEW</span>
+            <span class="theme-check" data-theme-check="light"></span>
+          </button>
+          <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
+            <span>Жовта</span>
+            <span class="theme-new-badge">NEW</span>
+            <span class="theme-check" data-theme-check="yellow"></span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1209,12 +1473,32 @@
   <div id="screen-progress" class="boot-screen">
     <div class="boot-box">
       <div id="progress-title" class="status-text">
-        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.7
+        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.9
       </div>
       <div class="progress-wrapper">
         <div id="progress-bar" class="progress-fill"></div>
       </div>
       <div id="progress-percent" class="percent-text">0%</div>
+
+      <div class="pre-main-theme-switcher" aria-label="Тема оформлення">
+        <div class="pre-main-theme-label">Тема оформлення:</div>
+        <div class="theme-buttons-row">
+          <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
+            <span>Чорна</span>
+            <span class="theme-check" data-theme-check="dark"></span>
+          </button>
+          <button type="button" class="theme-btn theme-btn-light" data-theme="light">
+            <span>Біла</span>
+            <span class="theme-new-badge">NEW</span>
+            <span class="theme-check" data-theme-check="light"></span>
+          </button>
+          <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
+            <span>Жовта</span>
+            <span class="theme-new-badge">NEW</span>
+            <span class="theme-check" data-theme-check="yellow"></span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1245,6 +1529,26 @@
             type="button"
             aria-label="Перейти далі"
           >→</button>
+        </div>
+      </div>
+
+      <div class="pre-main-theme-switcher" aria-label="Тема оформлення">
+        <div class="pre-main-theme-label">Тема оформлення:</div>
+        <div class="theme-buttons-row">
+          <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
+            <span>Чорна</span>
+            <span class="theme-check" data-theme-check="dark"></span>
+          </button>
+          <button type="button" class="theme-btn theme-btn-light" data-theme="light">
+            <span>Біла</span>
+            <span class="theme-new-badge">NEW</span>
+            <span class="theme-check" data-theme-check="light"></span>
+          </button>
+          <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
+            <span>Жовта</span>
+            <span class="theme-new-badge">NEW</span>
+            <span class="theme-check" data-theme-check="yellow"></span>
+          </button>
         </div>
       </div>
     </div>
@@ -1293,6 +1597,26 @@
 
         <div id="antibot-error-msg" class="antibot-error-msg"></div>
       </div>
+
+      <div class="pre-main-theme-switcher" aria-label="Тема оформлення">
+        <div class="pre-main-theme-label">Тема оформлення:</div>
+        <div class="theme-buttons-row">
+          <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
+            <span>Чорна</span>
+            <span class="theme-check" data-theme-check="dark"></span>
+          </button>
+          <button type="button" class="theme-btn theme-btn-light" data-theme="light">
+            <span>Біла</span>
+            <span class="theme-new-badge">NEW</span>
+            <span class="theme-check" data-theme-check="light"></span>
+          </button>
+          <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
+            <span>Жовта</span>
+            <span class="theme-new-badge">NEW</span>
+            <span class="theme-check" data-theme-check="yellow"></span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1314,6 +1638,26 @@
         <div class="status-text">Запуск додатку GALP</div>
         <div class="circle-spinner"></div>
       </div>
+
+      <div class="pre-main-theme-switcher" aria-label="Тема оформлення">
+        <div class="pre-main-theme-label">Тема оформлення:</div>
+        <div class="theme-buttons-row">
+          <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
+            <span>Чорна</span>
+            <span class="theme-check" data-theme-check="dark"></span>
+          </button>
+          <button type="button" class="theme-btn theme-btn-light" data-theme="light">
+            <span>Біла</span>
+            <span class="theme-new-badge">NEW</span>
+            <span class="theme-check" data-theme-check="light"></span>
+          </button>
+          <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
+            <span>Жовта</span>
+            <span class="theme-new-badge">NEW</span>
+            <span class="theme-check" data-theme-check="yellow"></span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1321,7 +1665,7 @@
 
   <aside id="side-drawer" class="side-drawer" aria-label="Бічне меню">
     <div class="drawer-header">
-      <span style="font-weight: 700; color: #ffffff;">Навігація GALP</span>
+      <span style="font-weight: 700; color: var(--text-strong);">Навігація GALP</span>
       <button id="close-drawer" class="close-drawer" type="button" aria-label="Закрити меню">✕</button>
     </div>
     <button type="button" class="drawer-item active" data-tab="home">
@@ -1374,7 +1718,7 @@
       </div>
 
       <div class="version-badge">
-        GALP v0.5.7 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.7 (Бета)
+        GALP v0.5.9 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.9 (Бета)
       </div>
     </header>
 
@@ -1384,20 +1728,42 @@
           <div class="hero-text">
             <h1 class="hero-title">Глобальний Архів Лімінальних Просторів</h1>
             <p id="beta-message" class="hero-message">
-              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.7 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
+              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.6.9 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
             </p>
           </div>
 
-          <div class="plus-emblem-box" aria-label="Емблема з плюсом">
-            <svg viewBox="0 0 185 225" xmlns="http://www.w3.org/2000/svg">
-              <rect x="0" y="0" width="92.5" height="225" fill="#f7c600" />
-              <rect x="92.5" y="0" width="92.5" height="82" fill="#b9e63b" />
-              <rect x="92.5" y="82" width="92.5" height="72" fill="#f43f8e" />
-              <rect x="92.5" y="154" width="92.5" height="71" fill="#47515a" />
-              <circle cx="92.5" cy="112.5" r="54" fill="none" stroke="#090a0c" stroke-width="8" />
-              <rect x="88.5" y="86.5" width="8" height="52" fill="#090a0c" />
-              <rect x="66.5" y="108.5" width="52" height="8" fill="#090a0c" />
-            </svg>
+          <div class="hero-visual-side">
+            <div class="plus-emblem-box" aria-label="Емблема з плюсом">
+              <svg viewBox="0 0 185 225" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="0" width="92.5" height="225" fill="#f7c600" />
+                <rect x="92.5" y="0" width="92.5" height="82" fill="#b9e63b" />
+                <rect x="92.5" y="82" width="92.5" height="72" fill="#f43f8e" />
+                <rect x="92.5" y="154" width="92.5" height="71" fill="#47515a" />
+                <circle cx="92.5" cy="112.5" r="54" fill="none" stroke="#090a0c" stroke-width="8" />
+                <rect x="88.5" y="86.5" width="8" height="52" fill="#090a0c" />
+                <rect x="66.5" y="108.5" width="52" height="8" fill="#090a0c" />
+              </svg>
+            </div>
+
+            <div class="home-theme-selector" aria-label="Вибір теми оформлення">
+              <div class="home-theme-title">Тема оформлення:</div>
+              <div class="home-theme-btns">
+                <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
+                  <span>Чорна</span>
+                  <span class="theme-check" data-theme-check="dark"></span>
+                </button>
+                <button type="button" class="theme-btn theme-btn-light" data-theme="light">
+                  <span>Біла</span>
+                  <span class="theme-new-badge">NEW</span>
+                  <span class="theme-check" data-theme-check="light"></span>
+                </button>
+                <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
+                  <span>Жовта</span>
+                  <span class="theme-new-badge">NEW</span>
+                  <span class="theme-check" data-theme-check="yellow"></span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1679,8 +2045,51 @@
   </div>
 
   <script>
-    const CURRENT_APP_VERSION = '0.5.7';
+    const CURRENT_APP_VERSION = '0.5.9';
     const VERSION_STORAGE_KEY = 'galp_seen_version';
+    const THEME_STORAGE_KEY = 'galp_theme';
+
+    const THEME_META_COLORS = {
+      dark: '#090d16',
+      light: '#f3f4f6',
+      yellow: '#facc15',
+    };
+
+    const themeMetaEl = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme) {
+      const validTheme = ['dark', 'light', 'yellow'].includes(theme) ? theme : 'dark';
+      document.body.classList.remove('theme-dark', 'theme-light', 'theme-yellow');
+      document.body.classList.add(`theme-${validTheme}`);
+
+      if (themeMetaEl) {
+        themeMetaEl.setAttribute('content', THEME_META_COLORS[validTheme]);
+      }
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.theme === validTheme);
+      });
+
+      document.querySelectorAll('.theme-check').forEach((el) => {
+        el.textContent = el.dataset.themeCheck === validTheme ? '✓' : '';
+      });
+
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, validTheme);
+      } catch {}
+    }
+
+    let savedTheme = 'dark';
+    try {
+      savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+    } catch {}
+    applyTheme(savedTheme);
+
+    document.querySelectorAll('.theme-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.theme);
+      });
+    });
 
     const updateBanner = document.getElementById('app-update-banner');
     const updateAppBtn = document.getElementById('btn-update-app');
@@ -1833,7 +2242,7 @@
     skipOsBtn.addEventListener('click', () => {
       skipGalpOsRequested = true;
       setSkipButtonVisible(false);
-      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.6.7', 'warn');
+      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.6.9', 'warn');
       if (typeof activeSkipResolver === 'function') {
         const fn = activeSkipResolver;
         activeSkipResolver = null;
@@ -2409,9 +2818,9 @@
       setSkipButtonVisible(true);
 
       await runProgress(
-        'Встановлення galpOS 0.6.7',
+        'Встановлення galpOS 0.6.9',
         'install-slow',
-        'galpos_install --version=0.6.7'
+        'galpos_install --version=0.6.9'
       );
       await runProgress(
         'Розпакування файлів galpOS',
@@ -2424,9 +2833,9 @@
         'galpos_verify --integrity-check'
       );
       await runProgress(
-        'Запуск galpOS 0.6.7',
+        'Запуск galpOS 0.6.9',
         'medium',
-        'galpos_boot --service=kernel-0.6.7'
+        'galpos_boot --service=kernel-0.6.9'
       );
 
       setSkipButtonVisible(false);
@@ -2441,7 +2850,7 @@
       }
 
       showScreen('screen-galp-app');
-      pushCommand('app_launch --target=GALP --version=0.5.7 (5000ms)', 'active');
+      pushCommand('app_launch --target=GALP --version=0.5.9 (5000ms)', 'active');
       await wait(5000);
       updateLastCommand('app_launch --target=GALP [готово]', 'done');
 
@@ -2454,7 +2863,7 @@
         updateLastCommand('auth_token -> OK', 'done');
       }
 
-      pushCommand('ui_render --screen=main (GALP v0.5.7)', 'done');
+      pushCommand('ui_render --screen=main (GALP v0.5.9)', 'done');
       showScreen('screen-main');
     }
 
