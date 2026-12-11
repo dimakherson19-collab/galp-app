@@ -78,6 +78,21 @@
       --border-ctrl: #38bdf8;
     }
 
+    /* Тема "Противогазний" — кислота в деяких місцях, частинки в повітрі та власна SVG-іконка протигаза */
+    body.theme-gasmask {
+      --bg-main: #070c08;
+      --bg-surface: #0e1710;
+      --bg-elevated: #142217;
+      --bg-btn: #17291b;
+      --text-main: #ecfdf5;
+      --text-strong: #ffffff;
+      --text-copy: #d1fae5;
+      --text-muted: #86efac;
+      --border-main: #1f3b24;
+      --border-soft: #2d5a34;
+      --border-ctrl: #4ade80;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -96,6 +111,16 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
+    /* Кислотні плями та світіння у темі "Противогазний" */
+    body.theme-gasmask {
+      background-image:
+        radial-gradient(ellipse 340px 180px at 14% 22%, rgba(132, 204, 22, 0.22), transparent 72%),
+        radial-gradient(ellipse 280px 150px at 86% 34%, rgba(34, 197, 94, 0.18), transparent 70%),
+        radial-gradient(ellipse 390px 170px at 32% 84%, rgba(163, 230, 53, 0.2), transparent 74%),
+        radial-gradient(ellipse 260px 140px at 78% 78%, rgba(190, 242, 100, 0.15), transparent 72%);
+      background-attachment: fixed;
+    }
+
     .os-brand {
       display: inline-flex;
       align-items: baseline;
@@ -111,17 +136,20 @@
     }
 
     body.theme-dark .os-galp,
-    body.theme-newyear .os-galp {
+    body.theme-newyear .os-galp,
+    body.theme-gasmask .os-galp {
       color: #22c55e;
     }
 
     body.theme-dark .os-letters,
-    body.theme-newyear .os-letters {
+    body.theme-newyear .os-letters,
+    body.theme-gasmask .os-letters {
       color: #3b82f6;
     }
 
-    /* Сніг тільки на фоні — позаду вікон та карток */
-    #newyear-snow-layer {
+    /* Шари фонових ефектів (позаду вікон, z-index: 1) */
+    #newyear-snow-layer,
+    #gasmask-air-layer {
       display: none;
       position: fixed;
       inset: 0;
@@ -131,6 +159,10 @@
     }
 
     body.theme-newyear #newyear-snow-layer {
+      display: block;
+    }
+
+    body.theme-gasmask #gasmask-air-layer {
       display: block;
     }
 
@@ -158,12 +190,56 @@
       }
     }
 
+    .air-particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation-name: airDriftAnim;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes airDriftAnim {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.85);
+        opacity: 0.25;
+      }
+      35% {
+        transform: translate3d(var(--dx1, 26px), var(--dy1, -24px), 0) scale(1.15);
+        opacity: 0.85;
+      }
+      70% {
+        transform: translate3d(var(--dx2, -18px), var(--dy2, -52px), 0) scale(0.95);
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate3d(0, 0, 0) scale(0.85);
+        opacity: 0.25;
+      }
+    }
+
+    .acid-pool {
+      position: fixed;
+      border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%;
+      background: radial-gradient(circle at 35% 35%, rgba(190, 242, 100, 0.34), rgba(101, 163, 13, 0.14) 65%, transparent 100%);
+      box-shadow: 0 0 28px rgba(132, 204, 22, 0.22);
+      pointer-events: none;
+      animation: acidPulse 4.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes acidPulse {
+      0% { transform: scale(0.96) rotate(-2deg); opacity: 0.55; }
+      100% { transform: scale(1.05) rotate(2deg); opacity: 0.9; }
+    }
+
     .boot-screen,
     #screen-main {
       position: relative;
       z-index: 10;
     }
 
+    /* Новорічний декор вікон */
     .ny-window-decor {
       display: none;
       position: relative;
@@ -231,6 +307,62 @@
       filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.55));
     }
 
+    /* Противогазний декор вікон та кислотні підтьоки */
+    .gm-window-decor {
+      display: none;
+      position: relative;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    body.theme-gasmask .gm-window-decor {
+      display: block;
+    }
+
+    .gm-corner-mask {
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      width: 28px;
+      height: 28px;
+      filter: drop-shadow(0 0 7px rgba(132, 204, 22, 0.55));
+    }
+
+    body.theme-gasmask .antibot-card,
+    body.theme-gasmask .hero-layout,
+    body.theme-gasmask .home-info-block,
+    body.theme-gasmask .article-card-btn,
+    body.theme-gasmask .article-view-box,
+    body.theme-gasmask .cmd-monitor-panel,
+    body.theme-gasmask .site-bottom-footer {
+      position: relative;
+      overflow: hidden;
+      border-color: #84cc16;
+      box-shadow: 0 10px 26px rgba(101, 163, 13, 0.16), inset 0 0 22px rgba(132, 204, 22, 0.06);
+    }
+
+    body.theme-gasmask .antibot-card::before,
+    body.theme-gasmask .hero-layout::before,
+    body.theme-gasmask .home-info-block::before,
+    body.theme-gasmask .article-card-btn::before,
+    body.theme-gasmask .article-view-box::before,
+    body.theme-gasmask .cmd-monitor-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 14%;
+      width: 56%;
+      height: 26px;
+      background:
+        radial-gradient(circle 7px at 18% 18%, rgba(163, 230, 53, 0.55), transparent 75%),
+        radial-gradient(ellipse 7px 18px at 20% 55%, rgba(132, 204, 22, 0.48), transparent 75%),
+        radial-gradient(circle 6px at 64% 16%, rgba(190, 242, 100, 0.5), transparent 75%),
+        radial-gradient(ellipse 6px 15px at 66% 50%, rgba(132, 204, 22, 0.42), transparent 75%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Сніг внизу вікон у темі "Новорічна" */
     body.theme-newyear .antibot-card,
     body.theme-newyear .hero-layout,
     body.theme-newyear .home-info-block,
@@ -357,7 +489,8 @@
     }
 
     body.theme-dark .skip-os-btn,
-    body.theme-newyear .skip-os-btn {
+    body.theme-newyear .skip-os-btn,
+    body.theme-gasmask .skip-os-btn {
       color: #60a5fa;
     }
 
@@ -463,6 +596,21 @@
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
     }
 
+    /* Кнопка "Противогазний" з власною SVG-іконкою протигаза */
+    .theme-btn-gasmask {
+      background: #0a140b;
+      color: #ecfdf5;
+      border-color: #84cc16;
+      box-shadow: 0 0 12px rgba(132, 204, 22, 0.24);
+    }
+
+    .gasmask-svg-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
     .ny-btn-front {
       display: inline-flex;
       align-items: center;
@@ -493,7 +641,8 @@
     }
 
     body.theme-dark .theme-check,
-    body.theme-newyear .theme-check {
+    body.theme-newyear .theme-check,
+    body.theme-gasmask .theme-check {
       color: #4ade80;
     }
 
@@ -509,7 +658,6 @@
       line-height: 1.1;
     }
 
-    /* Монітор команд відкривається без опускання активного вікна */
     .cmd-monitor-panel {
       display: none;
       position: fixed;
@@ -595,7 +743,8 @@
     }
 
     body.theme-dark .mode-switch-btn.active,
-    body.theme-newyear .mode-switch-btn.active {
+    body.theme-newyear .mode-switch-btn.active,
+    body.theme-gasmask .mode-switch-btn.active {
       border-color: #4ade80;
       color: #4ade80;
     }
@@ -623,7 +772,8 @@
     }
 
     body.theme-dark .cmd-line.active-cmd,
-    body.theme-newyear .cmd-line.active-cmd {
+    body.theme-newyear .cmd-line.active-cmd,
+    body.theme-gasmask .cmd-line.active-cmd {
       color: #4ade80;
     }
 
@@ -637,7 +787,8 @@
     }
 
     body.theme-dark .cmd-line.warn-cmd,
-    body.theme-newyear .cmd-line.warn-cmd {
+    body.theme-newyear .cmd-line.warn-cmd,
+    body.theme-gasmask .cmd-line.warn-cmd {
       color: #facc15;
       font-weight: 400;
     }
@@ -771,7 +922,8 @@
     }
 
     body.theme-dark .percent-text,
-    body.theme-newyear .percent-text {
+    body.theme-newyear .percent-text,
+    body.theme-gasmask .percent-text {
       color: #4ade80;
     }
 
@@ -824,7 +976,8 @@
     }
 
     body.theme-dark .connector-probe-status,
-    body.theme-newyear .connector-probe-status {
+    body.theme-newyear .connector-probe-status,
+    body.theme-gasmask .connector-probe-status {
       color: #93c5fd;
     }
 
@@ -872,7 +1025,8 @@
     }
 
     body.theme-dark .connector-info-badge,
-    body.theme-newyear .connector-info-badge {
+    body.theme-newyear .connector-info-badge,
+    body.theme-gasmask .connector-info-badge {
       border-color: #60a5fa;
       color: #60a5fa;
     }
@@ -971,7 +1125,8 @@
     }
 
     body.theme-dark .antibot-wait-row,
-    body.theme-newyear .antibot-wait-row {
+    body.theme-newyear .antibot-wait-row,
+    body.theme-gasmask .antibot-wait-row {
       color: #93c5fd;
     }
 
@@ -1032,7 +1187,8 @@
     }
 
     body.theme-dark .dial-segments-count,
-    body.theme-newyear .dial-segments-count {
+    body.theme-newyear .dial-segments-count,
+    body.theme-gasmask .dial-segments-count {
       color: #4ade80;
     }
 
@@ -1071,7 +1227,8 @@
     }
 
     body.theme-dark .antibot-error-msg,
-    body.theme-newyear .antibot-error-msg {
+    body.theme-newyear .antibot-error-msg,
+    body.theme-gasmask .antibot-error-msg {
       color: #f87171;
     }
 
@@ -1097,6 +1254,10 @@
       width: 100%;
       flex-direction: column;
       background: var(--bg-main);
+    }
+
+    body.theme-gasmask #screen-main {
+      background: transparent;
     }
 
     #screen-main.active {
@@ -1252,7 +1413,8 @@
     }
 
     body.theme-dark .drawer-item.active,
-    body.theme-newyear .drawer-item.active {
+    body.theme-newyear .drawer-item.active,
+    body.theme-gasmask .drawer-item.active {
       color: #4ade80;
     }
 
@@ -1389,7 +1551,8 @@
     }
 
     body.theme-dark .jump-here-btn,
-    body.theme-newyear .jump-here-btn {
+    body.theme-newyear .jump-here-btn,
+    body.theme-gasmask .jump-here-btn {
       color: #60a5fa;
     }
 
@@ -1423,7 +1586,8 @@
     }
 
     body.theme-dark .archive-link,
-    body.theme-newyear .archive-link {
+    body.theme-newyear .archive-link,
+    body.theme-gasmask .archive-link {
       color: #60a5fa;
     }
 
@@ -1526,11 +1690,14 @@
     .c-yellow { color: #b45309; font-weight: 700; }
 
     body.theme-dark .c-red,
-    body.theme-newyear .c-red { color: #f87171; }
+    body.theme-newyear .c-red,
+    body.theme-gasmask .c-red { color: #f87171; }
     body.theme-dark .c-green,
-    body.theme-newyear .c-green { color: #4ade80; }
+    body.theme-newyear .c-green,
+    body.theme-gasmask .c-green { color: #4ade80; }
     body.theme-dark .c-yellow,
-    body.theme-newyear .c-yellow { color: #facc15; }
+    body.theme-newyear .c-yellow,
+    body.theme-gasmask .c-yellow { color: #facc15; }
 
     .btn-back-home {
       margin-top: 8px;
@@ -1591,7 +1758,21 @@
 </head>
 <body class="theme-dark">
 
+  <!-- Спільний SVG-шаблон іконки протигаза (оскільки готового смайла протигаза немає) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="gasmask-icon-shape">
+        <path d="M12 3C7.2 3 4.5 6.1 4.5 10.3v4.2c0 1.4.8 2.6 2.1 3.1l2.4 1v2.2h6v-2.2l2.4-1c1.3-.5 2.1-1.7 2.1-3.1v-4.2C19.5 6.1 16.8 3 12 3z" fill="#3f6212" stroke="#bef264" stroke-width="1.6"/>
+        <circle cx="8.8" cy="10.4" r="2.3" fill="#0f172a" stroke="#a3e635" stroke-width="1.4"/>
+        <circle cx="15.2" cy="10.4" r="2.3" fill="#0f172a" stroke="#a3e635" stroke-width="1.4"/>
+        <circle cx="12" cy="15.1" r="2.6" fill="#1e293b" stroke="#84cc16" stroke-width="1.5"/>
+        <circle cx="12" cy="15.1" r="1.1" fill="#bef264"/>
+      </g>
+    </defs>
+  </svg>
+
   <div id="newyear-snow-layer" aria-hidden="true"></div>
+  <div id="gasmask-air-layer" aria-hidden="true"></div>
 
   <div id="boot-corner-controls" class="boot-corner-controls">
     <div class="corner-btn-wrap">
@@ -1640,6 +1821,14 @@
           <span class="theme-new-badge">NEW</span>
           <span class="theme-check" data-theme-check="newyear"></span>
         </button>
+        <button type="button" class="theme-btn theme-btn-gasmask" data-theme="gasmask">
+          <svg class="gasmask-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#gasmask-icon-shape"></use>
+          </svg>
+          <span>Противогазний</span>
+          <span class="theme-new-badge">NEW</span>
+          <span class="theme-check" data-theme-check="gasmask"></span>
+        </button>
       </div>
     </div>
   </div>
@@ -1650,6 +1839,11 @@
         <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
       </div>
       <span class="ny-corner-tree">🎄</span>
+    </div>
+    <div class="gm-window-decor">
+      <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+        <use href="#gasmask-icon-shape"></use>
+      </svg>
     </div>
     <div class="cmd-monitor-header">
       <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1</span>
@@ -1702,6 +1896,11 @@
           </div>
           <span class="ny-corner-tree">🎄</span>
         </div>
+        <div class="gm-window-decor">
+          <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#gasmask-icon-shape"></use>
+          </svg>
+        </div>
         <div class="connector-header-row">
           <div class="connector-title">Перевірка з'єднання з сервером galpConnectorSystem 1.0</div>
           <div class="circle-spinner" aria-hidden="true"></div>
@@ -1738,6 +1937,11 @@
             <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
           </div>
           <span class="ny-corner-tree">🎄</span>
+        </div>
+        <div class="gm-window-decor">
+          <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#gasmask-icon-shape"></use>
+          </svg>
         </div>
         <div class="antibot-top-row">
           <div class="antibot-title">Перевірка на бота galpAntiBot 3.0</div>
@@ -1870,6 +2074,11 @@
             </div>
             <span class="ny-corner-tree">🎄</span>
           </div>
+          <div class="gm-window-decor">
+            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#gasmask-icon-shape"></use>
+            </svg>
+          </div>
           <div class="hero-text">
             <h1 class="hero-title">Глобальний Архів Лімінальних Просторів</h1>
             <p id="beta-message" class="hero-message">
@@ -1916,6 +2125,14 @@
                   <span class="theme-new-badge">NEW</span>
                   <span class="theme-check" data-theme-check="newyear"></span>
                 </button>
+                <button type="button" class="theme-btn theme-btn-gasmask" data-theme="gasmask">
+                  <svg class="gasmask-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#gasmask-icon-shape"></use>
+                  </svg>
+                  <span>Противогазний</span>
+                  <span class="theme-new-badge">NEW</span>
+                  <span class="theme-check" data-theme-check="gasmask"></span>
+                </button>
               </div>
             </div>
           </div>
@@ -1929,6 +2146,11 @@
               </div>
               <span class="ny-corner-tree">🎄</span>
             </div>
+            <div class="gm-window-decor">
+              <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#gasmask-icon-shape"></use>
+              </svg>
+            </div>
             <p class="jump-banner-text">
               Щоб перейти до основної частини інформації натисніть
               <button type="button" id="btn-jump-articles" class="jump-here-btn">СЮДИ</button>
@@ -1941,6 +2163,11 @@
                 <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
               </div>
               <span class="ny-corner-tree">🎄</span>
+            </div>
+            <div class="gm-window-decor">
+              <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#gasmask-icon-shape"></use>
+              </svg>
             </div>
             <h2 class="block-heading">Вітаємо в Архіві!</h2>
             <p class="block-copy">
@@ -1971,6 +2198,11 @@
               </div>
               <span class="ny-corner-tree">🎄</span>
             </div>
+            <div class="gm-window-decor">
+              <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#gasmask-icon-shape"></use>
+              </svg>
+            </div>
             <h2 class="block-heading">Наше програмне забезпечення</h2>
             <p class="block-copy">
               Тепер в нас є своє програмне забезпечення для нашого додатку:
@@ -1990,6 +2222,11 @@
                 </div>
                 <span class="ny-corner-tree">🎄</span>
               </div>
+              <div class="gm-window-decor">
+                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#gasmask-icon-shape"></use>
+                </svg>
+              </div>
               <span class="article-card-title">Рівень 0.1</span>
               <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Є</span>
             </button>
@@ -1999,6 +2236,11 @@
                   <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
                 </div>
                 <span class="ny-corner-tree">🎄</span>
+              </div>
+              <div class="gm-window-decor">
+                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#gasmask-icon-shape"></use>
+                </svg>
               </div>
               <span class="article-card-title">Рівень 37</span>
               <span class="article-card-desc">Клас небезпеки: 1 • Мигдальна вода: Є (дуже рідко)</span>
@@ -2010,6 +2252,11 @@
                 </div>
                 <span class="ny-corner-tree">🎄</span>
               </div>
+              <div class="gm-window-decor">
+                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#gasmask-icon-shape"></use>
+                </svg>
+              </div>
               <span class="article-card-title">Рівень Хаб</span>
               <span class="article-card-desc">Клас небезпеки: -1 • Мигдальна вода: Є</span>
             </button>
@@ -2019,6 +2266,11 @@
                   <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
                 </div>
                 <span class="ny-corner-tree">🎄</span>
+              </div>
+              <div class="gm-window-decor">
+                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#gasmask-icon-shape"></use>
+                </svg>
               </div>
               <span class="article-card-title">Рівень 9223372036854775999</span>
               <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Немає</span>
@@ -2030,6 +2282,11 @@
                 </div>
                 <span class="ny-corner-tree">🎄</span>
               </div>
+              <div class="gm-window-decor">
+                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#gasmask-icon-shape"></use>
+                </svg>
+              </div>
               <span class="article-card-title">Рівень !</span>
               <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є</span>
             </button>
@@ -2039,6 +2296,11 @@
                   <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
                 </div>
                 <span class="ny-corner-tree">🎄</span>
+              </div>
+              <div class="gm-window-decor">
+                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#gasmask-icon-shape"></use>
+                </svg>
               </div>
               <span class="article-card-title">Рівень Веселощі</span>
               <span class="article-card-desc">Клас небезпеки: 5 • Мигдальна вода: Є</span>
@@ -2050,6 +2312,11 @@
                 </div>
                 <span class="ny-corner-tree">🎄</span>
               </div>
+              <div class="gm-window-decor">
+                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#gasmask-icon-shape"></use>
+                </svg>
+              </div>
               <span class="article-card-title">Рівень Веселощі+</span>
               <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є</span>
             </button>
@@ -2059,6 +2326,11 @@
                   <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
                 </div>
                 <span class="ny-corner-tree">🎄</span>
+              </div>
+              <div class="gm-window-decor">
+                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#gasmask-icon-shape"></use>
+                </svg>
               </div>
               <span class="article-card-title">Політика конфіденційності (В РОЗРОБЦІ)</span>
               <span class="article-card-desc">Розділ готується до публікації • GALP / galpOS</span>
@@ -2074,6 +2346,11 @@
               <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
             </div>
             <span class="ny-corner-tree">🎄</span>
+          </div>
+          <div class="gm-window-decor">
+            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#gasmask-icon-shape"></use>
+            </svg>
           </div>
           <h2 class="article-view-title">Рівень 0.1</h2>
           <div class="article-view-body">
@@ -2108,6 +2385,11 @@
             </div>
             <span class="ny-corner-tree">🎄</span>
           </div>
+          <div class="gm-window-decor">
+            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#gasmask-icon-shape"></use>
+            </svg>
+          </div>
           <h2 class="article-view-title">Рівень 37</h2>
           <div class="article-view-body">
             <p>
@@ -2135,6 +2417,11 @@
               <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
             </div>
             <span class="ny-corner-tree">🎄</span>
+          </div>
+          <div class="gm-window-decor">
+            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#gasmask-icon-shape"></use>
+            </svg>
           </div>
           <h2 class="article-view-title">Рівень Хаб</h2>
           <div class="article-view-body">
@@ -2166,6 +2453,11 @@
             </div>
             <span class="ny-corner-tree">🎄</span>
           </div>
+          <div class="gm-window-decor">
+            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#gasmask-icon-shape"></use>
+            </svg>
+          </div>
           <h2 class="article-view-title">Рівень 9223372036854775999</h2>
           <div class="article-view-body">
             <p>
@@ -2196,6 +2488,11 @@
             </div>
             <span class="ny-corner-tree">🎄</span>
           </div>
+          <div class="gm-window-decor">
+            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#gasmask-icon-shape"></use>
+            </svg>
+          </div>
           <h2 class="article-view-title">Рівень !</h2>
           <div class="article-view-body">
             <p>
@@ -2222,6 +2519,11 @@
               <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
             </div>
             <span class="ny-corner-tree">🎄</span>
+          </div>
+          <div class="gm-window-decor">
+            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#gasmask-icon-shape"></use>
+            </svg>
           </div>
           <h2 class="article-view-title">Рівень Веселощі</h2>
           <div class="article-view-body">
@@ -2254,6 +2556,11 @@
             </div>
             <span class="ny-corner-tree">🎄</span>
           </div>
+          <div class="gm-window-decor">
+            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#gasmask-icon-shape"></use>
+            </svg>
+          </div>
           <h2 class="article-view-title">Рівень Веселощі+</h2>
           <div class="article-view-body">
             <p>
@@ -2283,6 +2590,11 @@
             </div>
             <span class="ny-corner-tree">🎄</span>
           </div>
+          <div class="gm-window-decor">
+            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#gasmask-icon-shape"></use>
+            </svg>
+          </div>
           <h2 class="article-view-title">Політика конфіденційності (В РОЗРОБЦІ)</h2>
           <div class="article-view-body">
             <p>
@@ -2310,6 +2622,11 @@
         </div>
         <span class="ny-corner-tree">🎄</span>
       </div>
+      <div class="gm-window-decor">
+        <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#gasmask-icon-shape"></use>
+        </svg>
+      </div>
       © 2026 ГАЛП (Глобальний Архів Лімінальних Просторів) Усі права захищено.
     </footer>
   </div>
@@ -2326,11 +2643,14 @@
       light: '#f3f4f6',
       yellow: '#facc15',
       newyear: '#05070c',
+      gasmask: '#070c08',
     };
 
     const themeMetaEl = document.querySelector('meta[name="theme-color"]');
     const snowLayerEl = document.getElementById('newyear-snow-layer');
+    const airLayerEl = document.getElementById('gasmask-air-layer');
     let snowInitialized = false;
+    let gasmaskAirInitialized = false;
 
     function initNewYearSnow() {
       if (snowInitialized || !snowLayerEl) return;
@@ -2359,13 +2679,69 @@
       }
     }
 
+    function initGasMaskAir() {
+      if (gasmaskAirInitialized || !airLayerEl) return;
+      gasmaskAirInitialized = true;
+
+      const acidSpots = [
+        { left: '6%', top: '16%', w: '190px', h: '95px', delay: '0s' },
+        { left: '76%', top: '28%', w: '170px', h: '88px', delay: '1.2s' },
+        { left: '18%', top: '74%', w: '220px', h: '105px', delay: '2.1s' },
+        { left: '72%', top: '76%', w: '185px', h: '92px', delay: '0.7s' },
+      ];
+
+      acidSpots.forEach((spot) => {
+        const pool = document.createElement('div');
+        pool.className = 'acid-pool';
+        pool.style.left = spot.left;
+        pool.style.top = spot.top;
+        pool.style.width = spot.w;
+        pool.style.height = spot.h;
+        pool.style.animationDelay = spot.delay;
+        airLayerEl.appendChild(pool);
+      });
+
+      const particleCount = 70;
+      const colors = ['#bef264', '#a3e635', '#4ade80', '#fde047', '#86efac'];
+
+      for (let i = 0; i < particleCount; i++) {
+        const p = document.createElement('span');
+        p.className = 'air-particle';
+        const sizePx = (Math.random() * 5 + 3).toFixed(1);
+        const color = colors[i % colors.length];
+        p.style.left = `${(Math.random() * 98).toFixed(2)}%`;
+        p.style.top = `${(Math.random() * 98).toFixed(2)}%`;
+        p.style.width = `${sizePx}px`;
+        p.style.height = `${sizePx}px`;
+        p.style.background = color;
+        p.style.boxShadow = `0 0 8px ${color}`;
+        p.style.animationDuration = `${(Math.random() * 6 + 5).toFixed(2)}s`;
+        p.style.animationDelay = `${(-Math.random() * 10).toFixed(2)}s`;
+        p.style.setProperty('--dx1', `${(Math.random() * 70 - 35).toFixed(0)}px`);
+        p.style.setProperty('--dy1', `${(Math.random() * 60 - 30).toFixed(0)}px`);
+        p.style.setProperty('--dx2', `${(Math.random() * 70 - 35).toFixed(0)}px`);
+        p.style.setProperty('--dy2', `${(Math.random() * 60 - 30).toFixed(0)}px`);
+        airLayerEl.appendChild(p);
+      }
+    }
+
     function applyTheme(theme) {
-      const validTheme = ['dark', 'light', 'yellow', 'newyear'].includes(theme) ? theme : 'dark';
-      document.body.classList.remove('theme-dark', 'theme-light', 'theme-yellow', 'theme-newyear');
+      const validTheme = ['dark', 'light', 'yellow', 'newyear', 'gasmask'].includes(theme)
+        ? theme
+        : 'dark';
+      document.body.classList.remove(
+        'theme-dark',
+        'theme-light',
+        'theme-yellow',
+        'theme-newyear',
+        'theme-gasmask'
+      );
       document.body.classList.add(`theme-${validTheme}`);
 
       if (validTheme === 'newyear') {
         initNewYearSnow();
+      } else if (validTheme === 'gasmask') {
+        initGasMaskAir();
       }
 
       if (themeMetaEl) {
