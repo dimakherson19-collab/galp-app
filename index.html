@@ -1612,7 +1612,9 @@
       });
     }
 
-    const API_BASE = 'const API_BASE =';
+    const API_BASE = window.location.origin.includes('vercel.app')
+      ? ''
+      : 'https://galp-app-1.vercel.app';
     // Коли з'явиться дата-центр, впиши його URL сюди (наприклад, 'https://dc.example.com/api/connector/status')
     const DATACENTER_STATUS_URL = '';
     const CONNECTOR_FALLBACK_CODE = 'GALP-CONN-10-FB';
@@ -1871,7 +1873,6 @@
         return { responded: true, viaFallback: false };
       }
 
-      // Запасна перевірка, якщо основна не спрацювала
       const fallbackUrl = DATACENTER_STATUS_URL
         ? `${DATACENTER_STATUS_URL.replace(/\/+$/, '')}/fallback`
         : '';
@@ -1940,7 +1941,7 @@
 
     async function fetchServerChallenge() {
       try {
-        const res = await fetch('https://galp-app-1.vercel.app/api/challenge', { cache: 'no-store' });
+        const res = await fetch(`${API_BASE}/api/challenge`, { cache: 'no-store' });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data?.ok) {
           return { ok: false, reason: data?.reason || 'Сервер недоступний.' };
@@ -1952,19 +1953,48 @@
     }
 
     async function verifyWithServer(payload) {
+      const endpoint = `${API_BASE}/api/verify-human`;
       try {
-        const res = await fetch(`${API_BASE}/api/verify-human`, {
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         });
         const data = await res.json().catch(() => null);
+
         if (!res.ok || !data?.ok) {
-          return { ok: false, reason: data?.reason || `Помилка перевірки (HTTP ${res.status})` };
+          if (data?.reason) {
+            return {
+              ok: false,
+              reason: data.reason.startsWith('Помилка перевірки')
+                ? data.reason
+                : `Помилка перевірки: ${data.reason}`,
+            };
+          }
+          if (res.status === 404) {
+            return {
+              ok: false,
+              reason: 'Помилка перевірки: маршрут /api/verify-human не знайдено (404). Перевір файл api/index.js та деплой на Vercel.',
+            };
+          }
+          if (res.status === 429) {
+            return {
+              ok: false,
+              reason: 'Помилка перевірки: занадто багато запитів (429). Зачекай хвилину і спробуй ще раз.',
+            };
+          }
+          return {
+            ok: false,
+            reason: `Помилка перевірки: сервер повернув статус HTTP ${res.status}.`,
+          };
         }
+
         return data;
-      } catch {
-        return { ok: false, reason: 'Помилка з’єднання з сервером.' };
+      } catch (err) {
+        return {
+          ok: false,
+          reason: `Помилка перевірки: не вдалося з’єднатися з сервером (${err?.message || 'мережева помилка'}).`,
+        };
       }
     }
 
@@ -2084,7 +2114,7 @@
             setAntiBotModeBarVisible(false);
             squareBtn.classList.remove('checked');
             squareBtn.textContent = '';
-            errorMsg.textContent = result.reason || 'Заблоковано.';
+            errorMsg.textContent = result.reason || 'Помилка перевірки: доступ заблоковано.';
             errorMsg.classList.add('active');
             updateLastCommand('galpAntiBot 3.0 -> BLOCKED', 'warn');
             return;
@@ -2184,7 +2214,7 @@
             setAntiBotModeBarVisible(false);
             squareBtn.classList.remove('checked');
             squareBtn.textContent = '';
-            errorMsg.textContent = result.reason || 'Заблоковано.';
+            errorMsg.textContent = result.reason || 'Помилка перевірки: доступ заблоковано.';
             errorMsg.classList.add('active');
             updateLastCommand(`galpAntiBot 3.0 -> BLOCKED (score ${result.score})`, 'warn');
             return;
@@ -2294,7 +2324,7 @@
       await wait(5000);
       updateLastCommand('app_launch --target=GALP [готово]', 'done');
 
-      pushCommand('auth_token --verify (127.0.0.1:3000)', 'active');
+      pushCommand('auth_token --verify', 'active');
       const tokenCheck = await verifyTokenOnServer(serverToken);
 
       if (!tokenCheck || !tokenCheck.ok) {
