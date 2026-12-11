@@ -126,25 +126,16 @@
       font-weight: 700;
     }
 
-    .os-galp {
-      color: #16a34a;
-    }
-
-    .os-letters {
-      color: #2563eb;
-    }
+    .os-galp { color: #16a34a; }
+    .os-letters { color: #2563eb; }
 
     body.theme-dark .os-galp,
     body.theme-newyear .os-galp,
-    body.theme-gasmask .os-galp {
-      color: #22c55e;
-    }
+    body.theme-gasmask .os-galp { color: #22c55e; }
 
     body.theme-dark .os-letters,
     body.theme-newyear .os-letters,
-    body.theme-gasmask .os-letters {
-      color: #3b82f6;
-    }
+    body.theme-gasmask .os-letters { color: #3b82f6; }
 
     #newyear-snow-layer,
     #gasmask-air-layer {
@@ -156,13 +147,8 @@
       overflow: hidden;
     }
 
-    body.theme-newyear #newyear-snow-layer {
-      display: block;
-    }
-
-    body.theme-gasmask #gasmask-air-layer {
-      display: block;
-    }
+    body.theme-newyear #newyear-snow-layer { display: block; }
+    body.theme-gasmask #gasmask-air-layer { display: block; }
 
     .snowflake-item {
       position: fixed;
@@ -219,7 +205,7 @@
       z-index: 10;
     }
 
-    /* Пасхалка Софії: піксельне яйце внизу головного вікна */
+    /* Пасхалка Софії: велике кольорове піксельне яйце внизу головного вікна */
     #sofia-egg-stage {
       display: none;
       position: fixed;
@@ -233,9 +219,7 @@
       pointer-events: auto;
     }
 
-    #sofia-egg-stage.visible {
-      display: block;
-    }
+    #sofia-egg-stage.visible { display: block; }
 
     .ny-window-decor {
       display: none;
@@ -244,9 +228,7 @@
       z-index: 5;
     }
 
-    body.theme-newyear .ny-window-decor {
-      display: block;
-    }
+    body.theme-newyear .ny-window-decor { display: block; }
 
     .ny-garland-strip {
       display: flex;
@@ -292,17 +274,15 @@
       z-index: 5;
     }
 
-    body.theme-gasmask .gm-window-decor {
-      display: block;
-    }
+    body.theme-gasmask .gm-window-decor { display: block; }
 
     .gm-corner-mask {
       position: absolute;
       top: -8px;
       right: -6px;
-      width: 28px;
-      height: 28px;
-      filter: drop-shadow(0 0 7px rgba(132, 204, 22, 0.55));
+      width: 30px;
+      height: 30px;
+      filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.65));
     }
 
     body.theme-gasmask .antibot-card,
@@ -314,8 +294,8 @@
     body.theme-gasmask .site-bottom-footer {
       position: relative;
       overflow: hidden;
-      border-color: #84cc16;
-      box-shadow: 0 10px 26px rgba(101, 163, 13, 0.16), inset 0 0 22px rgba(132, 204, 22, 0.06);
+      border-color: #4ade80;
+      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.18), inset 0 0 22px rgba(74, 222, 128, 0.08);
     }
 
     body.theme-gasmask .antibot-card::before,
@@ -331,10 +311,10 @@
       width: 56%;
       height: 26px;
       background:
-        radial-gradient(circle 7px at 18% 18%, rgba(163, 230, 53, 0.55), transparent 75%),
-        radial-gradient(ellipse 7px 18px at 20% 55%, rgba(132, 204, 22, 0.48), transparent 75%),
-        radial-gradient(circle 6px at 64% 16%, rgba(190, 242, 100, 0.5), transparent 75%),
-        radial-gradient(ellipse 6px 15px at 66% 50%, rgba(132, 204, 22, 0.42), transparent 75%);
+        radial-gradient(circle 7px at 18% 18%, rgba(74, 222, 128, 0.55), transparent 75%),
+        radial-gradient(ellipse 7px 18px at 20% 55%, rgba(34, 197, 94, 0.48), transparent 75%),
+        radial-gradient(circle 6px at 64% 16%, rgba(163, 230, 53, 0.5), transparent 75%),
+        radial-gradient(ellipse 6px 15px at 66% 50%, rgba(74, 222, 128, 0.42), transparent 75%);
       pointer-events: none;
       z-index: 4;
     }
@@ -380,9 +360,7 @@
 
     body.theme-newyear .home-info-block::after,
     body.theme-newyear .hero-layout::after,
-    body.theme-newyear .article-view-box::after {
-      height: 28px;
-    }
+    body.theme-newyear .article-view-box::after { height: 28px; }
 
     .boot-corner-controls {
       position: fixed;
@@ -397,13 +375,8 @@
       pointer-events: none;
     }
 
-    .boot-corner-controls > * {
-      pointer-events: auto;
-    }
-
-    body.main-open .boot-corner-controls {
-      display: none;
-    }
+    .boot-corner-controls > * { pointer-events: auto; }
+    body.main-open .boot-corner-controls { display: none; }
 
     .corner-btn-wrap {
       position: relative;
@@ -466,13 +439,9 @@
 
     body.theme-dark .skip-os-btn,
     body.theme-newyear .skip-os-btn,
-    body.theme-gasmask .skip-os-btn {
-      color: #60a5fa;
-    }
+    body.theme-gasmask .skip-os-btn { color: #60a5fa; }
 
-    .skip-os-btn:hover {
-      border-color: #3b82f6;
-    }
+    .skip-os-btn:hover { border-color: #3b82f6; }
 
     .top-theme-bar {
       display: inline-flex;
@@ -548,10 +517,10 @@
     .theme-btn-light { background: #ffffff; color: #111827; border-color: #9ca3af; }
     .theme-btn-yellow { background: #f5efe0; color: #29241c; border-color: #c7b792; box-shadow: 0 0 10px rgba(180, 155, 105, 0.18); }
     .theme-btn-newyear { background: #05070c; color: #ffffff; border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.25); }
-    .theme-btn-gasmask { background: #0a140b; color: #ecfdf5; border-color: #84cc16; box-shadow: 0 0 12px rgba(132, 204, 22, 0.24); }
+    .theme-btn-gasmask { background: #08180c; color: #ecfdf5; border-color: #4ade80; box-shadow: 0 0 12px rgba(74, 222, 128, 0.28); }
 
     .gasmask-svg-icon {
-      width: 18px;
+      width: 20px;
       height: 18px;
       flex-shrink: 0;
       display: inline-block;
@@ -576,9 +545,7 @@
 
     body.theme-dark .theme-check,
     body.theme-newyear .theme-check,
-    body.theme-gasmask .theme-check {
-      color: #4ade80;
-    }
+    body.theme-gasmask .theme-check { color: #4ade80; }
 
     .theme-new-badge {
       background: #ef4444;
@@ -688,9 +655,7 @@
 
     body.theme-dark .cmd-line.active-cmd,
     body.theme-newyear .cmd-line.active-cmd,
-    body.theme-gasmask .cmd-line.active-cmd {
-      color: #4ade80;
-    }
+    body.theme-gasmask .cmd-line.active-cmd { color: #4ade80; }
 
     .cmd-line.done-cmd { color: var(--text-muted); }
     .cmd-line.warn-cmd { color: #b45309; font-weight: 700; }
@@ -810,9 +775,7 @@
 
     body.theme-dark .percent-text,
     body.theme-newyear .percent-text,
-    body.theme-gasmask .percent-text {
-      color: #4ade80;
-    }
+    body.theme-gasmask .percent-text { color: #4ade80; }
 
     .circle-spinner {
       width: 24px;
@@ -845,9 +808,7 @@
 
     body.theme-dark .connector-probe-status,
     body.theme-newyear .connector-probe-status,
-    body.theme-gasmask .connector-probe-status {
-      color: #93c5fd;
-    }
+    body.theme-gasmask .connector-probe-status { color: #93c5fd; }
 
     .inline-info-box {
       display: inline-flex;
@@ -951,9 +912,7 @@
 
     body.theme-dark .antibot-wait-row,
     body.theme-newyear .antibot-wait-row,
-    body.theme-gasmask .antibot-wait-row {
-      color: #93c5fd;
-    }
+    body.theme-gasmask .antibot-wait-row { color: #93c5fd; }
 
     .antibot-wait-row.active { display: flex; }
 
@@ -978,9 +937,7 @@
 
     body.theme-dark .dial-segments-count,
     body.theme-newyear .dial-segments-count,
-    body.theme-gasmask .dial-segments-count {
-      color: #4ade80;
-    }
+    body.theme-gasmask .dial-segments-count { color: #4ade80; }
 
     .dial-sec-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
 
@@ -1008,9 +965,7 @@
 
     body.theme-dark .antibot-error-msg,
     body.theme-newyear .antibot-error-msg,
-    body.theme-gasmask .antibot-error-msg {
-      color: #f87171;
-    }
+    body.theme-gasmask .antibot-error-msg { color: #f87171; }
 
     .antibot-error-msg.active { display: block; }
     .launch-row { display: flex; align-items: center; justify-content: center; gap: 16px; }
@@ -1145,9 +1100,7 @@
 
     .drawer-filter-btn:hover,
     .drawer-filter-btn.open,
-    .drawer-filter-btn.has-filter {
-      border-color: #22c55e;
-    }
+    .drawer-filter-btn.has-filter { border-color: #22c55e; }
 
     .drawer-filter-badge {
       padding: 2px 7px;
@@ -1161,9 +1114,7 @@
 
     body.theme-dark .drawer-filter-badge,
     body.theme-newyear .drawer-filter-badge,
-    body.theme-gasmask .drawer-filter-badge {
-      color: #4ade80;
-    }
+    body.theme-gasmask .drawer-filter-badge { color: #4ade80; }
 
     .drawer-filter-options {
       display: none;
@@ -1242,9 +1193,7 @@
 
     body.theme-dark .drawer-item.active,
     body.theme-newyear .drawer-item.active,
-    body.theme-gasmask .drawer-item.active {
-      color: #4ade80;
-    }
+    body.theme-gasmask .drawer-item.active { color: #4ade80; }
 
     .drawer-item.filtered-hidden { display: none; }
     .wip-tag { font-size: 0.75rem; color: var(--text-muted); }
@@ -1259,8 +1208,11 @@
       justify-content: space-between;
       gap: 28px;
       flex-wrap: wrap;
-      background: var(--bg-surface);
+      background:
+        linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(22, 163, 74, 0.08) 55%, rgba(245, 158, 11, 0.09)),
+        var(--bg-surface);
       border: 1px solid var(--border-main);
+      border-left: 5px solid #2563eb;
       border-radius: 16px;
       padding: 28px;
       width: 100%;
@@ -1305,6 +1257,76 @@
       width: 100%;
     }
 
+    /* Кольорові акценти для агітаційних блоків */
+    .home-info-block.promo-jump {
+      border-left: 5px solid #d97706;
+      background:
+        linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(59, 130, 246, 0.06) 60%, transparent),
+        var(--bg-surface);
+    }
+
+    .home-info-block.promo-welcome {
+      border-left: 5px solid #16a34a;
+      background:
+        linear-gradient(120deg, rgba(22, 163, 74, 0.11), rgba(236, 72, 153, 0.05) 55%, rgba(59, 130, 246, 0.07)),
+        var(--bg-surface);
+    }
+
+    .home-info-block.promo-os {
+      border-left: 5px solid #7c3aed;
+      background:
+        linear-gradient(120deg, rgba(124, 58, 237, 0.11), rgba(14, 165, 233, 0.08) 60%, transparent),
+        var(--bg-surface);
+    }
+
+    .promo-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .promo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .promo-pill.pill-green {
+      background: rgba(22, 163, 74, 0.16);
+      color: #15803d;
+      border: 1px solid rgba(22, 163, 74, 0.35);
+    }
+
+    .promo-pill.pill-blue {
+      background: rgba(37, 99, 235, 0.15);
+      color: #1d4ed8;
+      border: 1px solid rgba(37, 99, 235, 0.35);
+    }
+
+    .promo-pill.pill-amber {
+      background: rgba(217, 119, 6, 0.16);
+      color: #b45309;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+
+    body.theme-dark .promo-pill.pill-green,
+    body.theme-newyear .promo-pill.pill-green,
+    body.theme-gasmask .promo-pill.pill-green { color: #4ade80; }
+
+    body.theme-dark .promo-pill.pill-blue,
+    body.theme-newyear .promo-pill.pill-blue,
+    body.theme-gasmask .promo-pill.pill-blue { color: #60a5fa; }
+
+    body.theme-dark .promo-pill.pill-amber,
+    body.theme-newyear .promo-pill.pill-amber,
+    body.theme-gasmask .promo-pill.pill-amber { color: #fbbf24; }
+
     .jump-banner-text { font-size: clamp(1.25rem, 2.4vw, 1.8rem); font-weight: 700; line-height: 1.45; color: var(--text-main); }
 
     .jump-here-btn {
@@ -1322,9 +1344,7 @@
 
     body.theme-dark .jump-here-btn,
     body.theme-newyear .jump-here-btn,
-    body.theme-gasmask .jump-here-btn {
-      color: #60a5fa;
-    }
+    body.theme-gasmask .jump-here-btn { color: #60a5fa; }
 
     .jump-here-btn:hover { opacity: 0.85; }
     .block-heading { font-size: clamp(1.55rem, 2.8vw, 2.15rem); font-weight: 800; color: var(--text-strong); margin-bottom: 14px; line-height: 1.25; }
@@ -1334,9 +1354,7 @@
 
     body.theme-dark .archive-link,
     body.theme-newyear .archive-link,
-    body.theme-gasmask .archive-link {
-      color: #60a5fa;
-    }
+    body.theme-gasmask .archive-link { color: #60a5fa; }
 
     .archive-link:hover { opacity: 0.85; }
     .articles-section { margin-top: 24px; width: 100%; }
@@ -1480,14 +1498,17 @@
 </head>
 <body class="theme-dark">
 
+  <!-- Зелений протигаз з двома лінзами / очима -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <g id="gasmask-icon-shape">
-        <path d="M12 3C7.2 3 4.5 6.1 4.5 10.3v4.2c0 1.4.8 2.6 2.1 3.1l2.4 1v2.2h6v-2.2l2.4-1c1.3-.5 2.1-1.7 2.1-3.1v-4.2C19.5 6.1 16.8 3 12 3z" fill="#3f6212" stroke="#bef264" stroke-width="1.6"/>
-        <circle cx="8.8" cy="10.4" r="2.3" fill="#0f172a" stroke="#a3e635" stroke-width="1.4"/>
-        <circle cx="15.2" cy="10.4" r="2.3" fill="#0f172a" stroke="#a3e635" stroke-width="1.4"/>
-        <circle cx="12" cy="15.1" r="2.6" fill="#1e293b" stroke="#84cc16" stroke-width="1.5"/>
-        <circle cx="12" cy="15.1" r="1.1" fill="#bef264"/>
+        <path d="M12 3C6.9 3 4 6.2 4 10.5v4c0 1.4.8 2.6 2.1 3.1l2.9 1.2v2.2h6v-2.2l2.9-1.2c1.3-.5 2.1-1.7 2.1-3.1v-4C20 6.2 17.1 3 12 3z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5"/>
+        <circle cx="8.4" cy="10.2" r="2.5" fill="#064e3b" stroke="#ecfdf5" stroke-width="1.35"/>
+        <circle cx="8.4" cy="10.2" r="1.05" fill="#a7f3d0"/>
+        <circle cx="15.6" cy="10.2" r="2.5" fill="#064e3b" stroke="#ecfdf5" stroke-width="1.35"/>
+        <circle cx="15.6" cy="10.2" r="1.05" fill="#a7f3d0"/>
+        <circle cx="12" cy="15.3" r="2.4" fill="#14532d" stroke="#86efac" stroke-width="1.4"/>
+        <circle cx="12" cy="15.3" r="0.95" fill="#dcfce7"/>
       </g>
     </defs>
   </svg>
@@ -1818,6 +1839,11 @@
             </svg>
           </div>
           <div class="hero-text">
+            <div class="promo-pill-row">
+              <span class="promo-pill pill-blue">АРХІВ 2026</span>
+              <span class="promo-pill pill-green">РЕАЛЬНІ ПРОСТОРИ</span>
+              <span class="promo-pill pill-amber">galpOS BETA</span>
+            </div>
             <h1 class="hero-title">Глобальний Архів Лімінальних Просторів</h1>
             <p id="beta-message" class="hero-message">
               Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.3 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
@@ -1877,7 +1903,7 @@
         </div>
 
         <div class="home-blocks-stack">
-          <div class="home-info-block">
+          <div class="home-info-block promo-jump">
             <div class="ny-window-decor">
               <div class="ny-garland-strip">
                 <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
@@ -1889,13 +1915,16 @@
                 <use href="#gasmask-icon-shape"></use>
               </svg>
             </div>
+            <div class="promo-pill-row">
+              <span class="promo-pill pill-amber">ШВИДКИЙ ПЕРЕХІД</span>
+            </div>
             <p class="jump-banner-text">
               Щоб перейти до основної частини інформації натисніть
               <button type="button" id="btn-jump-articles" class="jump-here-btn">СЮДИ</button>
             </p>
           </div>
 
-          <div class="home-info-block">
+          <div class="home-info-block promo-welcome">
             <div class="ny-window-decor">
               <div class="ny-garland-strip">
                 <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
@@ -1906,6 +1935,9 @@
               <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
                 <use href="#gasmask-icon-shape"></use>
               </svg>
+            </div>
+            <div class="promo-pill-row">
+              <span class="promo-pill pill-green">БЕКРУМС • ДРІМКОР • ВЕЙРКОР • ТРАВМАКОР</span>
             </div>
             <h2 class="block-heading">Вітаємо в Архіві!</h2>
             <p class="block-copy">
@@ -1924,7 +1956,7 @@
             </p>
           </div>
 
-          <div class="home-info-block">
+          <div class="home-info-block promo-os">
             <div class="ny-window-decor">
               <div class="ny-garland-strip">
                 <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
@@ -1935,6 +1967,10 @@
               <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
                 <use href="#gasmask-icon-shape"></use>
               </svg>
+            </div>
+            <div class="promo-pill-row">
+              <span class="promo-pill pill-blue">ВЛАСНА СИСТЕМА</span>
+              <span class="promo-pill pill-green">АКТИВНА РОЗРОБКА</span>
             </div>
             <h2 class="block-heading">Наше програмне забезпечення</h2>
             <p class="block-copy">
@@ -2194,7 +2230,7 @@
       });
 
       const particleCount = 70;
-      const colors = ['#bef264', '#a3e635', '#4ade80', '#fde047', '#86efac'];
+      const colors = ['#4ade80', '#22c55e', '#a3e635', '#38bdf8', '#86efac'];
 
       for (let i = 0; i < particleCount; i++) {
         const p = document.createElement('span');
@@ -2271,7 +2307,7 @@
       });
     }
 
-    /* Пасхалка Софії: велике піксельне яйце внизу головного вікна */
+    /* Пасхалка Софії: кольорове яйце, зелений протигаз з двома очима */
     (() => {
       const canvas = document.getElementById('sofia-egg-stage');
       if (!canvas) return;
@@ -2281,23 +2317,23 @@
       const PX = 6;
       const EGG_TOP = [
         '.....111111.....',
-        '...1111111111...',
-        '..111111111111..',
-        '.11111111111111.',
-        '.11111222221111.',
-        '1111122222221111',
-        '1111223333221111',
-        '1112233113322111',
-        '1122331111332211',
+        '...1122222211...',
+        '..123333333321..',
+        '.12344444444321.',
+        '.12345555554321.',
+        '1234566666654321',
+        '1234677777643211',
+        '1235672227653211',
+        '1245672227654211',
       ];
       const EGG_BOTTOM = [
-        '1122113311332211',
-        '1112211133112211',
-        '1111222222221111',
-        '.11112222221111.',
-        '.11111222221111.',
-        '..111112222111..',
-        '...1111222211...',
+        '1245672227654211',
+        '1235672227653211',
+        '1234566666654321',
+        '.12345555554321.',
+        '.12344444444321.',
+        '..123333333321..',
+        '...1122222211...',
         '.....111111.....',
       ];
       const SOFIA = [
@@ -2318,25 +2354,38 @@
         '.....77....77...',
         '................',
       ];
+      /* Зелений протигаз з 2 лінзами/очима */
+      const GASMASK_2EYES = [
+        '.......111111.......',
+        '.....1122222211.....',
+        '....122222222221....',
+        '...122333322333321...',
+        '...122344322344321...',
+        '...122333322333321...',
+        '...122222555222221...',
+        '....1222256522221...',
+        '.....112222222211...',
+        '.......11111111.....',
+      ];
       const UFO = [
-        '.......444444.......',
-        '.....4455555544.....',
-        '...44555555555544...',
-        '.111111111111111111.',
-        '11211211211211211211',
-        '.111111111111111111.',
-        '.....11......11.....',
+        '.......777777.......',
+        '.....7744444477.....',
+        '...77444444444477...',
+        '.333333333333333333.',
+        '33633533433533633333',
+        '.333333333333333333.',
+        '.....33......33.....',
         '....................',
       ];
       const PAL = {
-        '1': '#e5e7eb',
-        '2': '#9ca3af',
-        '3': '#111827',
-        '4': '#94a3b8',
-        '5': '#cbd5e1',
-        '6': '#1e293b',
-        '7': '#78350f',
-        '8': '#f8fafc',
+        '1': '#ef4444', // червоний / темно-зелений контур
+        '2': '#22c55e', // яскраво-зелений (протигаз і смуги)
+        '3': '#38bdf8', // блакитний / лінзи
+        '4': '#facc15', // золотисто-жовтий / зіниці
+        '5': '#a855f7', // фіолетовий / фільтр
+        '6': '#ec4899', // рожевий / вогники
+        '7': '#f97316', // оранжевий / купол тарілки
+        '8': '#f8fafc', // світлий
       };
 
       function drawGrid(grid, x, y, scale = PX) {
@@ -2376,19 +2425,22 @@
             const shake = (t % 2.2) < 0.45 ? Math.sin(t * 55) * 4 : 0;
             drawGrid(EGG_TOP, bx + shake, by - EGG_TOP.length * PX);
             drawGrid(EGG_BOTTOM, bx + shake, by);
+            /* Маленький зелений протигаз з двома очима поруч із яйцем */
+            drawGrid(GASMASK_2EYES, bx - 68, by - 58, 3);
           } else if (stage === 'dance') {
             drawGrid(EGG_BOTTOM, bx, by);
-            const beamW = 48 + Math.sin(t * 12) * 5;
+            const beamW = 50 + Math.sin(t * 12) * 6;
             const g = ctx.createLinearGradient(0, by, 0, 18);
-            g.addColorStop(0, 'rgba(254, 249, 195, 0.9)');
-            g.addColorStop(0.6, 'rgba(250, 204, 21, 0.35)');
-            g.addColorStop(1, 'rgba(250, 204, 21, 0)');
+            g.addColorStop(0, 'rgba(250, 204, 21, 0.85)');
+            g.addColorStop(0.5, 'rgba(56, 189, 248, 0.35)');
+            g.addColorStop(1, 'rgba(236, 72, 153, 0)');
             ctx.fillStyle = g;
             ctx.fillRect(bx + 48 - beamW / 2, 18, beamW, by - 18);
 
             const jump = Math.abs(Math.sin(t * 6)) * 24;
             const tilt = Math.sin(t * 10) * 10;
             drawGrid(SOFIA, bx + tilt, by - 78 - jump);
+            drawGrid(GASMASK_2EYES, bx - 66, by - 64 - jump * 0.6, 3);
           } else {
             drawGrid(EGG_BOTTOM, bx, by);
             const p = Math.min(1, t / 0.8);
@@ -2397,8 +2449,9 @@
 
             if (p >= 0.65) {
               const gg = ctx.createLinearGradient(0, uy + 36, 0, by);
-              gg.addColorStop(0, 'rgba(74, 222, 128, 0.72)');
-              gg.addColorStop(1, 'rgba(34, 197, 94, 0.08)');
+              gg.addColorStop(0, 'rgba(74, 222, 128, 0.75)');
+              gg.addColorStop(0.5, 'rgba(56, 189, 248, 0.35)');
+              gg.addColorStop(1, 'rgba(250, 204, 21, 0.12)');
               ctx.fillStyle = gg;
               ctx.beginPath();
               ctx.moveTo(ux + 35, uy + 36);
