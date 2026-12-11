@@ -1,15 +1,5 @@
 const crypto = require('node:crypto');
-
-let getConnectorStatus = () => ({ ok: true, mode: 'vercel', status: 'online' });
-for (const candidate of ['../connector', '../server/connector']) {
-  try {
-    const mod = require(candidate);
-    if (mod && typeof mod.getConnectorStatus === 'function') {
-      getConnectorStatus = mod.getConnectorStatus;
-      break;
-    }
-  } catch {}
-}
+const { getConnectorStatus } = require('../server/connector');
 
 const CHALLENGE_TTL_MS = 3 * 60 * 1000;
 const TOKEN_TTL_MS = 10 * 60 * 1000;
@@ -20,7 +10,6 @@ const MIN_HOLD_DURATION_MS = 4500;
 const SERVER_SECRET = process.env.SERVER_SECRET || 'galp-static-secret-key-2026';
 
 const challenges = new Map();
-const usedChallenges = new Map();
 const issuedTokens = new Map();
 const attemptBuckets = new Map();
 
@@ -30,9 +19,6 @@ function cleanupExpired() {
   const now = Date.now();
   for (const [id, item] of challenges.entries()) {
     if (now > item.expiresAt || item.used) challenges.delete(id);
-  }
-  for (const [id, exp] of usedChallenges.entries()) {
-    if (now > exp) usedChallenges.delete(id);
   }
   for (const [token, info] of issuedTokens.entries()) {
     if (now > info.expiresAt) issuedTokens.delete(token);
@@ -102,74 +88,8 @@ function calculateSuspicionScore({ trapName, trapCode, trapExtra, trapTriggered,
   return checkCounter % 2 === 0 ? 0.5 : 0.9;
 }
 
-function signData(payloadBase64) {
+function signToken(payloadBase64) {
   return crypto.createHmac('sha256', SERVER_SECRET).update(payloadBase64).digest('base64url');
-}
-
-function createChallenge(now = Date.now()) {
-  const expiresAt = now + CHALLENGE_TTL_MS;
-  const rawId = crypto.randomBytes(12).toString('hex');
-  const payload = {
-    id: rawId,
-    iat: now,
-    exp: expiresAt,
-  };
-  const payloadBase64 = Buffer.from(JSON.stringify(payload)).toString('base64url');
-  const sig = signData(payloadBase64);
-  const challengeId = `${payloadBase64}.${sig}`;
-
-  challenges.set(challengeId, { createdAt: now, expiresAt, used: false });
-  return challengeId;
-}
-
-function consumeChallenge(challengeId) {
-  if (!challengeId || typeof challengeId !== 'string') {
-    return { ok: false, reason: 'Відсутній challengeId.' };
-  }
-
-  if (usedChallenges.has(challengeId)) {
-    return { ok: false, reason: 'Завдання вже використане.' };
-  }
-
-  const parts = challengeId.split('.');
-  if (parts.length !== 2) {
-    return { ok: false, reason: 'Некоректний формат challengeId.' };
-  }
-
-  const [payloadBase64, sig] = parts;
-  const expectedSig = signData(payloadBase64);
-  const sigBuf = Buffer.from(sig);
-  const expectedBuf = Buffer.from(expectedSig);
-
-  if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
-    return { ok: false, reason: 'Недійсний підпис challengeId.' };
-  }
-
-  let payload;
-  try {
-    payload = JSON.parse(Buffer.from(payloadBase64, 'base64url').toString('utf8'));
-  } catch {
-    return { ok: false, reason: 'Пошкоджені дані challengeId.' };
-  }
-
-  if (!payload || typeof payload.exp !== 'number') {
-    return { ok: false, reason: 'Неповні дані challengeId.' };
-  }
-
-  const localEntry = challenges.get(challengeId);
-  if (localEntry?.used) {
-    return { ok: false, reason: 'Завдання вже використане.' };
-  }
-
-  const effectiveExp = Math.min(payload.exp, localEntry?.expiresAt || payload.exp);
-  if (Date.now() > effectiveExp) {
-    return { ok: false, reason: 'Час дії завдання сплив.' };
-  }
-
-  challenges.delete(challengeId);
-  usedChallenges.set(challengeId, payload.exp);
-
-  return { ok: true };
 }
 
 function createSignedToken(score, blocked) {
@@ -182,7 +102,7 @@ function createSignedToken(score, blocked) {
     nonce: crypto.randomBytes(6).toString('hex'),
   };
   const payloadBase64 = Buffer.from(JSON.stringify(payload)).toString('base64url');
-  const sig = signData(payloadBase64);
+  const sig = signToken(payloadBase64);
   const token = `${payloadBase64}.${sig}`;
 
   issuedTokens.set(token, {
@@ -201,7 +121,7 @@ function verifySignedToken(token) {
   if (parts.length !== 2) return { valid: false, reason: 'Некоректний формат токена.' };
 
   const [payloadBase64, sig] = parts;
-  const expectedSig = signData(payloadBase64);
+  const expectedSig = signToken(payloadBase64);
   const sigBuf = Buffer.from(sig);
   const expectedBuf = Buffer.from(expectedSig);
 
@@ -265,16 +185,17 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const fullUrl = String(req.url || '');
+  const urlPath = new URL(req.url, `https://${req.headers.host || 'localhost'}`).pathname;
   const clientKey = getClientKey(req);
 
-  if (req.method === 'GET' && fullUrl.includes('/challenge')) {
+  if (req.method === 'GET' && urlPath === '/api/challenge') {
     const limit = checkRateLimit(clientKey);
     if (!limit.allowed) {
       return sendJson(res, 429, { ok: false, retryAfterSec: limit.retryAfterSec, reason: limit.reason });
     }
+    const challengeId = crypto.randomBytes(16).toString('hex');
     const now = Date.now();
-    const challengeId = createChallenge(now);
+    challenges.set(challengeId, { createdAt: now, expiresAt: now + CHALLENGE_TTL_MS, used: false });
     return sendJson(res, 200, {
       ok: true,
       challengeId,
@@ -283,15 +204,11 @@ module.exports = async (req, res) => {
     });
   }
 
-  if (req.method === 'GET' && fullUrl.includes('/connector/status')) {
-    try {
-      return sendJson(res, 200, getConnectorStatus());
-    } catch (err) {
-      return sendJson(res, 500, { ok: false, reason: err.message || 'Помилка статусу коннектора.' });
-    }
+  if (req.method === 'GET' && urlPath === '/api/connector/status') {
+    return sendJson(res, 200, getConnectorStatus());
   }
 
-  if (req.method === 'POST' && fullUrl.includes('/verify-human')) {
+  if (req.method === 'POST' && urlPath === '/api/verify-human') {
     const limit = checkRateLimit(clientKey);
     if (!limit.allowed) {
       return sendJson(res, 429, { ok: false, retryAfterSec: limit.retryAfterSec, reason: limit.reason });
@@ -300,9 +217,18 @@ module.exports = async (req, res) => {
       const body = await parseJsonBody(req);
       const { challengeId, trapName, trapCode, trapExtra, trapTriggered, holdCompleted, holdDurationMs, forceMode } = body || {};
 
-      const challengeCheck = consumeChallenge(challengeId);
-      if (!challengeCheck.ok) {
-        return sendJson(res, 400, { ok: false, reason: challengeCheck.reason });
+      if (!challengeId || typeof challengeId !== 'string') {
+        return sendJson(res, 400, { ok: false, reason: 'Відсутній challengeId.' });
+      }
+
+      const challenge = challenges.get(challengeId);
+      if (!challenge) {
+        return sendJson(res, 400, { ok: false, reason: 'Завдання не знайдено або вже використане.' });
+      }
+      challenges.delete(challengeId);
+
+      if (challenge.used || Date.now() > challenge.expiresAt) {
+        return sendJson(res, 400, { ok: false, reason: 'Час дії завдання сплив.' });
       }
 
       const score = calculateSuspicionScore({ trapName, trapCode, trapExtra, trapTriggered, forceMode });
@@ -315,7 +241,9 @@ module.exports = async (req, res) => {
       if (score === 0.5) {
         const validHold = Boolean(holdCompleted) && typeof holdDurationMs === 'number' && holdDurationMs >= MIN_HOLD_DURATION_MS;
         if (!validHold) {
-          const nextChallengeId = createChallenge(Date.now());
+          const nextChallengeId = crypto.randomBytes(16).toString('hex');
+          const now = Date.now();
+          challenges.set(nextChallengeId, { createdAt: now, expiresAt: now + CHALLENGE_TTL_MS, used: false });
           return sendJson(res, 200, { ok: true, status: 'extra_check', score: 0.5, nextChallengeId });
         }
         const token = createSignedToken(0.85, false);
@@ -329,7 +257,7 @@ module.exports = async (req, res) => {
     }
   }
 
-  if (req.method === 'POST' && fullUrl.includes('/verify-token')) {
+  if (req.method === 'POST' && urlPath === '/api/verify-token') {
     try {
       const body = await parseJsonBody(req);
       const result = verifySignedToken(body?.token);
@@ -340,5 +268,5 @@ module.exports = async (req, res) => {
     }
   }
 
-  sendJson(res, 404, { ok: false, reason: 'Не знайдено: ' + fullUrl });
+  sendJson(res, 404, { ok: false, reason: 'Не знайдено.' });
 };
