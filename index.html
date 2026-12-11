@@ -205,8 +205,8 @@
       z-index: 10;
     }
 
-    /* Пасхалка Софії: велике кольорове піксельне яйце внизу головного вікна */
-    #sofia-egg-stage {
+    /* Пасхалка Софії: велике кольорове піксельне яйце внизу головного вікна + знак "i" */
+    #sofia-egg-wrap {
       display: none;
       position: fixed;
       right: 22px;
@@ -214,12 +214,69 @@
       width: 240px;
       height: 230px;
       z-index: 950;
+      pointer-events: none;
+    }
+
+    #sofia-egg-wrap.visible { display: block; }
+
+    #sofia-egg-stage {
+      display: block;
+      width: 240px;
+      height: 230px;
       cursor: pointer;
       image-rendering: pixelated;
       pointer-events: auto;
     }
 
-    #sofia-egg-stage.visible { display: block; }
+    .egg-info-btn {
+      position: absolute;
+      top: 4px;
+      left: 16px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid #38bdf8;
+      background: var(--bg-surface);
+      color: #38bdf8;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .egg-info-btn:hover {
+      transform: scale(1.08);
+      background: var(--bg-elevated);
+    }
+
+    .egg-info-popover {
+      display: none;
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 10px);
+      width: 270px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-ctrl);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      text-align: left;
+      pointer-events: auto;
+    }
+
+    .egg-info-popover.open {
+      display: block;
+    }
 
     .ny-window-decor {
       display: none;
@@ -1257,7 +1314,6 @@
       width: 100%;
     }
 
-    /* Кольорові акценти для агітаційних блоків */
     .home-info-block.promo-jump {
       border-left: 5px solid #d97706;
       background:
@@ -2156,8 +2212,14 @@
     </footer>
   </div>
 
-  <!-- Піксельне полотно пасхалки Софії -->
-  <canvas id="sofia-egg-stage" width="240" height="230" title="Пасхалка Софії"></canvas>
+  <!-- Піксельне полотно пасхалки Софії + напис "i" -->
+  <div id="sofia-egg-wrap">
+    <div id="sofia-egg-popover" class="egg-info-popover" role="tooltip">
+      Рекомендуємо запускати пасхалку з яйцем з чорною, новорічною або притивогазною темою
+    </div>
+    <button id="sofia-egg-info-btn" class="egg-info-btn" type="button" aria-label="Інформація про пасхалку" aria-expanded="false">i</button>
+    <canvas id="sofia-egg-stage" width="240" height="230" title="Пасхалка Софії"></canvas>
+  </div>
 
   <div class="footer-os">
     Powered by <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>
@@ -2307,12 +2369,35 @@
       });
     }
 
-    /* Пасхалка Софії: один зелений протигаз з 2 лінзами і фільтром на персонажі + збільшене тіло */
+    /* Пасхалка Софії: один зелений протигаз з 2 лінзами і фільтром на персонажі + збільшене тіло + кнопка "i" */
     (() => {
+      const wrap = document.getElementById('sofia-egg-wrap');
       const canvas = document.getElementById('sofia-egg-stage');
-      if (!canvas) return;
+      const infoBtn = document.getElementById('sofia-egg-info-btn');
+      const popover = document.getElementById('sofia-egg-popover');
+      if (!wrap || !canvas) return;
       const ctx = canvas.getContext('2d');
       ctx.imageSmoothingEnabled = false;
+
+      if (infoBtn && popover) {
+        const togglePopover = (e) => {
+          e.stopPropagation();
+          const next = !popover.classList.contains('open');
+          popover.classList.toggle('open', next);
+          infoBtn.setAttribute('aria-expanded', String(next));
+        };
+        infoBtn.addEventListener('click', togglePopover);
+        infoBtn.addEventListener('mouseenter', () => {
+          popover.classList.add('open');
+          infoBtn.setAttribute('aria-expanded', 'true');
+        });
+        document.addEventListener('click', (e) => {
+          if (!wrap.contains(e.target)) {
+            popover.classList.remove('open');
+            infoBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
 
       const PX = 6;
       const EGG_TOP = [
@@ -2337,7 +2422,6 @@
         '.....111111.....',
       ];
 
-      /* Голова у зеленому протигазі (2 лінзи + фільтр) — розмір голови збережено, тіло збільшене */
       const SOFIA_HEAD = [
         '.....777777.....',
         '....77222277....',
@@ -2351,7 +2435,6 @@
         '......222222......',
       ];
 
-      /* Збільшене тіло та ноги */
       const SOFIA_BODY_LARGE = [
         '..88888888888888..',
         '.8888888888888888.',
@@ -2377,14 +2460,14 @@
       ];
 
       const PAL = {
-        '1': '#ef4444', // червоний
-        '2': '#22c55e', // яскраво-зелений протигаз
-        '3': '#38bdf8', // блакитні лінзи
-        '4': '#facc15', // жовтий відблиск лінз
-        '5': '#15803d', // темніший зелений фільтр
-        '6': '#a3e635', // салатова деталь фільтра
-        '7': '#f97316', // оранжевий
-        '8': '#f8fafc', // біле тіло
+        '1': '#ef4444',
+        '2': '#22c55e',
+        '3': '#38bdf8',
+        '4': '#facc15',
+        '5': '#15803d',
+        '6': '#a3e635',
+        '7': '#f97316',
+        '8': '#f8fafc',
       };
 
       function drawGrid(grid, x, y, scale = PX) {
@@ -2400,7 +2483,6 @@
       }
 
       function drawCharacter(x, y, scale = PX) {
-        /* Центруємо ширше тіло під головою */
         const bodyOffsetX = -1 * scale;
         const headBottomY = y + SOFIA_HEAD.length * scale;
         drawGrid(SOFIA_BODY_LARGE, x + bodyOffsetX, headBottomY, scale);
@@ -2420,7 +2502,7 @@
       function frame(now) {
         const mainScreen = document.getElementById('screen-main');
         const active = Boolean(mainScreen && mainScreen.classList.contains('active'));
-        canvas.classList.toggle('visible', active);
+        wrap.classList.toggle('visible', active);
 
         if (active) {
           const t = (now - t0) / 1000;
