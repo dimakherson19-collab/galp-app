@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090d16" />
-  <title>GALP v0.6 — galpOS 0.7</title>
+  <title>GALP v0.6.1 — galpOS 0.8.1</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <style>
@@ -64,6 +64,21 @@
       --border-ctrl: #a16207;
     }
 
+    /* Новорічна тема — завжди чорний фон, гірлянди, ялинки та багато снігу */
+    body.theme-newyear {
+      --bg-main: #05070c;
+      --bg-surface: #0b111e;
+      --bg-elevated: #111b2e;
+      --bg-btn: #132038;
+      --text-main: #f8fafc;
+      --text-strong: #ffffff;
+      --text-copy: #dbeafe;
+      --text-muted: #93c5fd;
+      --border-main: #1e3a5f;
+      --border-soft: #2563eb;
+      --border-ctrl: #38bdf8;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -96,12 +111,166 @@
       color: #2563eb;
     }
 
-    body.theme-dark .os-galp {
+    body.theme-dark .os-galp,
+    body.theme-newyear .os-galp {
       color: #22c55e;
     }
 
-    body.theme-dark .os-letters {
+    body.theme-dark .os-letters,
+    body.theme-newyear .os-letters {
       color: #3b82f6;
+    }
+
+    /* Шаруватий снігопад поверх усього екрана у темі "Новорічна" */
+    #newyear-snow-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    body.theme-newyear #newyear-snow-layer {
+      display: block;
+    }
+
+    .snowflake-item {
+      position: fixed;
+      top: -24px;
+      color: #ffffff;
+      text-shadow: 0 0 8px rgba(186, 230, 253, 0.85);
+      pointer-events: none;
+      will-change: transform;
+      animation-name: snowFallAnim;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snowFallAnim {
+      0% {
+        transform: translate3d(0, -24px, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(var(--drift, 18px), 50vh, 0) rotate(180deg);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift, 18px) * -0.5), 106vh, 0) rotate(360deg);
+      }
+    }
+
+    /* Гірлянди та ялинки на вікнах/картках у темі "Новорічна" */
+    .ny-window-decor {
+      display: none;
+      position: relative;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    body.theme-newyear .ny-window-decor {
+      display: block;
+    }
+
+    .ny-garland-strip {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 4px 10px 6px;
+      margin: -6px -6px 10px;
+      border-top: 2px solid rgba(148, 163, 184, 0.45);
+      border-radius: 12px 12px 0 0;
+    }
+
+    .ny-bulb {
+      width: 9px;
+      height: 13px;
+      border-radius: 50% 50% 45% 45%;
+      display: inline-block;
+      animation: bulbBlink 1.4s ease-in-out infinite alternate;
+    }
+
+    .ny-bulb:nth-child(4n + 1) {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+      animation-delay: 0s;
+    }
+
+    .ny-bulb:nth-child(4n + 2) {
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation-delay: 0.35s;
+    }
+
+    .ny-bulb:nth-child(4n + 3) {
+      background: #facc15;
+      box-shadow: 0 0 10px #facc15;
+      animation-delay: 0.7s;
+    }
+
+    .ny-bulb:nth-child(4n) {
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      animation-delay: 1.05s;
+    }
+
+    @keyframes bulbBlink {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    .ny-corner-tree {
+      position: absolute;
+      top: -10px;
+      right: -8px;
+      font-size: 1.55rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.55));
+    }
+
+    /* Багато снігу, що лежить внизу вікон та блоків */
+    body.theme-newyear .antibot-card,
+    body.theme-newyear .hero-layout,
+    body.theme-newyear .home-info-block,
+    body.theme-newyear .article-card-btn,
+    body.theme-newyear .article-view-box,
+    body.theme-newyear .cmd-monitor-panel,
+    body.theme-newyear .site-bottom-footer {
+      position: relative;
+      overflow: hidden;
+      border-color: #38bdf8;
+      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.16), inset 0 -16px 24px rgba(255, 255, 255, 0.08);
+    }
+
+    body.theme-newyear .antibot-card::after,
+    body.theme-newyear .hero-layout::after,
+    body.theme-newyear .home-info-block::after,
+    body.theme-newyear .article-card-btn::after,
+    body.theme-newyear .article-view-box::after,
+    body.theme-newyear .cmd-monitor-panel::after,
+    body.theme-newyear .site-bottom-footer::after {
+      content: '';
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      bottom: -2px;
+      height: 22px;
+      background:
+        radial-gradient(ellipse 38px 14px at 10% 100%, #ffffff 72%, transparent 74%),
+        radial-gradient(ellipse 52px 18px at 27% 100%, #f8fafc 74%, transparent 76%),
+        radial-gradient(ellipse 44px 15px at 46% 100%, #ffffff 72%, transparent 74%),
+        radial-gradient(ellipse 58px 20px at 66% 100%, #f1f5f9 74%, transparent 76%),
+        radial-gradient(ellipse 46px 16px at 84% 100%, #ffffff 72%, transparent 74%),
+        radial-gradient(ellipse 40px 14px at 96% 100%, #f8fafc 72%, transparent 74%),
+        linear-gradient(to top, #ffffff 0%, #f8fafc 45%, transparent 100%);
+      filter: drop-shadow(0 -2px 6px rgba(255, 255, 255, 0.45));
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    body.theme-newyear .home-info-block::after,
+    body.theme-newyear .hero-layout::after,
+    body.theme-newyear .article-view-box::after {
+      height: 28px;
     }
 
     .boot-corner-controls {
@@ -184,7 +353,8 @@
       color: #2563eb;
     }
 
-    body.theme-dark .skip-os-btn {
+    body.theme-dark .skip-os-btn,
+    body.theme-newyear .skip-os-btn {
       color: #60a5fa;
     }
 
@@ -283,6 +453,32 @@
       border-color: #ca8a04;
     }
 
+    /* Кнопка "Новорічна": чорний фон, ялинка спереду, сніг поряд */
+    .theme-btn-newyear {
+      background: #05070c;
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .ny-btn-front {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      line-height: 1;
+    }
+
+    .ny-tree-icon {
+      font-size: 0.98rem;
+      filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.75));
+    }
+
+    .ny-snow-icon {
+      font-size: 0.92rem;
+      color: #e0f2fe;
+      text-shadow: 0 0 6px #ffffff;
+    }
+
     .theme-btn.active {
       border-color: #16a34a;
       box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.45);
@@ -294,7 +490,8 @@
       color: #16a34a;
     }
 
-    body.theme-dark .theme-check {
+    body.theme-dark .theme-check,
+    body.theme-newyear .theme-check {
       color: #4ade80;
     }
 
@@ -394,7 +591,8 @@
       color: #15803d;
     }
 
-    body.theme-dark .mode-switch-btn.active {
+    body.theme-dark .mode-switch-btn.active,
+    body.theme-newyear .mode-switch-btn.active {
       border-color: #4ade80;
       color: #4ade80;
     }
@@ -421,7 +619,8 @@
       font-weight: 700;
     }
 
-    body.theme-dark .cmd-line.active-cmd {
+    body.theme-dark .cmd-line.active-cmd,
+    body.theme-newyear .cmd-line.active-cmd {
       color: #4ade80;
     }
 
@@ -434,7 +633,8 @@
       font-weight: 700;
     }
 
-    body.theme-dark .cmd-line.warn-cmd {
+    body.theme-dark .cmd-line.warn-cmd,
+    body.theme-newyear .cmd-line.warn-cmd {
       color: #facc15;
       font-weight: 400;
     }
@@ -567,7 +767,8 @@
       font-weight: bold;
     }
 
-    body.theme-dark .percent-text {
+    body.theme-dark .percent-text,
+    body.theme-newyear .percent-text {
       color: #4ade80;
     }
 
@@ -619,7 +820,8 @@
       text-align: left;
     }
 
-    body.theme-dark .connector-probe-status {
+    body.theme-dark .connector-probe-status,
+    body.theme-newyear .connector-probe-status {
       color: #93c5fd;
     }
 
@@ -666,7 +868,8 @@
       margin-top: 1px;
     }
 
-    body.theme-dark .connector-info-badge {
+    body.theme-dark .connector-info-badge,
+    body.theme-newyear .connector-info-badge {
       border-color: #60a5fa;
       color: #60a5fa;
     }
@@ -764,7 +967,8 @@
       color: #1d4ed8;
     }
 
-    body.theme-dark .antibot-wait-row {
+    body.theme-dark .antibot-wait-row,
+    body.theme-newyear .antibot-wait-row {
       color: #93c5fd;
     }
 
@@ -824,7 +1028,8 @@
       line-height: 1.1;
     }
 
-    body.theme-dark .dial-segments-count {
+    body.theme-dark .dial-segments-count,
+    body.theme-newyear .dial-segments-count {
       color: #4ade80;
     }
 
@@ -862,7 +1067,8 @@
       color: #dc2626;
     }
 
-    body.theme-dark .antibot-error-msg {
+    body.theme-dark .antibot-error-msg,
+    body.theme-newyear .antibot-error-msg {
       color: #f87171;
     }
 
@@ -1042,7 +1248,8 @@
       font-weight: 700;
     }
 
-    body.theme-dark .drawer-item.active {
+    body.theme-dark .drawer-item.active,
+    body.theme-newyear .drawer-item.active {
       color: #4ade80;
     }
 
@@ -1178,7 +1385,8 @@
       cursor: pointer;
     }
 
-    body.theme-dark .jump-here-btn {
+    body.theme-dark .jump-here-btn,
+    body.theme-newyear .jump-here-btn {
       color: #60a5fa;
     }
 
@@ -1211,7 +1419,8 @@
       word-break: break-word;
     }
 
-    body.theme-dark .archive-link {
+    body.theme-dark .archive-link,
+    body.theme-newyear .archive-link {
       color: #60a5fa;
     }
 
@@ -1313,9 +1522,12 @@
     .c-green { color: #15803d; font-weight: 700; }
     .c-yellow { color: #b45309; font-weight: 700; }
 
-    body.theme-dark .c-red { color: #f87171; }
-    body.theme-dark .c-green { color: #4ade80; }
-    body.theme-dark .c-yellow { color: #facc15; }
+    body.theme-dark .c-red,
+    body.theme-newyear .c-red { color: #f87171; }
+    body.theme-dark .c-green,
+    body.theme-newyear .c-green { color: #4ade80; }
+    body.theme-dark .c-yellow,
+    body.theme-newyear .c-yellow { color: #facc15; }
 
     .btn-back-home {
       margin-top: 8px;
@@ -1376,6 +1588,9 @@
 </head>
 <body class="theme-dark">
 
+  <!-- Шар снігопаду для теми "Новорічна" -->
+  <div id="newyear-snow-layer" aria-hidden="true"></div>
+
   <div id="boot-corner-controls" class="boot-corner-controls">
     <div class="corner-btn-wrap">
       <button
@@ -1414,13 +1629,28 @@
           <span class="theme-new-badge">NEW</span>
           <span class="theme-check" data-theme-check="yellow"></span>
         </button>
+        <button type="button" class="theme-btn theme-btn-newyear" data-theme="newyear">
+          <span class="ny-btn-front">
+            <span class="ny-tree-icon" aria-hidden="true">🎄</span>
+            <span class="ny-snow-icon" aria-hidden="true">❄️</span>
+          </span>
+          <span>Новорічна</span>
+          <span class="theme-new-badge">NEW</span>
+          <span class="theme-check" data-theme-check="newyear"></span>
+        </button>
       </div>
     </div>
   </div>
 
   <div id="cmd-monitor-panel" class="cmd-monitor-panel" aria-label="Монітор команд">
+    <div class="ny-window-decor">
+      <div class="ny-garland-strip">
+        <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+      </div>
+      <span class="ny-corner-tree">🎄</span>
+    </div>
     <div class="cmd-monitor-header">
-      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.7</span>
+      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1</span>
       <button id="btn-close-monitor" class="cmd-close-btn" type="button" aria-label="Закрити монітор команд">✕</button>
     </div>
     <div id="antibot-mode-bar" class="antibot-mode-bar">
@@ -1454,7 +1684,7 @@
   <div id="screen-progress" class="boot-screen">
     <div class="boot-box">
       <div id="progress-title" class="status-text">
-        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.7
+        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1
       </div>
       <div class="progress-wrapper">
         <div id="progress-bar" class="progress-fill"></div>
@@ -1467,6 +1697,12 @@
   <div id="screen-connector" class="boot-screen">
     <div class="boot-box">
       <div class="antibot-card">
+        <div class="ny-window-decor">
+          <div class="ny-garland-strip">
+            <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+          </div>
+          <span class="ny-corner-tree">🎄</span>
+        </div>
         <div class="connector-header-row">
           <div class="connector-title">Перевірка з'єднання з сервером galpConnectorSystem 1.0</div>
           <div class="circle-spinner" aria-hidden="true"></div>
@@ -1499,6 +1735,12 @@
   <div id="screen-human" class="boot-screen">
     <div class="boot-box">
       <div class="antibot-card">
+        <div class="ny-window-decor">
+          <div class="ny-garland-strip">
+            <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+          </div>
+          <span class="ny-corner-tree">🎄</span>
+        </div>
         <div class="antibot-top-row">
           <div class="antibot-title">Перевірка на бота galpAntiBot 3.0</div>
           <button
@@ -1619,17 +1861,23 @@
       </div>
 
       <div class="version-badge">
-        GALP v0.6 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.7 (Бета)
+        GALP v0.6.1 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1 (Бета)
       </div>
     </header>
 
     <main class="full-content">
       <div id="tab-home" class="section-panel active">
         <div class="hero-layout">
+          <div class="ny-window-decor">
+            <div class="ny-garland-strip">
+              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+            </div>
+            <span class="ny-corner-tree">🎄</span>
+          </div>
           <div class="hero-text">
             <h1 class="hero-title">Глобальний Архів Лімінальних Просторів</h1>
             <p id="beta-message" class="hero-message">
-              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.7 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
+              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
             </p>
           </div>
 
@@ -1663,6 +1911,15 @@
                   <span class="theme-new-badge">NEW</span>
                   <span class="theme-check" data-theme-check="yellow"></span>
                 </button>
+                <button type="button" class="theme-btn theme-btn-newyear" data-theme="newyear">
+                  <span class="ny-btn-front">
+                    <span class="ny-tree-icon" aria-hidden="true">🎄</span>
+                    <span class="ny-snow-icon" aria-hidden="true">❄️</span>
+                  </span>
+                  <span>Новорічна</span>
+                  <span class="theme-new-badge">NEW</span>
+                  <span class="theme-check" data-theme-check="newyear"></span>
+                </button>
               </div>
             </div>
           </div>
@@ -1670,6 +1927,12 @@
 
         <div class="home-blocks-stack">
           <div class="home-info-block">
+            <div class="ny-window-decor">
+              <div class="ny-garland-strip">
+                <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+              </div>
+              <span class="ny-corner-tree">🎄</span>
+            </div>
             <p class="jump-banner-text">
               Щоб перейти до основної частини інформації натисніть
               <button type="button" id="btn-jump-articles" class="jump-here-btn">СЮДИ</button>
@@ -1677,6 +1940,12 @@
           </div>
 
           <div class="home-info-block">
+            <div class="ny-window-decor">
+              <div class="ny-garland-strip">
+                <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+              </div>
+              <span class="ny-corner-tree">🎄</span>
+            </div>
             <h2 class="block-heading">Вітаємо в Архіві!</h2>
             <p class="block-copy">
               Вітаємо! Ми перший додаток, та сайт який розповідає про Бекрумс, Дрімкор, Вейркор, Травмакор.
@@ -1700,6 +1969,12 @@
           </div>
 
           <div class="home-info-block">
+            <div class="ny-window-decor">
+              <div class="ny-garland-strip">
+                <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+              </div>
+              <span class="ny-corner-tree">🎄</span>
+            </div>
             <h2 class="block-heading">Наше програмне забезпечення</h2>
             <p class="block-copy">
               Тепер в нас є своє програмне забезпечення для нашого додатку:
@@ -1713,34 +1988,82 @@
           <div class="articles-heading">Розділи та статті архіву</div>
           <div class="articles-grid">
             <button type="button" class="article-card-btn" data-tab="lvl-0-1">
+              <div class="ny-window-decor">
+                <div class="ny-garland-strip">
+                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+                </div>
+                <span class="ny-corner-tree">🎄</span>
+              </div>
               <span class="article-card-title">Рівень 0.1</span>
               <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Є</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="lvl-37">
+              <div class="ny-window-decor">
+                <div class="ny-garland-strip">
+                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+                </div>
+                <span class="ny-corner-tree">🎄</span>
+              </div>
               <span class="article-card-title">Рівень 37</span>
               <span class="article-card-desc">Клас небезпеки: 1 • Мигдальна вода: Є (дуже рідко)</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="lvl-hub">
+              <div class="ny-window-decor">
+                <div class="ny-garland-strip">
+                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+                </div>
+                <span class="ny-corner-tree">🎄</span>
+              </div>
               <span class="article-card-title">Рівень Хаб</span>
               <span class="article-card-desc">Клас небезпеки: -1 • Мигдальна вода: Є</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="lvl-end-num">
+              <div class="ny-window-decor">
+                <div class="ny-garland-strip">
+                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+                </div>
+                <span class="ny-corner-tree">🎄</span>
+              </div>
               <span class="article-card-title">Рівень 9223372036854775999</span>
               <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Немає</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="lvl-run">
+              <div class="ny-window-decor">
+                <div class="ny-garland-strip">
+                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+                </div>
+                <span class="ny-corner-tree">🎄</span>
+              </div>
               <span class="article-card-title">Рівень !</span>
               <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="lvl-fun">
+              <div class="ny-window-decor">
+                <div class="ny-garland-strip">
+                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+                </div>
+                <span class="ny-corner-tree">🎄</span>
+              </div>
               <span class="article-card-title">Рівень Веселощі</span>
               <span class="article-card-desc">Клас небезпеки: 5 • Мигдальна вода: Є</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="lvl-fun-plus">
+              <div class="ny-window-decor">
+                <div class="ny-garland-strip">
+                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+                </div>
+                <span class="ny-corner-tree">🎄</span>
+              </div>
               <span class="article-card-title">Рівень Веселощі+</span>
               <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="privacy">
+              <div class="ny-window-decor">
+                <div class="ny-garland-strip">
+                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+                </div>
+                <span class="ny-corner-tree">🎄</span>
+              </div>
               <span class="article-card-title">Політика конфіденційності (В РОЗРОБЦІ)</span>
               <span class="article-card-desc">Розділ готується до публікації • GALP / galpOS</span>
             </button>
@@ -1750,6 +2073,12 @@
 
       <div id="tab-lvl-0-1" class="section-panel">
         <div class="article-view-box">
+          <div class="ny-window-decor">
+            <div class="ny-garland-strip">
+              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+            </div>
+            <span class="ny-corner-tree">🎄</span>
+          </div>
           <h2 class="article-view-title">Рівень 0.1</h2>
           <div class="article-view-body">
             <p>
@@ -1777,6 +2106,12 @@
 
       <div id="tab-lvl-37" class="section-panel">
         <div class="article-view-box">
+          <div class="ny-window-decor">
+            <div class="ny-garland-strip">
+              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+            </div>
+            <span class="ny-corner-tree">🎄</span>
+          </div>
           <h2 class="article-view-title">Рівень 37</h2>
           <div class="article-view-body">
             <p>
@@ -1799,6 +2134,12 @@
 
       <div id="tab-lvl-hub" class="section-panel">
         <div class="article-view-box">
+          <div class="ny-window-decor">
+            <div class="ny-garland-strip">
+              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+            </div>
+            <span class="ny-corner-tree">🎄</span>
+          </div>
           <h2 class="article-view-title">Рівень Хаб</h2>
           <div class="article-view-body">
             <p>
@@ -1823,6 +2164,12 @@
 
       <div id="tab-lvl-end-num" class="section-panel">
         <div class="article-view-box">
+          <div class="ny-window-decor">
+            <div class="ny-garland-strip">
+              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+            </div>
+            <span class="ny-corner-tree">🎄</span>
+          </div>
           <h2 class="article-view-title">Рівень 9223372036854775999</h2>
           <div class="article-view-body">
             <p>
@@ -1847,6 +2194,12 @@
 
       <div id="tab-lvl-run" class="section-panel">
         <div class="article-view-box">
+          <div class="ny-window-decor">
+            <div class="ny-garland-strip">
+              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+            </div>
+            <span class="ny-corner-tree">🎄</span>
+          </div>
           <h2 class="article-view-title">Рівень !</h2>
           <div class="article-view-body">
             <p>
@@ -1868,6 +2221,12 @@
 
       <div id="tab-lvl-fun" class="section-panel">
         <div class="article-view-box">
+          <div class="ny-window-decor">
+            <div class="ny-garland-strip">
+              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+            </div>
+            <span class="ny-corner-tree">🎄</span>
+          </div>
           <h2 class="article-view-title">Рівень Веселощі</h2>
           <div class="article-view-body">
             <p>
@@ -1893,6 +2252,12 @@
 
       <div id="tab-lvl-fun-plus" class="section-panel">
         <div class="article-view-box">
+          <div class="ny-window-decor">
+            <div class="ny-garland-strip">
+              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+            </div>
+            <span class="ny-corner-tree">🎄</span>
+          </div>
           <h2 class="article-view-title">Рівень Веселощі+</h2>
           <div class="article-view-body">
             <p>
@@ -1916,6 +2281,12 @@
 
       <div id="tab-privacy" class="section-panel">
         <div class="article-view-box">
+          <div class="ny-window-decor">
+            <div class="ny-garland-strip">
+              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+            </div>
+            <span class="ny-corner-tree">🎄</span>
+          </div>
           <h2 class="article-view-title">Політика конфіденційності (В РОЗРОБЦІ)</h2>
           <div class="article-view-body">
             <p>
@@ -1937,6 +2308,12 @@
     </main>
 
     <footer class="site-bottom-footer">
+      <div class="ny-window-decor">
+        <div class="ny-garland-strip">
+          <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+        </div>
+        <span class="ny-corner-tree">🎄</span>
+      </div>
       © 2026 ГАЛП (Глобальний Архів Лімінальних Просторів) Усі права захищено.
     </footer>
   </div>
@@ -1952,14 +2329,48 @@
       dark: '#090d16',
       light: '#f3f4f6',
       yellow: '#facc15',
+      newyear: '#05070c',
     };
 
     const themeMetaEl = document.querySelector('meta[name="theme-color"]');
+    const snowLayerEl = document.getElementById('newyear-snow-layer');
+    let snowInitialized = false;
+
+    function initNewYearSnow() {
+      if (snowInitialized || !snowLayerEl) return;
+      snowInitialized = true;
+      const flakeCount = 85;
+      const chars = ['❄', '❅', '❆', '•'];
+
+      for (let i = 0; i < flakeCount; i++) {
+        const el = document.createElement('span');
+        el.className = 'snowflake-item';
+        el.textContent = chars[i % chars.length];
+        const leftPct = (i / flakeCount) * 100 + (Math.random() * 2.5 - 1.25);
+        const sizeRem = (Math.random() * 0.85 + 0.55).toFixed(2);
+        const durationSec = (Math.random() * 5.5 + 4.5).toFixed(2);
+        const delaySec = (-Math.random() * 9).toFixed(2);
+        const driftPx = `${(Math.random() * 44 - 22).toFixed(0)}px`;
+
+        el.style.left = `${leftPct.toFixed(2)}%`;
+        el.style.fontSize = `${sizeRem}rem`;
+        el.style.opacity = (Math.random() * 0.45 + 0.55).toFixed(2);
+        el.style.animationDuration = `${durationSec}s`;
+        el.style.animationDelay = `${delaySec}s`;
+        el.style.setProperty('--drift', driftPx);
+
+        snowLayerEl.appendChild(el);
+      }
+    }
 
     function applyTheme(theme) {
-      const validTheme = ['dark', 'light', 'yellow'].includes(theme) ? theme : 'dark';
-      document.body.classList.remove('theme-dark', 'theme-light', 'theme-yellow');
+      const validTheme = ['dark', 'light', 'yellow', 'newyear'].includes(theme) ? theme : 'dark';
+      document.body.classList.remove('theme-dark', 'theme-light', 'theme-yellow', 'theme-newyear');
       document.body.classList.add(`theme-${validTheme}`);
+
+      if (validTheme === 'newyear') {
+        initNewYearSnow();
+      }
 
       if (themeMetaEl) {
         themeMetaEl.setAttribute('content', THEME_META_COLORS[validTheme]);
@@ -2101,7 +2512,7 @@
     skipOsBtn.addEventListener('click', () => {
       skipGalpOsRequested = true;
       setSkipButtonVisible(false);
-      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.7', 'warn');
+      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.8.1', 'warn');
       if (typeof activeSkipResolver === 'function') {
         const fn = activeSkipResolver;
         activeSkipResolver = null;
@@ -2677,9 +3088,9 @@
       setSkipButtonVisible(true);
 
       await runProgress(
-        'Встановлення galpOS 0.7',
+        'Встановлення galpOS 0.8.1',
         'install-slow',
-        'galpos_install --version=0.7'
+        'galpos_install --version=0.8.1'
       );
       await runProgress(
         'Розпакування файлів galpOS',
@@ -2692,9 +3103,9 @@
         'galpos_verify --integrity-check'
       );
       await runProgress(
-        'Запуск galpOS 0.7',
+        'Запуск galpOS 0.8.1',
         'medium',
-        'galpos_boot --service=kernel-0.7'
+        'galpos_boot --service=kernel-0.8.1'
       );
 
       setSkipButtonVisible(false);
@@ -2709,7 +3120,7 @@
       }
 
       showScreen('screen-galp-app');
-      pushCommand('app_launch --target=GALP --version=0.6 (5000ms)', 'active');
+      pushCommand('app_launch --target=GALP --version=0.6.1 (5000ms)', 'active');
       await wait(5000);
       updateLastCommand('app_launch --target=GALP [готово]', 'done');
 
@@ -2722,7 +3133,7 @@
         updateLastCommand('auth_token -> OK', 'done');
       }
 
-      pushCommand('ui_render --screen=main (GALP v0.6)', 'done');
+      pushCommand('ui_render --screen=main (GALP v0.6.1)', 'done');
       showScreen('screen-main');
     }
 
