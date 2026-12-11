@@ -1,11 +1,11 @@
 {
-  "name": "GALP - galpOS 7.0",
+  "name": "GALP - galpOS 0.7",
   "short_name": "GALP",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",
   "theme_color": "#090d16",
-  "description": "GALP Application powered by galpOS 7.0",
+  "description": "GALP Application powered by galpOS 0.7",
   "icons": [
     {
       "src": "./icon.png",
