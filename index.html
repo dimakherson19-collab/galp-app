@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090d16" />
-  <title>GALP v0.6.1 — galpOS 0.8.1</title>
+  <title>GALP v0.6.3 — galpOS 0.8.3</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <style>
@@ -50,18 +50,19 @@
       --border-ctrl: #9ca3af;
     }
 
+    /* М'яка "Жовта" тема */
     body.theme-yellow {
-      --bg-main: #facc15;
-      --bg-surface: #fef08a;
-      --bg-elevated: #fde047;
-      --bg-btn: #fef9c3;
-      --text-main: #111827;
-      --text-strong: #090d16;
-      --text-copy: #1f2937;
-      --text-muted: #3f3f46;
-      --border-main: #eab308;
-      --border-soft: #ca8a04;
-      --border-ctrl: #a16207;
+      --bg-main: #f5efe0;
+      --bg-surface: #fbf7ee;
+      --bg-elevated: #eee4cc;
+      --bg-btn: #f7f1e3;
+      --text-main: #29241c;
+      --text-strong: #17140f;
+      --text-copy: #363026;
+      --text-muted: #665e50;
+      --border-main: #dfd3b8;
+      --border-soft: #d1c2a0;
+      --border-ctrl: #b8a67e;
     }
 
     body.theme-newyear {
@@ -78,7 +79,6 @@
       --border-ctrl: #38bdf8;
     }
 
-    /* Тема "Противогазна" — кислота в деяких місцях, частинки в повітрі та власна SVG-іконка протигаза */
     body.theme-gasmask {
       --bg-main: #070c08;
       --bg-surface: #0e1710;
@@ -111,7 +111,6 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Кислотні плями та світіння у темі "Противогазна" */
     body.theme-gasmask {
       background-image:
         radial-gradient(ellipse 340px 180px at 14% 22%, rgba(132, 204, 22, 0.22), transparent 72%),
@@ -147,7 +146,6 @@
       color: #3b82f6;
     }
 
-    /* Шари фонових ефектів (позаду вікон, z-index: 1) */
     #newyear-snow-layer,
     #gasmask-air-layer {
       display: none;
@@ -179,15 +177,9 @@
     }
 
     @keyframes snowFallAnim {
-      0% {
-        transform: translate3d(0, -24px, 0) rotate(0deg);
-      }
-      50% {
-        transform: translate3d(var(--drift, 18px), 50vh, 0) rotate(180deg);
-      }
-      100% {
-        transform: translate3d(calc(var(--drift, 18px) * -0.5), 106vh, 0) rotate(360deg);
-      }
+      0% { transform: translate3d(0, -24px, 0) rotate(0deg); }
+      50% { transform: translate3d(var(--drift, 18px), 50vh, 0) rotate(180deg); }
+      100% { transform: translate3d(calc(var(--drift, 18px) * -0.5), 106vh, 0) rotate(360deg); }
     }
 
     .air-particle {
@@ -201,22 +193,10 @@
     }
 
     @keyframes airDriftAnim {
-      0% {
-        transform: translate3d(0, 0, 0) scale(0.85);
-        opacity: 0.25;
-      }
-      35% {
-        transform: translate3d(var(--dx1, 26px), var(--dy1, -24px), 0) scale(1.15);
-        opacity: 0.85;
-      }
-      70% {
-        transform: translate3d(var(--dx2, -18px), var(--dy2, -52px), 0) scale(0.95);
-        opacity: 0.65;
-      }
-      100% {
-        transform: translate3d(0, 0, 0) scale(0.85);
-        opacity: 0.25;
-      }
+      0% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.25; }
+      35% { transform: translate3d(var(--dx1, 26px), var(--dy1, -24px), 0) scale(1.15); opacity: 0.85; }
+      70% { transform: translate3d(var(--dx2, -18px), var(--dy2, -52px), 0) scale(0.95); opacity: 0.65; }
+      100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.25; }
     }
 
     .acid-pool {
@@ -239,7 +219,24 @@
       z-index: 10;
     }
 
-    /* Новорічний декор вікон */
+    /* Пасхалка Софії: піксельне яйце внизу головного вікна */
+    #sofia-egg-stage {
+      display: none;
+      position: fixed;
+      right: 22px;
+      bottom: 18px;
+      width: 240px;
+      height: 220px;
+      z-index: 950;
+      cursor: pointer;
+      image-rendering: pixelated;
+      pointer-events: auto;
+    }
+
+    #sofia-egg-stage.visible {
+      display: block;
+    }
+
     .ny-window-decor {
       display: none;
       position: relative;
@@ -269,29 +266,10 @@
       animation: bulbBlink 1.4s ease-in-out infinite alternate;
     }
 
-    .ny-bulb:nth-child(4n + 1) {
-      background: #ef4444;
-      box-shadow: 0 0 10px #ef4444;
-      animation-delay: 0s;
-    }
-
-    .ny-bulb:nth-child(4n + 2) {
-      background: #22c55e;
-      box-shadow: 0 0 10px #22c55e;
-      animation-delay: 0.35s;
-    }
-
-    .ny-bulb:nth-child(4n + 3) {
-      background: #facc15;
-      box-shadow: 0 0 10px #facc15;
-      animation-delay: 0.7s;
-    }
-
-    .ny-bulb:nth-child(4n) {
-      background: #38bdf8;
-      box-shadow: 0 0 10px #38bdf8;
-      animation-delay: 1.05s;
-    }
+    .ny-bulb:nth-child(4n + 1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: 0s; }
+    .ny-bulb:nth-child(4n + 2) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 0.35s; }
+    .ny-bulb:nth-child(4n + 3) { background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: 0.7s; }
+    .ny-bulb:nth-child(4n) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.05s; }
 
     @keyframes bulbBlink {
       0% { opacity: 0.45; transform: scale(0.92); }
@@ -307,7 +285,6 @@
       filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.55));
     }
 
-    /* Противогазний декор вікон та кислотні підтьоки */
     .gm-window-decor {
       display: none;
       position: relative;
@@ -362,7 +339,6 @@
       z-index: 4;
     }
 
-    /* Сніг внизу вікон у темі "Новорічна" */
     body.theme-newyear .antibot-card,
     body.theme-newyear .hero-layout,
     body.theme-newyear .home-info-block,
@@ -567,42 +543,12 @@
       gap: 8px;
     }
 
-    .theme-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .theme-btn-dark {
-      background: #0f172a;
-      color: #f9fafb;
-      border-color: #475569;
-    }
-
-    .theme-btn-light {
-      background: #ffffff;
-      color: #111827;
-      border-color: #9ca3af;
-    }
-
-    .theme-btn-yellow {
-      background: #facc15;
-      color: #111827;
-      border-color: #ca8a04;
-    }
-
-    .theme-btn-newyear {
-      background: #05070c;
-      color: #ffffff;
-      border-color: #38bdf8;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
-    }
-
-    /* Кнопка "Противогазна" з власною SVG-іконкою протигаза */
-    .theme-btn-gasmask {
-      background: #0a140b;
-      color: #ecfdf5;
-      border-color: #84cc16;
-      box-shadow: 0 0 12px rgba(132, 204, 22, 0.24);
-    }
+    .theme-btn:hover { transform: translateY(-1px); }
+    .theme-btn-dark { background: #0f172a; color: #f9fafb; border-color: #475569; }
+    .theme-btn-light { background: #ffffff; color: #111827; border-color: #9ca3af; }
+    .theme-btn-yellow { background: #f5efe0; color: #29241c; border-color: #c7b792; box-shadow: 0 0 10px rgba(180, 155, 105, 0.18); }
+    .theme-btn-newyear { background: #05070c; color: #ffffff; border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.25); }
+    .theme-btn-gasmask { background: #0a140b; color: #ecfdf5; border-color: #84cc16; box-shadow: 0 0 12px rgba(132, 204, 22, 0.24); }
 
     .gasmask-svg-icon {
       width: 18px;
@@ -618,27 +564,15 @@
       line-height: 1;
     }
 
-    .ny-tree-icon {
-      font-size: 0.98rem;
-      filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.75));
-    }
-
-    .ny-snow-icon {
-      font-size: 0.92rem;
-      color: #e0f2fe;
-      text-shadow: 0 0 6px #ffffff;
-    }
+    .ny-tree-icon { font-size: 0.98rem; filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.75)); }
+    .ny-snow-icon { font-size: 0.92rem; color: #e0f2fe; text-shadow: 0 0 6px #ffffff; }
 
     .theme-btn.active {
       border-color: #16a34a;
       box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.45);
     }
 
-    .theme-check {
-      font-size: 0.9rem;
-      font-weight: 900;
-      color: #16a34a;
-    }
+    .theme-check { font-size: 0.9rem; font-weight: 900; color: #16a34a; }
 
     body.theme-dark .theme-check,
     body.theme-newyear .theme-check,
@@ -673,13 +607,8 @@
       flex-direction: column;
     }
 
-    .cmd-monitor-panel.open {
-      display: flex;
-    }
-
-    body.main-open .cmd-monitor-panel {
-      display: none !important;
-    }
+    .cmd-monitor-panel.open { display: flex; }
+    body.main-open .cmd-monitor-panel { display: none !important; }
 
     .cmd-monitor-header {
       display: flex;
@@ -703,9 +632,7 @@
       padding: 2px 6px;
     }
 
-    .cmd-close-btn:hover {
-      color: var(--text-strong);
-    }
+    .cmd-close-btn:hover { color: var(--text-strong); }
 
     .antibot-mode-bar {
       display: none;
@@ -717,9 +644,7 @@
       flex-wrap: wrap;
     }
 
-    .antibot-mode-bar.visible {
-      display: flex;
-    }
+    .antibot-mode-bar.visible { display: flex; }
 
     .mode-switch-btn {
       padding: 5px 10px;
@@ -732,9 +657,7 @@
       cursor: pointer;
     }
 
-    .mode-switch-btn:hover {
-      border-color: #3b82f6;
-    }
+    .mode-switch-btn:hover { border-color: #3b82f6; }
 
     .mode-switch-btn.active {
       background: rgba(34, 197, 94, 0.18);
@@ -760,16 +683,8 @@
       text-align: left;
     }
 
-    .cmd-line {
-      line-height: 1.45;
-      color: var(--text-copy);
-      word-break: break-word;
-    }
-
-    .cmd-line.active-cmd {
-      color: #15803d;
-      font-weight: 700;
-    }
+    .cmd-line { line-height: 1.45; color: var(--text-copy); word-break: break-word; }
+    .cmd-line.active-cmd { color: #15803d; font-weight: 700; }
 
     body.theme-dark .cmd-line.active-cmd,
     body.theme-newyear .cmd-line.active-cmd,
@@ -777,14 +692,8 @@
       color: #4ade80;
     }
 
-    .cmd-line.done-cmd {
-      color: var(--text-muted);
-    }
-
-    .cmd-line.warn-cmd {
-      color: #b45309;
-      font-weight: 700;
-    }
+    .cmd-line.done-cmd { color: var(--text-muted); }
+    .cmd-line.warn-cmd { color: #b45309; font-weight: 700; }
 
     body.theme-dark .cmd-line.warn-cmd,
     body.theme-newyear .cmd-line.warn-cmd,
@@ -805,9 +714,7 @@
       animation: fadeIn 0.25s ease;
     }
 
-    .boot-screen.active {
-      display: flex;
-    }
+    .boot-screen.active { display: flex; }
 
     .boot-box {
       width: 100%;
@@ -875,26 +782,12 @@
     .drop-letter:nth-child(6) { animation-delay: 1.15s; }
 
     @keyframes letterDrop {
-      0% {
-        opacity: 0;
-        transform: translateY(-48px) scale(1.12);
-      }
-      72% {
-        opacity: 1;
-        transform: translateY(4px) scale(0.98);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(-48px) scale(1.12); }
+      72% { opacity: 1; transform: translateY(4px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .status-text {
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-      color: var(--text-main);
-    }
+    .status-text { font-size: 1.35rem; font-weight: 600; margin-bottom: 20px; color: var(--text-main); }
 
     .progress-wrapper {
       width: 100%;
@@ -913,13 +806,7 @@
       transition: width 0.1s linear;
     }
 
-    .percent-text {
-      margin-top: 10px;
-      font-size: 1.05rem;
-      font-family: monospace;
-      color: #15803d;
-      font-weight: bold;
-    }
+    .percent-text { margin-top: 10px; font-size: 1.05rem; font-family: monospace; color: #15803d; font-weight: bold; }
 
     body.theme-dark .percent-text,
     body.theme-newyear .percent-text,
@@ -952,28 +839,9 @@
       width: 100%;
     }
 
-    .connector-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      text-align: left;
-    }
-
-    .connector-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.35;
-    }
-
-    .connector-probe-status {
-      margin-top: 10px;
-      font-family: Consolas, 'Courier New', monospace;
-      font-size: 0.88rem;
-      color: #1d4ed8;
-      text-align: left;
-    }
+    .connector-header-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; }
+    .connector-title { font-size: 1.15rem; font-weight: 700; color: var(--text-main); line-height: 1.35; }
+    .connector-probe-status { margin-top: 10px; font-family: Consolas, 'Courier New', monospace; font-size: 0.88rem; color: #1d4ed8; text-align: left; }
 
     body.theme-dark .connector-probe-status,
     body.theme-newyear .connector-probe-status,
@@ -1031,17 +899,8 @@
       color: #60a5fa;
     }
 
-    .connector-info-text {
-      font-size: 0.92rem;
-      line-height: 1.5;
-      color: var(--text-copy);
-    }
-
-    .connector-actions {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 20px;
-    }
+    .connector-info-text { font-size: 0.92rem; line-height: 1.5; color: var(--text-copy); }
+    .connector-actions { display: flex; justify-content: flex-end; margin-top: 20px; }
 
     .connector-next-btn {
       width: 52px;
@@ -1060,28 +919,11 @@
       transition: transform 0.14s ease, filter 0.15s ease;
     }
 
-    .connector-next-btn:hover {
-      transform: translateX(2px);
-      filter: brightness(1.08);
-    }
+    .connector-next-btn:hover { transform: translateX(2px); filter: brightness(1.08); }
+    .connector-next-btn:active { transform: scale(0.97); }
 
-    .connector-next-btn:active {
-      transform: scale(0.97);
-    }
-
-    .antibot-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .antibot-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text-main);
-      text-align: left;
-    }
+    .antibot-top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .antibot-title { font-size: 1.2rem; font-weight: 700; color: var(--text-main); text-align: left; }
 
     .square-check-btn {
       width: 36px;
@@ -1101,28 +943,11 @@
       transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    .square-check-btn:hover:not(:disabled) {
-      transform: scale(1.05);
-    }
+    .square-check-btn:hover:not(:disabled) { transform: scale(1.05); }
+    .square-check-btn.checked { background: #22c55e; border-color: #4ade80; color: #090d16; }
+    .square-check-btn:disabled { cursor: default; }
 
-    .square-check-btn.checked {
-      background: #22c55e;
-      border-color: #4ade80;
-      color: #090d16;
-    }
-
-    .square-check-btn:disabled {
-      cursor: default;
-    }
-
-    .antibot-wait-row {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-      font-size: 0.9rem;
-      color: #1d4ed8;
-    }
+    .antibot-wait-row { display: none; align-items: center; gap: 10px; margin-top: 14px; font-size: 0.9rem; color: #1d4ed8; }
 
     body.theme-dark .antibot-wait-row,
     body.theme-newyear .antibot-wait-row,
@@ -1130,9 +955,7 @@
       color: #93c5fd;
     }
 
-    .antibot-wait-row.active {
-      display: flex;
-    }
+    .antibot-wait-row.active { display: flex; }
 
     .extra-check-box {
       display: none;
@@ -1145,46 +968,13 @@
       width: 100%;
     }
 
-    .extra-check-box.active {
-      display: flex;
-    }
+    .extra-check-box.active { display: flex; }
+    .extra-check-heading { font-size: 1.15rem; font-weight: 700; color: var(--text-main); }
 
-    .extra-check-heading {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .dial-wrapper {
-      position: relative;
-      width: 156px;
-      height: 156px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .dial-svg {
-      width: 156px;
-      height: 156px;
-      transform: rotate(-90deg);
-    }
-
-    .dial-center-label {
-      position: absolute;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .dial-segments-count {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #15803d;
-      line-height: 1.1;
-    }
+    .dial-wrapper { position: relative; width: 156px; height: 156px; display: flex; align-items: center; justify-content: center; }
+    .dial-svg { width: 156px; height: 156px; transform: rotate(-90deg); }
+    .dial-center-label { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+    .dial-segments-count { font-size: 1.5rem; font-weight: 800; color: #15803d; line-height: 1.1; }
 
     body.theme-dark .dial-segments-count,
     body.theme-newyear .dial-segments-count,
@@ -1192,11 +982,7 @@
       color: #4ade80;
     }
 
-    .dial-sec-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .dial-sec-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
 
     .hold-trigger-btn {
       padding: 12px 24px;
@@ -1218,13 +1004,7 @@
       filter: brightness(1.12);
     }
 
-    .antibot-error-msg {
-      display: none;
-      margin-top: 14px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #dc2626;
-    }
+    .antibot-error-msg { display: none; margin-top: 14px; font-size: 0.92rem; font-weight: 700; color: #dc2626; }
 
     body.theme-dark .antibot-error-msg,
     body.theme-newyear .antibot-error-msg,
@@ -1232,21 +1012,9 @@
       color: #f87171;
     }
 
-    .antibot-error-msg.active {
-      display: block;
-    }
-
-    .launch-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-    }
-
-    .launch-row .status-text {
-      margin-bottom: 0;
-      font-size: 1.65rem;
-    }
+    .antibot-error-msg.active { display: block; }
+    .launch-row { display: flex; align-items: center; justify-content: center; gap: 16px; }
+    .launch-row .status-text { margin-bottom: 0; font-size: 1.65rem; }
 
     #screen-main {
       display: none;
@@ -1256,13 +1024,8 @@
       background: var(--bg-main);
     }
 
-    body.theme-gasmask #screen-main {
-      background: transparent;
-    }
-
-    #screen-main.active {
-      display: flex;
-    }
+    body.theme-gasmask #screen-main { background: transparent; }
+    #screen-main.active { display: flex; }
 
     .top-bar {
       display: flex;
@@ -1278,11 +1041,7 @@
       z-index: 50;
     }
 
-    .top-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .top-left { display: flex; align-items: center; gap: 14px; }
 
     .menu-toggle {
       background: var(--bg-btn);
@@ -1294,32 +1053,10 @@
       cursor: pointer;
     }
 
-    .menu-toggle:hover {
-      border-color: #3b82f6;
-    }
-
-    .brand-side {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-    }
-
-    .brand-powered-small {
-      font-size: 0.7rem;
-      letter-spacing: 0.8px;
-      color: var(--text-muted);
-      line-height: 1.1;
-      margin-bottom: 2px;
-    }
-
-    .brand-title-big {
-      font-size: 1.68rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: var(--text-strong);
-      line-height: 1;
-    }
+    .menu-toggle:hover { border-color: #3b82f6; }
+    .brand-side { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+    .brand-powered-small { font-size: 0.7rem; letter-spacing: 0.8px; color: var(--text-muted); line-height: 1.1; margin-bottom: 2px; }
+    .brand-title-big { font-size: 1.68rem; font-weight: 800; letter-spacing: 2px; color: var(--text-strong); line-height: 1; }
 
     .version-badge {
       display: inline-block;
@@ -1340,15 +1077,13 @@
       z-index: 90;
     }
 
-    .drawer-backdrop.open {
-      display: block;
-    }
+    .drawer-backdrop.open { display: block; }
 
     .side-drawer {
       position: fixed;
       top: 0;
-      left: -300px;
-      width: 285px;
+      left: -320px;
+      width: 305px;
       height: 100vh;
       background: var(--bg-surface);
       border-right: 1px solid var(--border-main);
@@ -1361,16 +1096,14 @@
       overflow-y: auto;
     }
 
-    .side-drawer.open {
-      left: 0;
-    }
+    .side-drawer.open { left: 0; }
 
     .drawer-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-bottom: 12px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       border-bottom: 1px solid var(--border-main);
     }
 
@@ -1383,9 +1116,111 @@
       padding: 4px 8px;
     }
 
-    .close-drawer:hover {
-      color: var(--text-strong);
+    .close-drawer:hover { color: var(--text-strong); }
+
+    .drawer-filter-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
     }
+
+    .drawer-filter-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-ctrl);
+      background: var(--bg-btn);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .drawer-filter-btn:hover,
+    .drawer-filter-btn.open,
+    .drawer-filter-btn.has-filter {
+      border-color: #22c55e;
+    }
+
+    .drawer-filter-badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.18);
+      color: #15803d;
+      white-space: nowrap;
+    }
+
+    body.theme-dark .drawer-filter-badge,
+    body.theme-newyear .drawer-filter-badge,
+    body.theme-gasmask .drawer-filter-badge {
+      color: #4ade80;
+    }
+
+    .drawer-filter-options {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-main);
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .drawer-filter-options.open { display: flex; }
+    .filter-group-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .filter-chips-row { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .filter-chip-btn {
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-ctrl);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .filter-chip-btn:hover { border-color: #3b82f6; }
+
+    .filter-chip-btn.active {
+      background: #16a34a;
+      border-color: #4ade80;
+      color: #ffffff;
+    }
+
+    .drawer-filter-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .drawer-filter-status { font-size: 0.75rem; color: var(--text-muted); line-height: 1.35; }
+
+    .drawer-clear-btn {
+      background: transparent;
+      border: 1px solid var(--border-ctrl);
+      border-radius: 6px;
+      color: var(--text-main);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .drawer-clear-btn:hover { border-color: #ef4444; color: #ef4444; }
 
     .drawer-item {
       width: 100%;
@@ -1402,15 +1237,8 @@
       gap: 2px;
     }
 
-    .drawer-item:hover {
-      background: var(--bg-btn);
-    }
-
-    .drawer-item.active {
-      background: rgba(34, 197, 94, 0.16);
-      color: #15803d;
-      font-weight: 700;
-    }
+    .drawer-item:hover { background: var(--bg-btn); }
+    .drawer-item.active { background: rgba(34, 197, 94, 0.16); color: #15803d; font-weight: 700; }
 
     body.theme-dark .drawer-item.active,
     body.theme-newyear .drawer-item.active,
@@ -1418,25 +1246,12 @@
       color: #4ade80;
     }
 
-    .wip-tag {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
+    .drawer-item.filtered-hidden { display: none; }
+    .wip-tag { font-size: 0.75rem; color: var(--text-muted); }
 
-    .full-content {
-      flex: 1;
-      width: 100%;
-      padding: 28px 24px;
-    }
-
-    .section-panel {
-      display: none;
-      width: 100%;
-    }
-
-    .section-panel.active {
-      display: block;
-    }
+    .full-content { flex: 1; width: 100%; padding: 28px 24px; }
+    .section-panel { display: none; width: 100%; }
+    .section-panel.active { display: block; }
 
     .hero-layout {
       display: flex;
@@ -1451,30 +1266,10 @@
       width: 100%;
     }
 
-    .hero-text {
-      flex: 1 1 360px;
-    }
-
-    .hero-title {
-      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
-      font-weight: 800;
-      line-height: 1.2;
-      color: var(--text-strong);
-      margin-bottom: 14px;
-    }
-
-    .hero-message {
-      color: var(--text-copy);
-      font-size: 1.02rem;
-      line-height: 1.65;
-    }
-
-    .hero-visual-side {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
+    .hero-text { flex: 1 1 360px; }
+    .hero-title { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 800; line-height: 1.2; color: var(--text-strong); margin-bottom: 14px; }
+    .hero-message { color: var(--text-copy); font-size: 1.02rem; line-height: 1.65; }
+    .hero-visual-side { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
     .plus-emblem-box {
       width: 185px;
@@ -1486,11 +1281,7 @@
       flex-shrink: 0;
     }
 
-    .plus-emblem-box svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .plus-emblem-box svg { width: 100%; height: 100%; display: block; }
 
     .home-theme-selector {
       display: flex;
@@ -1502,25 +1293,9 @@
       border: 1px solid var(--border-soft);
     }
 
-    .home-theme-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .home-theme-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .home-blocks-stack {
-      margin-top: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      width: 100%;
-    }
+    .home-theme-title { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+    .home-theme-btns { display: flex; flex-direction: column; gap: 8px; }
+    .home-blocks-stack { margin-top: 22px; display: flex; flex-direction: column; gap: 18px; width: 100%; }
 
     .home-info-block {
       background: var(--bg-surface);
@@ -1530,12 +1305,7 @@
       width: 100%;
     }
 
-    .jump-banner-text {
-      font-size: clamp(1.25rem, 2.4vw, 1.8rem);
-      font-weight: 700;
-      line-height: 1.45;
-      color: var(--text-main);
-    }
+    .jump-banner-text { font-size: clamp(1.25rem, 2.4vw, 1.8rem); font-weight: 700; line-height: 1.45; color: var(--text-main); }
 
     .jump-here-btn {
       display: inline;
@@ -1556,34 +1326,11 @@
       color: #60a5fa;
     }
 
-    .jump-here-btn:hover {
-      opacity: 0.85;
-    }
-
-    .block-heading {
-      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-      font-weight: 800;
-      color: var(--text-strong);
-      margin-bottom: 14px;
-      line-height: 1.25;
-    }
-
-    .block-copy {
-      color: var(--text-copy);
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    .block-copy + .block-copy {
-      margin-top: 12px;
-    }
-
-    .archive-link {
-      color: #1d4ed8;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      word-break: break-word;
-    }
+    .jump-here-btn:hover { opacity: 0.85; }
+    .block-heading { font-size: clamp(1.55rem, 2.8vw, 2.15rem); font-weight: 800; color: var(--text-strong); margin-bottom: 14px; line-height: 1.25; }
+    .block-copy { color: var(--text-copy); font-size: 1rem; line-height: 1.65; }
+    .block-copy + .block-copy { margin-top: 12px; }
+    .archive-link { color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; word-break: break-word; }
 
     body.theme-dark .archive-link,
     body.theme-newyear .archive-link,
@@ -1591,28 +1338,25 @@
       color: #60a5fa;
     }
 
-    .archive-link:hover {
-      opacity: 0.85;
-    }
+    .archive-link:hover { opacity: 0.85; }
+    .articles-section { margin-top: 24px; width: 100%; }
+    .articles-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .articles-heading { font-size: 1.15rem; font-weight: 700; color: var(--text-main); }
 
-    .articles-section {
-      margin-top: 24px;
-      width: 100%;
-    }
-
-    .articles-heading {
-      font-size: 1.15rem;
-      font-weight: 700;
+    .active-filter-reset-btn {
+      display: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #22c55e;
+      background: rgba(34, 197, 94, 0.14);
       color: var(--text-main);
-      margin-bottom: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .articles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
-      width: 100%;
-    }
+    .active-filter-reset-btn.visible { display: inline-flex; align-items: center; gap: 6px; }
+    .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; width: 100%; }
 
     .article-card-btn {
       text-align: left;
@@ -1628,22 +1372,22 @@
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .article-card-btn:hover {
-      border-color: #22c55e;
-      transform: translateY(-2px);
-    }
+    .article-card-btn:hover { border-color: #22c55e; transform: translateY(-2px); }
+    .article-card-btn.filtered-hidden { display: none; }
 
-    .article-card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-strong);
-    }
-
-    .article-card-desc {
-      font-size: 0.86rem;
+    .filter-empty-note {
+      display: none;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-main);
       color: var(--text-muted);
-      line-height: 1.45;
+      font-size: 0.95rem;
     }
+
+    .filter-empty-note.visible { display: block; }
+    .article-card-title { font-size: 1.05rem; font-weight: 700; color: var(--text-strong); }
+    .article-card-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.45; }
 
     .article-view-box {
       background: var(--bg-surface);
@@ -1654,26 +1398,9 @@
       color: var(--text-main);
     }
 
-    .article-view-title {
-      font-size: clamp(1.65rem, 3vw, 2.2rem);
-      font-weight: 800;
-      color: var(--text-strong);
-      margin-bottom: 18px;
-    }
-
-    .article-view-body p {
-      color: var(--text-copy);
-      font-size: 1rem;
-      line-height: 1.68;
-      margin-bottom: 14px;
-    }
-
-    .article-view-body h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-strong);
-      margin: 18px 0 10px;
-    }
+    .article-view-title { font-size: clamp(1.65rem, 3vw, 2.2rem); font-weight: 800; color: var(--text-strong); margin-bottom: 18px; }
+    .article-view-body p { color: var(--text-copy); font-size: 1rem; line-height: 1.68; margin-bottom: 14px; }
+    .article-view-body h3 { font-size: 1.25rem; font-weight: 700; color: var(--text-strong); margin: 18px 0 10px; }
 
     .article-view-body ul {
       padding-left: 22px;
@@ -1711,10 +1438,7 @@
       cursor: pointer;
     }
 
-    .btn-back-home:hover {
-      border-color: #22c55e;
-      color: var(--text-strong);
-    }
+    .btn-back-home:hover { border-color: #22c55e; color: var(--text-strong); }
 
     .site-bottom-footer {
       width: 100%;
@@ -1751,14 +1475,11 @@
       pointer-events: none;
     }
 
-    body.main-open .footer-os {
-      display: none;
-    }
+    body.main-open .footer-os { display: none; }
   </style>
 </head>
 <body class="theme-dark">
 
-  <!-- Спільний SVG-шаблон іконки протигаза (оскільки готового смайла протигаза немає) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <g id="gasmask-icon-shape">
@@ -1776,23 +1497,12 @@
 
   <div id="boot-corner-controls" class="boot-corner-controls">
     <div class="corner-btn-wrap">
-      <button
-        id="btn-cmd-monitor"
-        class="corner-icon-btn"
-        type="button"
-        aria-label="Монітор команд"
-        aria-expanded="false"
-      >☰</button>
+      <button id="btn-cmd-monitor" class="corner-icon-btn" type="button" aria-label="Монітор команд" aria-expanded="false">☰</button>
       <div class="corner-tooltip">Монітор команд</div>
     </div>
 
     <div id="skip-btn-wrap" class="corner-btn-wrap skip-btn-wrap">
-      <button
-        id="btn-skip-galpos"
-        class="corner-icon-btn skip-os-btn"
-        type="button"
-        aria-label="Пропустити встановлення galpOS (тільки на Бета)"
-      >→</button>
+      <button id="btn-skip-galpos" class="corner-icon-btn skip-os-btn" type="button" aria-label="Пропустити встановлення galpOS (тільки на Бета)">→</button>
       <div class="corner-tooltip">Пропустити встановлення galpOS (тільки на Бета)</div>
     </div>
 
@@ -1846,7 +1556,7 @@
       </svg>
     </div>
     <div class="cmd-monitor-header">
-      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1</span>
+      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.3</span>
       <button id="btn-close-monitor" class="cmd-close-btn" type="button" aria-label="Закрити монітор команд">✕</button>
     </div>
     <div id="antibot-mode-bar" class="antibot-mode-bar">
@@ -1878,7 +1588,7 @@
   <div id="screen-progress" class="boot-screen">
     <div class="boot-box">
       <div id="progress-title" class="status-text">
-        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1
+        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.3
       </div>
       <div class="progress-wrapper">
         <div id="progress-bar" class="progress-fill"></div>
@@ -1905,25 +1615,15 @@
           <div class="connector-title">Перевірка з'єднання з сервером galpConnectorSystem 1.0</div>
           <div class="circle-spinner" aria-hidden="true"></div>
         </div>
-
-        <div id="connector-probe-status" class="connector-probe-status">
-          Статус: сервер не відповів
-        </div>
-
+        <div id="connector-probe-status" class="connector-probe-status">Статус: сервер не відповів</div>
         <div class="connector-info-box">
           <span class="connector-info-badge" aria-hidden="true">i</span>
           <div class="connector-info-text">
             Сервер знаходиться в розробці, натисніть на стрілочку нище щоб перейти далі
           </div>
         </div>
-
         <div class="connector-actions">
-          <button
-            id="btn-connector-next"
-            class="connector-next-btn"
-            type="button"
-            aria-label="Перейти далі"
-          >→</button>
+          <button id="btn-connector-next" class="connector-next-btn" type="button" aria-label="Перейти далі">→</button>
         </div>
       </div>
     </div>
@@ -1945,22 +1645,14 @@
         </div>
         <div class="antibot-top-row">
           <div class="antibot-title">Перевірка на бота galpAntiBot 3.0</div>
-          <button
-            id="btn-square-check"
-            class="square-check-btn"
-            type="button"
-            aria-label="Перевірка на бота galpAntiBot 3.0"
-          ></button>
+          <button id="btn-square-check" class="square-check-btn" type="button" aria-label="Перевірка на бота galpAntiBot 3.0"></button>
         </div>
-
         <div id="antibot-wait-row" class="antibot-wait-row">
           <div class="circle-spinner"></div>
           <span>Очікування відповіді від сервера...</span>
         </div>
-
         <div id="extra-check-box" class="extra-check-box">
           <div class="extra-check-heading">Додаткова перевірка galpAntiBot 3.0</div>
-
           <div class="dial-wrapper">
             <svg class="dial-svg" viewBox="0 0 140 140" aria-hidden="true">
               <circle class="dial-seg" cx="70" cy="70" r="54" fill="none" stroke="#1f2937" stroke-width="12" stroke-dasharray="54 13.86" stroke-dashoffset="0" />
@@ -1974,12 +1666,8 @@
               <div id="dial-timer-text" class="dial-sec-sub">5.0 с</div>
             </div>
           </div>
-
-          <button id="btn-hold-5s" class="hold-trigger-btn" type="button">
-            Утримуйте 5 сек
-          </button>
+          <button id="btn-hold-5s" class="hold-trigger-btn" type="button">Утримуйте 5 сек</button>
         </div>
-
         <div id="antibot-error-msg" class="antibot-error-msg"></div>
       </div>
     </div>
@@ -2011,34 +1699,84 @@
       <span style="font-weight: 700; color: var(--text-strong);">Навігація GALP</span>
       <button id="close-drawer" class="close-drawer" type="button" aria-label="Закрити меню">✕</button>
     </div>
+
+    <div class="drawer-filter-box" aria-label="Фільтри рівнів">
+      <button id="btn-drawer-danger-filter" class="drawer-filter-btn" type="button" aria-expanded="false">
+        <span>Фільтри рівнів</span>
+        <span id="drawer-filter-badge" class="drawer-filter-badge">Усі</span>
+      </button>
+
+      <div id="drawer-filter-options" class="drawer-filter-options">
+        <div>
+          <div class="filter-group-label">Клас небезпеки (можна кілька):</div>
+          <div class="filter-chips-row">
+            <button type="button" class="filter-chip-btn danger-chip active" data-danger="all">Усі</button>
+            <button type="button" class="filter-chip-btn danger-chip" data-danger="-1">-1</button>
+            <button type="button" class="filter-chip-btn danger-chip" data-danger="0">0</button>
+            <button type="button" class="filter-chip-btn danger-chip" data-danger="1">1</button>
+            <button type="button" class="filter-chip-btn danger-chip" data-danger="2">2</button>
+            <button type="button" class="filter-chip-btn danger-chip" data-danger="3">3</button>
+            <button type="button" class="filter-chip-btn danger-chip" data-danger="4">4</button>
+            <button type="button" class="filter-chip-btn danger-chip" data-danger="5">5</button>
+            <button type="button" class="filter-chip-btn danger-chip" data-danger="+5">+5</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="filter-group-label">Мигдальна вода:</div>
+          <div class="filter-chips-row">
+            <button type="button" class="filter-chip-btn almond-chip active" data-almond="all">Усі</button>
+            <button type="button" class="filter-chip-btn almond-chip" data-almond="yes">Є</button>
+            <button type="button" class="filter-chip-btn almond-chip" data-almond="no">Немає</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="filter-group-label">Припаси:</div>
+          <div class="filter-chips-row">
+            <button type="button" class="filter-chip-btn supplies-chip active" data-supplies="all">Усі</button>
+            <button type="button" class="filter-chip-btn supplies-chip" data-supplies="yes">Є</button>
+            <button type="button" class="filter-chip-btn supplies-chip" data-supplies="no">Немає</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-filter-footer">
+        <div id="drawer-filter-status" class="drawer-filter-status">
+          Фільтри вимкнено — показано всі рівні.
+        </div>
+        <button id="btn-drawer-clear-filters" class="drawer-clear-btn" type="button">Скинути</button>
+      </div>
+    </div>
+
     <button type="button" class="drawer-item active" data-tab="home">
       <span>Головна сторінка</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-0-1">
+    <button type="button" class="drawer-item" data-tab="lvl-0-1" data-danger-class="4" data-almond="yes" data-supplies="unknown">
       <span>Рівень 0.1</span>
       <span class="wip-tag">Клас небезпеки: 4</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-37">
+    <button type="button" class="drawer-item" data-tab="lvl-37" data-danger-class="1" data-almond="yes" data-supplies="yes">
       <span>Рівень 37</span>
       <span class="wip-tag">Клас небезпеки: 1</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-hub">
+    <button type="button" class="drawer-item" data-tab="lvl-hub" data-danger-class="-1" data-almond="yes" data-supplies="yes">
       <span>Рівень Хаб</span>
       <span class="wip-tag">Клас небезпеки: -1</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-end-num">
+    <button type="button" class="drawer-item" data-tab="lvl-end-num" data-danger-class="4" data-almond="no" data-supplies="no">
       <span>Рівень 9223372036854775999</span>
       <span class="wip-tag">Клас небезпеки: 4</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-run">
+    <button type="button" class="drawer-item" data-tab="lvl-run" data-danger-class="+5" data-almond="yes" data-supplies="yes">
       <span>Рівень !</span>
       <span class="wip-tag">Клас небезпеки: +5</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-fun">
+    <button type="button" class="drawer-item" data-tab="lvl-fun" data-danger-class="5" data-almond="yes" data-supplies="yes">
       <span>Рівень Веселощі</span>
       <span class="wip-tag">Клас небезпеки: 5</span>
     </button>
-    <button type="button" class="drawer-item" data-tab="lvl-fun-plus">
+    <button type="button" class="drawer-item" data-tab="lvl-fun-plus" data-danger-class="+5" data-almond="yes" data-supplies="yes">
       <span>Рівень Веселощі+</span>
       <span class="wip-tag">Клас небезпеки: +5</span>
     </button>
@@ -2061,7 +1799,7 @@
       </div>
 
       <div class="version-badge">
-        GALP v0.6.1 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1 (Бета)
+        GALP v0.6.3 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.3 (Бета)
       </div>
     </header>
 
@@ -2082,7 +1820,7 @@
           <div class="hero-text">
             <h1 class="hero-title">Глобальний Архів Лімінальних Просторів</h1>
             <p id="beta-message" class="hero-message">
-              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.1 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
+              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.3 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
             </p>
           </div>
 
@@ -2181,12 +1919,7 @@
             </div>
             <p class="block-copy">
               Деяка наша інформація або зображеня захищені авторським правом (©), цю інформацію не можна брати без вказування посилання на наш сайт (
-              <a
-                class="archive-link"
-                href="https://sites.google.com/view/global-backrooms-archive/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >https://sites.google.com/view/global-backrooms-archive/</a>
+              <a class="archive-link" href="https://sites.google.com/view/global-backrooms-archive/" target="_blank" rel="noopener noreferrer">https://sites.google.com/view/global-backrooms-archive/</a>
               )
             </p>
           </div>
@@ -2213,125 +1946,45 @@
         </div>
 
         <section id="main-articles-section" class="articles-section" aria-label="Статті та розділи архіву">
-          <div class="articles-heading">Розділи та статті архіву</div>
+          <div class="articles-header-row">
+            <div id="articles-section-heading" class="articles-heading">Розділи та статті архіву</div>
+            <button id="btn-reset-danger-filter" class="active-filter-reset-btn" type="button">✕ Скинути фільтри</button>
+          </div>
+
+          <div id="filter-empty-note" class="filter-empty-note">
+            За обраними критеріями рівнів не знайдено. Спробуйте змінити або скинути фільтри.
+          </div>
+
           <div class="articles-grid">
-            <button type="button" class="article-card-btn" data-tab="lvl-0-1">
-              <div class="ny-window-decor">
-                <div class="ny-garland-strip">
-                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-                </div>
-                <span class="ny-corner-tree">🎄</span>
-              </div>
-              <div class="gm-window-decor">
-                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#gasmask-icon-shape"></use>
-                </svg>
-              </div>
+            <button type="button" class="article-card-btn" data-tab="lvl-0-1" data-danger-class="4" data-almond="yes" data-supplies="unknown">
               <span class="article-card-title">Рівень 0.1</span>
               <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Є</span>
             </button>
-            <button type="button" class="article-card-btn" data-tab="lvl-37">
-              <div class="ny-window-decor">
-                <div class="ny-garland-strip">
-                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-                </div>
-                <span class="ny-corner-tree">🎄</span>
-              </div>
-              <div class="gm-window-decor">
-                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#gasmask-icon-shape"></use>
-                </svg>
-              </div>
+            <button type="button" class="article-card-btn" data-tab="lvl-37" data-danger-class="1" data-almond="yes" data-supplies="yes">
               <span class="article-card-title">Рівень 37</span>
-              <span class="article-card-desc">Клас небезпеки: 1 • Мигдальна вода: Є (дуже рідко)</span>
+              <span class="article-card-desc">Клас небезпеки: 1 • Мигдальна вода: Є (дуже рідко) • Припаси: Є (дуже рідко)</span>
             </button>
-            <button type="button" class="article-card-btn" data-tab="lvl-hub">
-              <div class="ny-window-decor">
-                <div class="ny-garland-strip">
-                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-                </div>
-                <span class="ny-corner-tree">🎄</span>
-              </div>
-              <div class="gm-window-decor">
-                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#gasmask-icon-shape"></use>
-                </svg>
-              </div>
+            <button type="button" class="article-card-btn" data-tab="lvl-hub" data-danger-class="-1" data-almond="yes" data-supplies="yes">
               <span class="article-card-title">Рівень Хаб</span>
-              <span class="article-card-desc">Клас небезпеки: -1 • Мигдальна вода: Є</span>
+              <span class="article-card-desc">Клас небезпеки: -1 • Мигдальна вода: Є • Припаси: Є</span>
             </button>
-            <button type="button" class="article-card-btn" data-tab="lvl-end-num">
-              <div class="ny-window-decor">
-                <div class="ny-garland-strip">
-                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-                </div>
-                <span class="ny-corner-tree">🎄</span>
-              </div>
-              <div class="gm-window-decor">
-                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#gasmask-icon-shape"></use>
-                </svg>
-              </div>
+            <button type="button" class="article-card-btn" data-tab="lvl-end-num" data-danger-class="4" data-almond="no" data-supplies="no">
               <span class="article-card-title">Рівень 9223372036854775999</span>
-              <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Немає</span>
+              <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Немає • Припаси: Немає</span>
             </button>
-            <button type="button" class="article-card-btn" data-tab="lvl-run">
-              <div class="ny-window-decor">
-                <div class="ny-garland-strip">
-                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-                </div>
-                <span class="ny-corner-tree">🎄</span>
-              </div>
-              <div class="gm-window-decor">
-                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#gasmask-icon-shape"></use>
-                </svg>
-              </div>
+            <button type="button" class="article-card-btn" data-tab="lvl-run" data-danger-class="+5" data-almond="yes" data-supplies="yes">
               <span class="article-card-title">Рівень !</span>
-              <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є</span>
+              <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є • Припаси: Є</span>
             </button>
-            <button type="button" class="article-card-btn" data-tab="lvl-fun">
-              <div class="ny-window-decor">
-                <div class="ny-garland-strip">
-                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-                </div>
-                <span class="ny-corner-tree">🎄</span>
-              </div>
-              <div class="gm-window-decor">
-                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#gasmask-icon-shape"></use>
-                </svg>
-              </div>
+            <button type="button" class="article-card-btn" data-tab="lvl-fun" data-danger-class="5" data-almond="yes" data-supplies="yes">
               <span class="article-card-title">Рівень Веселощі</span>
-              <span class="article-card-desc">Клас небезпеки: 5 • Мигдальна вода: Є</span>
+              <span class="article-card-desc">Клас небезпеки: 5 • Мигдальна вода: Є • Припаси: Є</span>
             </button>
-            <button type="button" class="article-card-btn" data-tab="lvl-fun-plus">
-              <div class="ny-window-decor">
-                <div class="ny-garland-strip">
-                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-                </div>
-                <span class="ny-corner-tree">🎄</span>
-              </div>
-              <div class="gm-window-decor">
-                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#gasmask-icon-shape"></use>
-                </svg>
-              </div>
+            <button type="button" class="article-card-btn" data-tab="lvl-fun-plus" data-danger-class="+5" data-almond="yes" data-supplies="yes">
               <span class="article-card-title">Рівень Веселощі+</span>
-              <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є</span>
+              <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є • Припаси: Є</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="privacy">
-              <div class="ny-window-decor">
-                <div class="ny-garland-strip">
-                  <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-                </div>
-                <span class="ny-corner-tree">🎄</span>
-              </div>
-              <div class="gm-window-decor">
-                <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#gasmask-icon-shape"></use>
-                </svg>
-              </div>
               <span class="article-card-title">Політика конфіденційності (В РОЗРОБЦІ)</span>
               <span class="article-card-desc">Розділ готується до публікації • GALP / galpOS</span>
             </button>
@@ -2341,29 +1994,11 @@
 
       <div id="tab-lvl-0-1" class="section-panel">
         <div class="article-view-box">
-          <div class="ny-window-decor">
-            <div class="ny-garland-strip">
-              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-            </div>
-            <span class="ny-corner-tree">🎄</span>
-          </div>
-          <div class="gm-window-decor">
-            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#gasmask-icon-shape"></use>
-            </svg>
-          </div>
           <h2 class="article-view-title">Рівень 0.1</h2>
           <div class="article-view-body">
-            <p>
-              Рівень <span class="c-yellow">0.1</span> — небезпечний підрівень, між рівнями 0 та 1. Увесь простір має жовто-оранжевий відтінок, порвані шпалери та брудний килим. Чим далі ви просуваєтеся, тим сильніше рівень здається зруйнованим.
-            </p>
-            <p>
-              Кожні 4 години всі лампи гаснуть, і в темряві з’являються сутності. Більшість із сутностей досі не вивчена. Щоб покинути рівень, потрібно знайти скляні двері — вони ведуть на рівень <span class="c-yellow">1.1</span>.
-            </p>
-            <p>
-              Клас небезпеки: <span class="c-red">4</span><br />
-              Мигдальна вода: <span class="c-green">Є</span>
-            </p>
+            <p>Рівень <span class="c-yellow">0.1</span> — небезпечний підрівень, між рівнями 0 та 1. Увесь простір має жовто-оранжевий відтінок, порвані шпалери та брудний килим. Чим далі ви просуваєтеся, тим сильніше рівень здається зруйнованим.</p>
+            <p>Кожні 4 години всі лампи гаснуть, і в темряві з’являються сутності. Більшість із сутностей досі не вивчена. Щоб покинути рівень, потрібно знайти скляні двері — вони ведуть на рівень <span class="c-yellow">1.1</span>.</p>
+            <p>Клас небезпеки: <span class="c-red">4</span><br />Мигдальна вода: <span class="c-green">Є</span></p>
             <h3>Виходи:</h3>
             <ul>
               <li>Щоб потрапити на рівень <span class="c-yellow">1</span>, потрібно шукати «неправильні» стіни, підлогу.</li>
@@ -2379,27 +2014,10 @@
 
       <div id="tab-lvl-37" class="section-panel">
         <div class="article-view-box">
-          <div class="ny-window-decor">
-            <div class="ny-garland-strip">
-              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-            </div>
-            <span class="ny-corner-tree">🎄</span>
-          </div>
-          <div class="gm-window-decor">
-            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#gasmask-icon-shape"></use>
-            </svg>
-          </div>
           <h2 class="article-view-title">Рівень 37</h2>
           <div class="article-view-body">
-            <p>
-              Рівень 37 — це величезний комплекс взаємопов'язаних кімнат, коридорів та залів, що повністю заповнені теплою водою. Усе навколо — стіни, підлога, колони — вкрите білою керамічною плиткою. Але пити цю воду дуже не рекомендується так як в ній є дуже високий вміст хлору а також іноді під видом води там ховається Рідкий біль. Суттностей майже немає але іноді зустрічаються Гідроліти (безпечні) та Провідники (корисні)
-            </p>
-            <p>
-              Клас небезпеки: <span class="c-green">1</span><br />
-              Мигдальна вода: <span class="c-green">Є</span> <span class="c-red">(але зустрічається дуже рідко)</span><br />
-              Інші припаси: <span class="c-green">Є</span> <span class="c-red">(але зустрічається дуже рідко)</span>
-            </p>
+            <p>Рівень 37 — це величезний комплекс взаємопов'язаних кімнат, коридорів та залів, що повністю заповнені теплою водою. Усе навколо — стіни, підлога, колони — вкрите білою керамічною плиткою. Але пити цю воду дуже не рекомендується так як в ній є дуже високий вміст хлору а також іноді під видом води там ховається Рідкий біль. Суттностей майже немає але іноді зустрічаються Гідроліти (безпечні) та Провідники (корисні)</p>
+            <p>Клас небезпеки: <span class="c-green">1</span><br />Мигдальна вода: <span class="c-green">Є</span> <span class="c-red">(але зустрічається дуже рідко)</span><br />Інші припаси: <span class="c-green">Є</span> <span class="c-red">(але зустрічається дуже рідко)</span></p>
             <h3>Виходи:</h3>
             <ul>
               <li>Якщо знайти найтемнішу ділянку на дні глибокого басейну і пірнути туди, можна потрапити на Рівень <span class="c-yellow">7</span> (але обережно, він набагато небезпечніший!)</li>
@@ -2412,34 +2030,13 @@
 
       <div id="tab-lvl-hub" class="section-panel">
         <div class="article-view-box">
-          <div class="ny-window-decor">
-            <div class="ny-garland-strip">
-              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-            </div>
-            <span class="ny-corner-tree">🎄</span>
-          </div>
-          <div class="gm-window-decor">
-            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#gasmask-icon-shape"></use>
-            </svg>
-          </div>
           <h2 class="article-view-title">Рівень Хаб</h2>
           <div class="article-view-body">
-            <p>
-              Хаб виглядає як нескінченний підземний тунель або паркінг із бетонними стінами та підлогою. Його головна фішка — величезна кількість дверей, кожна з яких веде на певний рівень.
-            </p>
-            <p>
-              На цьому рівні завжди прохолода. Деякі двері зачинені а ключі від них розкидані по інших рівнях. Тут дуже часто тримає всій пост група дослідників (Одна з баз Б.И.Г.) Також будь-яка агресія в Хабі карається самим рівнем. Дуже багато людей залишаються тут перепочити, або навіть жити так, як рівень повністю безпечний.
-            </p>
-            <p>
-              Клас небезпеки: <span class="c-green">-1</span><br />
-              Мигдальна вода: <span class="c-green">Є</span><br />
-              Інші припаси: <span class="c-green">Є</span>
-            </p>
+            <p>Хаб виглядає як нескінченний підземний тунель або паркінг із бетонними стінами та підлогою. Його головна фішка — величезна кількість дверей, кожна з яких веде на певний рівень.</p>
+            <p>На цьому рівні завжди прохолода. Деякі двері зачинені а ключі від них розкидані по інших рівнях. Тут дуже часто тримає всій пост група дослідників (Одна з баз Б.И.Г.) Також будь-яка агресія в Хабі карається самим рівнем. Дуже багато людей залишаються тут перепочити, або навіть жити так, як рівень повністю безпечний.</p>
+            <p>Клас небезпеки: <span class="c-green">-1</span><br />Мигдальна вода: <span class="c-green">Є</span><br />Інші припаси: <span class="c-green">Є</span></p>
             <p>На мою думку це найголовніший та найбезпечніший рівень.</p>
-            <p>
-              Саме тут збирається дуже багато людей щоб обмінятися ресурсами. Також тут роздають медикаменти, Мигдальну воду та інші корисні ресурси тим кому це треба. Моя особиста порада: якщо ви потрапите на цей рівень залишіться там хоча б на декілька тижнів.
-            </p>
+            <p>Саме тут збирається дуже багато людей щоб обмінятися ресурсами. Також тут роздають медикаменти, Мигдальну воду та інші корисні ресурси тим кому це треба. Моя особиста порада: якщо ви потрапите на цей рівень залишіться там хоча б на декілька тижнів.</p>
           </div>
           <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
         </div>
@@ -2447,33 +2044,12 @@
 
       <div id="tab-lvl-end-num" class="section-panel">
         <div class="article-view-box">
-          <div class="ny-window-decor">
-            <div class="ny-garland-strip">
-              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-            </div>
-            <span class="ny-corner-tree">🎄</span>
-          </div>
-          <div class="gm-window-decor">
-            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#gasmask-icon-shape"></use>
-            </svg>
-          </div>
           <h2 class="article-view-title">Рівень 9223372036854775999</h2>
           <div class="article-view-body">
-            <p>
-              Рівень 9223372036854775999 є одним з найзагадковіших рівнів в бекрумс, так як цей рівень теоретично може бути останнім. Але відомо про нього дуже мало.
-            </p>
-            <p>
-              Рівень складається з бетонних кільцевих сходів з бетонною опорою по середині. Б.И.Г. або інших організацій там немає.
-            </p>
-            <p>
-              Клас небезпеки: <span class="c-red">4</span><br />
-              Мигдальна вода: <span class="c-red">Немає</span><br />
-              Інші припаси: <span class="c-red">Немає</span>
-            </p>
-            <p>
-              Суттностей тут немає, але є легенда що на самій останній сходинці стоїть Охоронець Межі, він або поверне вас назад у реальність або просто зітре. Головне прийти туди з збереженим самовладанням та людяністю.
-            </p>
+            <p>Рівень 9223372036854775999 є одним з найзагадковіших рівнів в бекрумс, так як цей рівень теоретично може бути останнім. Але відомо про нього дуже мало.</p>
+            <p>Рівень складається з бетонних кільцевих сходів з бетонною опорою по середині. Б.И.Г. або інших організацій там немає.</p>
+            <p>Клас небезпеки: <span class="c-red">4</span><br />Мигдальна вода: <span class="c-red">Немає</span><br />Інші припаси: <span class="c-red">Немає</span></p>
+            <p>Суттностей тут немає, але є легенда що на самій останній сходинці стоїть Охоронець Межі, він або поверне вас назад у реальність або просто зітре. Головне прийти туди з збереженим самовладанням та людяністю.</p>
             <p>Нажаль на даний момент більше інформації не відомо...</p>
           </div>
           <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
@@ -2482,30 +2058,11 @@
 
       <div id="tab-lvl-run" class="section-panel">
         <div class="article-view-box">
-          <div class="ny-window-decor">
-            <div class="ny-garland-strip">
-              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-            </div>
-            <span class="ny-corner-tree">🎄</span>
-          </div>
-          <div class="gm-window-decor">
-            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#gasmask-icon-shape"></use>
-            </svg>
-          </div>
           <h2 class="article-view-title">Рівень !</h2>
           <div class="article-view-body">
-            <p>
-              Один з найвідоміших та найнебезпечніших рівнів в бекрумс. Як тільки ви потрапляєте на рівень відразу пролунає звук сирени. Приблизно за 100 метрів позаду вас з’явиться велика кількість сутностей. Сам рівень виглядає як коридор в лікарні, скрізь червоні лампи. Також по всьому коридору розташовані лікарняні ліжка, каталки та інше медичне обладнання.
-            </p>
-            <p>
-              Довжина коридору приблизно 10 кілометрів. Щоб вийти потрібно пробігти всю довжину, в самому кінці будуть двері якщо ви встигнете зайти в них і зачинити, то опинитесь на безпечнішому рівні (зазвичай це рівень 4 або Хаб)
-            </p>
-            <p>
-              Клас небезпеки: <span class="c-red">+5</span><br />
-              Мигдальна вода: <span class="c-green">Є</span><br />
-              Інші припаси: <span class="c-green">Є</span>
-            </p>
+            <p>Один з найвідоміших та найнебезпечніших рівнів в бекрумс. Як тільки ви потрапляєте на рівень відразу пролунає звук сирени. Приблизно за 100 метрів позаду вас з’явиться велика кількість сутностей. Сам рівень виглядає як коридор в лікарні, скрізь червоні лампи. Також по всьому коридору розташовані лікарняні ліжка, каталки та інше медичне обладнання.</p>
+            <p>Довжина коридору приблизно 10 кілометрів. Щоб вийти потрібно пробігти всю довжину, в самому кінці будуть двері якщо ви встигнете зайти в них і зачинити, то опинитесь на безпечнішому рівні (зазвичай це рівень 4 або Хаб)</p>
+            <p>Клас небезпеки: <span class="c-red">+5</span><br />Мигдальна вода: <span class="c-green">Є</span><br />Інші припаси: <span class="c-green">Є</span></p>
             <p>Не можна зупинятися не на секунду.</p>
           </div>
           <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
@@ -2514,35 +2071,14 @@
 
       <div id="tab-lvl-fun" class="section-panel">
         <div class="article-view-box">
-          <div class="ny-window-decor">
-            <div class="ny-garland-strip">
-              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-            </div>
-            <span class="ny-corner-tree">🎄</span>
-          </div>
-          <div class="gm-window-decor">
-            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#gasmask-icon-shape"></use>
-            </svg>
-          </div>
           <h2 class="article-view-title">Рівень Веселощі</h2>
           <div class="article-view-body">
-            <p>
-              З першого погляду це схоже на ідеальну дитячу кімнату для святкування днів народження. Нескінченні залі, заставлені довгими столами, накритими яскравими скатертинами. На столах стоїть купа тортів, кексів, солодощів та склянок із мигдальною водою (але пити її тут не можна, вона отруєна!) Стіни обклеєні шпалерами з малюнками повітряних кульок, скрізь розкидані іграшки, конфетті, свічки та святкові ковпаки. Освітлення дуже яскраве, а на фоні постійно грає моторошна, зациклена дитяча музика, від якої можна збожеволіти.
-            </p>
+            <p>З першого погляду це схоже на ідеальну дитячу кімнату для святкування днів народження. Нескінченні залі, заставлені довгими столами, накритими яскравими скатертинами. На столах стоїть купа тортів, кексів, солодощів та склянок із мигдальною водою (але пити її тут не можна, вона отруєна!) Стіни обклеєні шпалерами з малюнками повітряних кульок, скрізь розкидані іграшки, конфетті, свічки та святкові ковпаки. Освітлення дуже яскраве, а на фоні постійно грає моторошна, зациклена дитяча музика, від якої можна збожеволіти.</p>
             <p>Але не все так добре як здається... Насправді торти і т.д. зроблені трошки не з глазурі та коржів а з люд*ни.</p>
-            <p>
-              Як тільки ви потрапите на рівень то Тусовщики відразу почнуть за вами гнатися щоб перетворити на той самий торт або кекс.
-            </p>
-            <p>
-              Клас небезпеки: <span class="c-red">5</span><br />
-              Мигдальна вода: <span class="c-green">Є</span> <span class="c-yellow">(Але обережно та вода яка стоїть розлита по стаканах це не зовсім мигдальна вода!)</span><br />
-              Інші припаси: <span class="c-green">Є</span> <span class="c-yellow">(Але безпечні припаси знаходяться тільки в покинутих рюкзаках інших людей)</span>
-            </p>
+            <p>Як тільки ви потрапите на рівень то Тусовщики відразу почнуть за вами гнатися щоб перетворити на той самий торт або кекс.</p>
+            <p>Клас небезпеки: <span class="c-red">5</span><br />Мигдальна вода: <span class="c-green">Є</span> <span class="c-yellow">(Але обережно та вода яка стоїть розлита по стаканах це не зовсім мигдальна вода!)</span><br />Інші припаси: <span class="c-green">Є</span> <span class="c-yellow">(Але безпечні припаси знаходяться тільки в покинутих рюкзаках інших людей)</span></p>
             <h3>Виходи:</h3>
-            <p>
-              Особиста порада: Як тільки ви потрапили на цей рівень відразу старайтеся провалитися крізь текстури щоб з’явитися на безпечнішому рівні.
-            </p>
+            <p>Особиста порада: Як тільки ви потрапили на цей рівень відразу старайтеся провалитися крізь текстури щоб з’явитися на безпечнішому рівні.</p>
           </div>
           <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
         </div>
@@ -2550,33 +2086,12 @@
 
       <div id="tab-lvl-fun-plus" class="section-panel">
         <div class="article-view-box">
-          <div class="ny-window-decor">
-            <div class="ny-garland-strip">
-              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-            </div>
-            <span class="ny-corner-tree">🎄</span>
-          </div>
-          <div class="gm-window-decor">
-            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#gasmask-icon-shape"></use>
-            </svg>
-          </div>
           <h2 class="article-view-title">Рівень Веселощі+</h2>
           <div class="article-view-body">
-            <p>
-              Зовні цей рівень виглядає як нескінченний лабіринт із дитячих ігрових кімнат, залів для святкування днів народження та коридорів, прикрашених яскравими кульками, конфетті й пластиковими меблями. Але не все так кольорово як здається. Кольори тут викручені на максимум, що викликає сильний головний біль. А в повітрі стоїть нудотно-солодкий запах гнилого цукру та старої пластмаси. Стеля повністю завішена кольоровими прапорцями, які приховують оголені дроти та труби, з яких іноді капає невідома жовтувата рідина. Це ще більш ускладнена версія рівня Веселощі. Шанс вибратись з відси становить менше ніж 1%.
-            </p>
-            <p>
-              Рівень Веселощі+ працює як хижа рослина-мухоловка. Головна зброя цього місця — акустичні та візуальні галюцинації. Мандрівники починають чути глухий дитячий сміх за стінами, звуки лопання кульок та далеку приглушену музику, яка здається знайомою з дитинства.
-            </p>
-            <p>
-              Це зроблено для того, щоб виманити людину, змусити її бігти на звук і втратити пильність. Як тільки ти піддаєшся ілюзії, що тут безпечно — ти програв. Тут є Тусовщики, Шкірокради, Сміхотуни і це далеко не всі.
-            </p>
-            <p>
-              Клас небезпеки: <span class="c-red">+5</span><br />
-              Мигдальна вода: <span class="c-green">Є</span> <span class="c-yellow">(Але обережно та вода яка стоїть розлита по стаканах це не зовсім мигдальна вода!)</span><br />
-              Інші припаси: <span class="c-green">Є</span> <span class="c-yellow">(Але безпечні припаси знаходяться тільки в покинутих рюкзаках інших людей)</span>
-            </p>
+            <p>Зовні цей рівень виглядає як нескінченний лабіринт із дитячих ігрових кімнат, залів для святкування днів народження та коридорів, прикрашених яскравими кульками, конфетті й пластиковими меблями. Але не все так кольорово як здається. Кольори тут викручені на максимум, що викликає сильний головний біль. А в повітрі стоїть нудотно-солодкий запах гнилого цукру та старої пластмаси. Стеля повністю завішена кольоровими прапорцями, які приховують оголені дроти та труби, з яких іноді капає невідома жовтувата рідина. Це ще більш ускладнена версія рівня Веселощі. Шанс вибратись з відси становить менше ніж 1%.</p>
+            <p>Рівень Веселощі+ працює як хижа рослина-мухоловка. Головна зброя цього місця — акустичні та візуальні галюцинації. Мандрівники починають чути глухий дитячий сміх за стінами, звуки лопання кульок та далеку приглушену музику, яка здається знайомою з дитинства.</p>
+            <p>Це зроблено для того, щоб виманити людину, змусити її бігти на звук і втратити пильність. Як тільки ти піддаєшся ілюзії, що тут безпечно — ти програв. Тут є Тусовщики, Шкірокради, Сміхотуни і це далеко не всі.</p>
+            <p>Клас небезпеки: <span class="c-red">+5</span><br />Мигдальна вода: <span class="c-green">Є</span> <span class="c-yellow">(Але обережно та вода яка стоїть розлита по стаканах це не зовсім мигдальна вода!)</span><br />Інші припаси: <span class="c-green">Є</span> <span class="c-yellow">(Але безпечні припаси знаходяться тільки в покинутих рюкзаках інших людей)</span></p>
           </div>
           <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
         </div>
@@ -2584,25 +2099,10 @@
 
       <div id="tab-privacy" class="section-panel">
         <div class="article-view-box">
-          <div class="ny-window-decor">
-            <div class="ny-garland-strip">
-              <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-            </div>
-            <span class="ny-corner-tree">🎄</span>
-          </div>
-          <div class="gm-window-decor">
-            <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#gasmask-icon-shape"></use>
-            </svg>
-          </div>
           <h2 class="article-view-title">Політика конфіденційності (В РОЗРОБЦІ)</h2>
           <div class="article-view-body">
-            <p>
-              Статус: <span class="c-yellow">В РОЗРОБЦІ</span>
-            </p>
-            <p>
-              Повна версія політики конфіденційності для додатку <strong>GALP</strong> та операційної системи <strong>galpOS</strong> наразі готується та доповнюється.
-            </p>
+            <p>Статус: <span class="c-yellow">В РОЗРОБЦІ</span></p>
+            <p>Повна версія політики конфіденційності для додатку <strong>GALP</strong> та операційної системи <strong>galpOS</strong> наразі готується та доповнюється.</p>
             <h3>Що буде описано у фінальній версії:</h3>
             <ul>
               <li>Які дані використовуються для перевірки доступу та роботи сервісів архіву.</li>
@@ -2616,20 +2116,12 @@
     </main>
 
     <footer class="site-bottom-footer">
-      <div class="ny-window-decor">
-        <div class="ny-garland-strip">
-          <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-        </div>
-        <span class="ny-corner-tree">🎄</span>
-      </div>
-      <div class="gm-window-decor">
-        <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-          <use href="#gasmask-icon-shape"></use>
-        </svg>
-      </div>
       © 2026 ГАЛП (Глобальний Архів Лімінальних Просторів) Усі права захищено.
     </footer>
   </div>
+
+  <!-- Піксельне полотно пасхалки Софії -->
+  <canvas id="sofia-egg-stage" width="240" height="220" title="Пасхалка Софії"></canvas>
 
   <div class="footer-os">
     Powered by <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>
@@ -2641,7 +2133,7 @@
     const THEME_META_COLORS = {
       dark: '#090d16',
       light: '#f3f4f6',
-      yellow: '#facc15',
+      yellow: '#f5efe0',
       newyear: '#05070c',
       gasmask: '#070c08',
     };
@@ -2768,9 +2260,7 @@
     applyTheme(savedTheme);
 
     document.querySelectorAll('.theme-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyTheme(btn.dataset.theme);
-      });
+      btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
     });
 
     if ('serviceWorker' in navigator) {
@@ -2780,6 +2270,157 @@
         }).catch(() => {});
       });
     }
+
+    /* Пасхалка Софії: велике піксельне яйце внизу головного вікна */
+    (() => {
+      const canvas = document.getElementById('sofia-egg-stage');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+
+      const PX = 6;
+      const EGG_TOP = [
+        '.....111111.....',
+        '...1111111111...',
+        '..111111111111..',
+        '.11111111111111.',
+        '.11111222221111.',
+        '1111122222221111',
+        '1111223333221111',
+        '1112233113322111',
+        '1122331111332211',
+      ];
+      const EGG_BOTTOM = [
+        '1122113311332211',
+        '1112211133112211',
+        '1111222222221111',
+        '.11112222221111.',
+        '.11111222221111.',
+        '..111112222111..',
+        '...1111222211...',
+        '.....111111.....',
+      ];
+      const SOFIA = [
+        '.....777777.....',
+        '....77444477....',
+        '...77445554477...',
+        '...74456665447...',
+        '...74456065447...',
+        '...74456665447...',
+        '...77444444477...',
+        '....774466447...',
+        '.....74466447...',
+        '......446644....',
+        '....8888668888..',
+        '...888888888888.',
+        '...88.888888.88.',
+        '......88..88....',
+        '.....77....77...',
+        '................',
+      ];
+      const UFO = [
+        '.......444444.......',
+        '.....4455555544.....',
+        '...44555555555544...',
+        '.111111111111111111.',
+        '11211211211211211211',
+        '.111111111111111111.',
+        '.....11......11.....',
+        '....................',
+      ];
+      const PAL = {
+        '1': '#e5e7eb',
+        '2': '#9ca3af',
+        '3': '#111827',
+        '4': '#94a3b8',
+        '5': '#cbd5e1',
+        '6': '#1e293b',
+        '7': '#78350f',
+        '8': '#f8fafc',
+      };
+
+      function drawGrid(grid, x, y, scale = PX) {
+        for (let r = 0; r < grid.length; r++) {
+          const row = grid[r];
+          for (let c = 0; c < row.length; c++) {
+            const ch = row[c];
+            if (ch === '0' || ch === '.' || !PAL[ch]) continue;
+            ctx.fillStyle = PAL[ch];
+            ctx.fillRect(Math.round(x + c * scale), Math.round(y + r * scale), scale, scale);
+          }
+        }
+      }
+
+      let stage = 'egg';
+      let t0 = performance.now();
+
+      canvas.addEventListener('click', () => {
+        if (stage === 'egg') stage = 'dance';
+        else if (stage === 'dance') stage = 'ufo';
+        else stage = 'egg';
+        t0 = performance.now();
+      });
+
+      function frame(now) {
+        const mainScreen = document.getElementById('screen-main');
+        const active = Boolean(mainScreen && mainScreen.classList.contains('active'));
+        canvas.classList.toggle('visible', active);
+
+        if (active) {
+          const t = (now - t0) / 1000;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const bx = 72;
+          const by = 158;
+
+          if (stage === 'egg') {
+            const shake = (t % 2.2) < 0.45 ? Math.sin(t * 55) * 4 : 0;
+            drawGrid(EGG_TOP, bx + shake, by - EGG_TOP.length * PX);
+            drawGrid(EGG_BOTTOM, bx + shake, by);
+          } else if (stage === 'dance') {
+            drawGrid(EGG_BOTTOM, bx, by);
+            const beamW = 48 + Math.sin(t * 12) * 5;
+            const g = ctx.createLinearGradient(0, by, 0, 18);
+            g.addColorStop(0, 'rgba(254, 249, 195, 0.9)');
+            g.addColorStop(0.6, 'rgba(250, 204, 21, 0.35)');
+            g.addColorStop(1, 'rgba(250, 204, 21, 0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(bx + 48 - beamW / 2, 18, beamW, by - 18);
+
+            const jump = Math.abs(Math.sin(t * 6)) * 24;
+            const tilt = Math.sin(t * 10) * 10;
+            drawGrid(SOFIA, bx + tilt, by - 78 - jump);
+          } else {
+            drawGrid(EGG_BOTTOM, bx, by);
+            const p = Math.min(1, t / 0.8);
+            const ux = bx - 12;
+            const uy = -28 + p * 52 + Math.sin(t * 5) * 3;
+
+            if (p >= 0.65) {
+              const gg = ctx.createLinearGradient(0, uy + 36, 0, by);
+              gg.addColorStop(0, 'rgba(74, 222, 128, 0.72)');
+              gg.addColorStop(1, 'rgba(34, 197, 94, 0.08)');
+              ctx.fillStyle = gg;
+              ctx.beginPath();
+              ctx.moveTo(ux + 35, uy + 36);
+              ctx.lineTo(ux + 85, uy + 36);
+              ctx.lineTo(ux + 115, by);
+              ctx.lineTo(ux + 5, by);
+              ctx.closePath();
+              ctx.fill();
+
+              const lift = Math.min(1, (t - 0.5) / 1.4);
+              const sy = (by - 78) * (1 - lift) + (uy + 34) * lift;
+              const sc = Math.max(2, Math.round(PX * Math.max(0.25, 1 - lift * 0.65)));
+              drawGrid(SOFIA, bx + Math.sin(t * 14) * 8 + lift * 24, sy, sc);
+            }
+            drawGrid(UFO, ux, uy);
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    })();
 
     const API_BASE = window.location.origin.includes('vercel.app')
       ? ''
@@ -2804,19 +2445,14 @@
     let selectedForceMode = 'allow';
     const commandEntries = [];
 
-    function setAntiBotModeBarVisible(visible) {
-      antibotModeBar.classList.toggle('visible', visible);
-    }
+    function setAntiBotModeBarVisible(visible) { antibotModeBar.classList.toggle('visible', visible); }
 
     function applyForceMode(mode) {
       selectedForceMode = mode;
       modePart1Btn.classList.toggle('active', mode === 'allow');
       modePart2Btn.classList.toggle('active', mode === '0.5');
-      if (mode === '0.5') {
-        pushCommand('galpAntiBot 3.0 --mode=0.5 (2-га частина)', 'warn');
-      } else {
-        pushCommand('galpAntiBot 3.0 --mode=1.0 (1-ша частина)', 'done');
-      }
+      if (mode === '0.5') pushCommand('galpAntiBot 3.0 --mode=0.5 (2-га частина)', 'warn');
+      else pushCommand('galpAntiBot 3.0 --mode=1.0 (1-ша частина)', 'done');
     }
 
     modePart1Btn.addEventListener('click', () => applyForceMode('allow'));
@@ -2824,39 +2460,25 @@
 
     function renderCommands() {
       if (commandEntries.length === 0) {
-        cmdMonitorBody.innerHTML = '<div class="cmd-line">Немає активних команд.</div>';
+        cmdMonitorBody.innerHTML = '<div class="cmd-line">Очікування запуску команд...</div>';
         return;
       }
-
-      cmdMonitorBody.innerHTML = commandEntries
-        .map((entry) => {
-          const cls =
-            entry.state === 'active'
-              ? 'cmd-line active-cmd'
-              : entry.state === 'warn'
-              ? 'cmd-line warn-cmd'
-              : 'cmd-line done-cmd';
-          const prefix = entry.state === 'active' ? '▶ ' : entry.state === 'warn' ? '! ' : '✓ ';
-          return `<div class="${cls}">${prefix}${entry.text}</div>`;
-        })
-        .join('');
-
+      cmdMonitorBody.innerHTML = commandEntries.map((entry) => {
+        const cls = entry.state === 'active' ? 'cmd-line active-cmd' : entry.state === 'warn' ? 'cmd-line warn-cmd' : 'cmd-line done-cmd';
+        const prefix = entry.state === 'active' ? '▶ ' : entry.state === 'warn' ? '! ' : '✓ ';
+        return `<div class="${cls}">${prefix}${entry.text}</div>`;
+      }).join('');
       cmdMonitorBody.scrollTop = cmdMonitorBody.scrollHeight;
     }
 
     function pushCommand(text, state = 'active') {
-      commandEntries.forEach((item) => {
-        if (item.state === 'active') item.state = 'done';
-      });
+      commandEntries.forEach((item) => { if (item.state === 'active') item.state = 'done'; });
       commandEntries.push({ text, state });
       renderCommands();
     }
 
     function updateLastCommand(text, state = 'active') {
-      if (commandEntries.length === 0) {
-        pushCommand(text, state);
-        return;
-      }
+      if (commandEntries.length === 0) { pushCommand(text, state); return; }
       const last = commandEntries[commandEntries.length - 1];
       last.text = text;
       last.state = state;
@@ -2875,15 +2497,13 @@
     });
 
     function setSkipButtonVisible(visible) {
-      if (skipBtnWrap) {
-        skipBtnWrap.classList.toggle('visible', visible);
-      }
+      if (skipBtnWrap) skipBtnWrap.classList.toggle('visible', visible);
     }
 
     skipOsBtn.addEventListener('click', () => {
       skipGalpOsRequested = true;
       setSkipButtonVisible(false);
-      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.8.1', 'warn');
+      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.8.3', 'warn');
       if (typeof activeSkipResolver === 'function') {
         const fn = activeSkipResolver;
         activeSkipResolver = null;
@@ -2892,9 +2512,7 @@
     });
 
     function showScreen(id) {
-      document.querySelectorAll('.boot-screen, #screen-main').forEach((el) => {
-        el.classList.remove('active');
-      });
+      document.querySelectorAll('.boot-screen, #screen-main').forEach((el) => el.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       const isMain = id === 'screen-main';
       document.body.classList.toggle('main-open', isMain);
@@ -2906,28 +2524,18 @@
       }
     }
 
-    function wait(ms) {
-      return new Promise((resolve) => setTimeout(resolve, ms));
-    }
+    function wait(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
 
     function formatStageTitle(title) {
-      return title.replace(
-        /galpOS/g,
-        '<span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>'
-      );
+      return title.replace(/galpOS/g, '<span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>');
     }
 
     function runProgress(title, speedMode, cmdLabel) {
       return new Promise((resolve) => {
-        if (skipGalpOsRequested) {
-          resolve();
-          return;
-        }
-
+        if (skipGalpOsRequested) { resolve(); return; }
         const titleEl = document.getElementById('progress-title');
         const barEl = document.getElementById('progress-bar');
         const percentEl = document.getElementById('progress-percent');
-
         titleEl.innerHTML = formatStageTitle(title);
         let current = 0;
         barEl.style.width = '0%';
@@ -2935,62 +2543,41 @@
         showScreen('screen-progress');
         pushCommand(`${cmdLabel} [0%]`, 'active');
 
-        let finished = false;
-        let stepTimer = null;
-        let pauseTimer = null;
-
+        let finished = false, stepTimer = null, pauseTimer = null;
         const finishStage = () => {
           if (finished) return;
           finished = true;
           clearTimeout(stepTimer);
           clearTimeout(pauseTimer);
-          if (activeSkipResolver === finishStage) {
-            activeSkipResolver = null;
-          }
+          if (activeSkipResolver === finishStage) activeSkipResolver = null;
           updateLastCommand(`${cmdLabel} [100% — завершено]`, 'done');
           resolve();
         };
-
         activeSkipResolver = finishStage;
         const pauseAt99 = speedMode === 'install-slow' || speedMode === 'verify-slow';
 
         function nextStep() {
-          if (finished || skipGalpOsRequested) {
-            finishStage();
-            return;
-          }
-
+          if (finished || skipGalpOsRequested) { finishStage(); return; }
           if (speedMode === 'very-fast') {
-            current += Math.floor(Math.random() * 16) + 10;
-            if (current >= 100) current = 100;
+            current = Math.min(100, current + Math.floor(Math.random() * 16) + 10);
             barEl.style.width = current + '%';
             percentEl.textContent = current + '%';
             updateLastCommand(`${cmdLabel} [${current}%]`, 'active');
-
-            if (current < 100) {
-              stepTimer = setTimeout(nextStep, 35);
-            } else {
-              pauseTimer = setTimeout(finishStage, 300);
-            }
+            if (current < 100) stepTimer = setTimeout(nextStep, 35);
+            else pauseTimer = setTimeout(finishStage, 300);
           } else if (pauseAt99) {
             if (current < 99) {
-              const stepVal = Math.random() > 0.75 ? 2 : 1;
-              current = Math.min(99, current + stepVal);
+              current = Math.min(99, current + (Math.random() > 0.75 ? 2 : 1));
               barEl.style.width = current + '%';
               percentEl.textContent = current + '%';
               updateLastCommand(`${cmdLabel} [${current}%]`, 'active');
-
-              const delay = Math.floor(Math.random() * 220) + 180;
-              stepTimer = setTimeout(nextStep, delay);
-            } else if (current === 99) {
+              stepTimer = setTimeout(nextStep, Math.floor(Math.random() * 220) + 180);
+            } else {
               barEl.style.width = '99%';
               percentEl.textContent = '99%';
               updateLastCommand(`${cmdLabel} [99% — очікування 4s]`, 'active');
               pauseTimer = setTimeout(() => {
-                if (finished || skipGalpOsRequested) {
-                  finishStage();
-                  return;
-                }
+                if (finished || skipGalpOsRequested) { finishStage(); return; }
                 current = 100;
                 barEl.style.width = '100%';
                 percentEl.textContent = '100%';
@@ -2999,88 +2586,53 @@
               }, 4000);
             }
           } else {
-            const stepVal = Math.floor(Math.random() * 4) + 2;
-            current += stepVal;
-            if (current >= 100) current = 100;
+            current = Math.min(100, current + Math.floor(Math.random() * 4) + 2);
             barEl.style.width = current + '%';
             percentEl.textContent = current + '%';
             updateLastCommand(`${cmdLabel} [${current}%]`, 'active');
-
-            const delay = Math.floor(Math.random() * 75) + 65;
-            if (current < 100) {
-              stepTimer = setTimeout(nextStep, delay);
-            } else {
-              pauseTimer = setTimeout(finishStage, 350);
-            }
+            if (current < 100) stepTimer = setTimeout(nextStep, Math.floor(Math.random() * 75) + 65);
+            else pauseTimer = setTimeout(finishStage, 350);
           }
         }
-
         stepTimer = setTimeout(nextStep, 200);
       });
     }
 
     async function pingUrl(url, timeoutMs = 2000) {
-      if (!url || typeof url !== 'string' || !url.trim()) {
-        return false;
-      }
+      if (!url || typeof url !== 'string' || !url.trim()) return false;
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const res = await fetch(url.trim(), {
-          cache: 'no-store',
-          signal: controller.signal,
-        });
+        const res = await fetch(url.trim(), { cache: 'no-store', signal: controller.signal });
         return Boolean(res && res.ok);
-      } catch {
-        return false;
-      } finally {
-        clearTimeout(timeoutId);
-      }
+      } catch { return false; }
+      finally { clearTimeout(timeoutId); }
     }
 
     async function probeDataCenterWithFallback() {
       const primaryResponded = await pingUrl(DATACENTER_STATUS_URL, 2000);
-      if (primaryResponded) {
-        return { responded: true, viaFallback: false };
-      }
-
-      const fallbackUrl = DATACENTER_STATUS_URL
-        ? `${DATACENTER_STATUS_URL.replace(/\/+$/, '')}/fallback`
-        : '';
+      if (primaryResponded) return { responded: true, viaFallback: false };
+      const fallbackUrl = DATACENTER_STATUS_URL ? `${DATACENTER_STATUS_URL.replace(/\/+$/, '')}/fallback` : '';
       const fallbackResponded = await pingUrl(fallbackUrl, 1500);
-      return {
-        responded: fallbackResponded,
-        viaFallback: true,
-        fallbackCode: CONNECTOR_FALLBACK_CODE,
-      };
+      return { responded: fallbackResponded, viaFallback: true, fallbackCode: CONNECTOR_FALLBACK_CODE };
     }
 
     function runConnectorCheck() {
       return new Promise(async (resolve) => {
         showScreen('screen-connector');
         const probeEl = document.getElementById('connector-probe-status');
-
         probeEl.textContent = 'Статус: сервер не відповів';
         pushCommand('galpConnectorSystem 1.0 --ping-datacenter', 'active');
-
         const result = await probeDataCenterWithFallback();
-
         if (result.responded) {
           probeEl.textContent = 'Статус: сервер відповів';
           updateLastCommand('galpConnectorSystem 1.0 -> сервер відповів', 'done');
         } else {
           probeEl.textContent = 'Статус: сервер не відповів';
-          updateLastCommand(
-            `galpConnectorSystem 1.0 -> сервер не відповів (${result.fallbackCode || CONNECTOR_FALLBACK_CODE})`,
-            'done'
-          );
+          updateLastCommand(`galpConnectorSystem 1.0 -> сервер не відповів (${result.fallbackCode || CONNECTOR_FALLBACK_CODE})`, 'done');
         }
-
         const nextBtn = document.getElementById('btn-connector-next');
-        nextBtn.onclick = () => {
-          nextBtn.onclick = null;
-          resolve();
-        };
+        nextBtn.onclick = () => { nextBtn.onclick = null; resolve(); };
       });
     }
 
@@ -3091,11 +2643,7 @@
     const trapForm = document.getElementById('bot-honeypot-form');
 
     function checkTrapFields() {
-      if (
-        trapNameInput.value.trim() !== '' ||
-        trapCodeInput.value.trim() !== '' ||
-        trapExtraInput.value.trim() !== ''
-      ) {
+      if (trapNameInput.value.trim() !== '' || trapCodeInput.value.trim() !== '' || trapExtraInput.value.trim() !== '') {
         trapTriggered = true;
       }
     }
@@ -3105,22 +2653,15 @@
       input.addEventListener('change', checkTrapFields);
     });
 
-    trapForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      trapTriggered = true;
-    });
+    trapForm.addEventListener('submit', (e) => { e.preventDefault(); trapTriggered = true; });
 
     async function fetchServerChallenge() {
       try {
         const res = await fetch(`${API_BASE}/api/challenge`, { cache: 'no-store' });
         const data = await res.json().catch(() => null);
-        if (!res.ok || !data?.ok) {
-          return { ok: false, reason: data?.reason || 'Сервер недоступний.' };
-        }
+        if (!res.ok || !data?.ok) return { ok: false, reason: data?.reason || 'Сервер недоступний.' };
         return { ok: true, challengeId: data.challengeId };
-      } catch {
-        return { ok: false, reason: 'Сервер недоступний.' };
-      }
+      } catch { return { ok: false, reason: 'Сервер недоступний.' }; }
     }
 
     async function verifyWithServer(payload) {
@@ -3132,40 +2673,17 @@
           body: JSON.stringify(payload),
         });
         const data = await res.json().catch(() => null);
-
         if (!res.ok || !data?.ok) {
           if (data?.reason) {
-            return {
-              ok: false,
-              reason: data.reason.startsWith('Помилка перевірки')
-                ? data.reason
-                : `Помилка перевірки: ${data.reason}`,
-            };
+            return { ok: false, reason: data.reason.startsWith('Помилка перевірки') ? data.reason : `Помилка перевірки: ${data.reason}` };
           }
-          if (res.status === 404) {
-            return {
-              ok: false,
-              reason: 'Помилка перевірки: маршрут /api/verify-human не знайдено (404). Перевір файл api/index.js та деплой на Vercel.',
-            };
-          }
-          if (res.status === 429) {
-            return {
-              ok: false,
-              reason: 'Помилка перевірки: занадто багато запитів (429). Зачекай хвилину і спробуй ще раз.',
-            };
-          }
-          return {
-            ok: false,
-            reason: `Помилка перевірки: сервер повернув статус HTTP ${res.status}.`,
-          };
+          if (res.status === 404) return { ok: false, reason: 'Помилка перевірки: маршрут /api/verify-human не знайдено (404).' };
+          if (res.status === 429) return { ok: false, reason: 'Помилка перевірки: занадто багато запитів (429).' };
+          return { ok: false, reason: `Помилка перевірки: сервер повернув статус HTTP ${res.status}.` };
         }
-
         return data;
       } catch (err) {
-        return {
-          ok: false,
-          reason: `Помилка перевірки: не вдалося з’єднатися з сервером (${err?.message || 'мережева помилка'}).`,
-        };
+        return { ok: false, reason: `Помилка перевірки: не вдалося з’єднатися з сервером (${err?.message || 'мережева помилка'}).` };
       }
     }
 
@@ -3178,9 +2696,7 @@
           body: JSON.stringify({ token }),
         });
         return await res.json().catch(() => ({ ok: false }));
-      } catch {
-        return { ok: false };
-      }
+      } catch { return { ok: false }; }
     }
 
     function runAntiBot3() {
@@ -3188,7 +2704,6 @@
         showScreen('screen-human');
         setAntiBotModeBarVisible(true);
         applyForceMode(selectedForceMode);
-
         serverToken = null;
         accessBlocked = false;
 
@@ -3209,15 +2724,10 @@
         errorMsg.classList.remove('active');
         errorMsg.textContent = '';
 
-        let pendingHoldChallengeId = null;
-        let holdStartTime = 0;
-        let holdRafId = null;
-        let holdSubmitting = false;
+        let pendingHoldChallengeId = null, holdStartTime = 0, holdRafId = null, holdSubmitting = false;
 
         function updateDialVisual(filledCount, remainingSec) {
-          dialSegments.forEach((seg, idx) => {
-            seg.setAttribute('stroke', idx < filledCount ? '#4ade80' : '#1f2937');
-          });
+          dialSegments.forEach((seg, idx) => seg.setAttribute('stroke', idx < filledCount ? '#4ade80' : '#1f2937'));
           segmentsText.textContent = `${filledCount} / 5`;
           timerText.textContent = `${Math.max(0, remainingSec).toFixed(1)} с`;
         }
@@ -3279,7 +2789,6 @@
             updateLastCommand(`galpAntiBot 3.0 -> ${result.reason}`, 'warn');
             return;
           }
-
           if (result.status === 'blocked') {
             accessBlocked = true;
             setAntiBotModeBarVisible(false);
@@ -3290,7 +2799,6 @@
             updateLastCommand('galpAntiBot 3.0 -> BLOCKED', 'warn');
             return;
           }
-
           serverToken = result.token || null;
           setAntiBotModeBarVisible(false);
           updateLastCommand(`galpAntiBot 3.0 -> CONFIRMED (score ${result.score})`, 'done');
@@ -3301,9 +2809,7 @@
           if (!holdStartTime || holdSubmitting) return;
           const elapsed = performance.now() - holdStartTime;
           const filled = Math.min(5, Math.floor(elapsed / 1000));
-          const remainingSec = Math.max(0, (5000 - elapsed) / 1000);
-          updateDialVisual(filled, remainingSec);
-
+          updateDialVisual(filled, Math.max(0, (5000 - elapsed) / 1000));
           if (elapsed >= 5000) {
             updateDialVisual(5, 0);
             holdStartTime = 0;
@@ -3311,7 +2817,6 @@
             completeHoldVerification(elapsed);
             return;
           }
-
           holdRafId = requestAnimationFrame(stepHoldLoop);
         }
 
@@ -3335,20 +2840,13 @@
           }
         }
 
-        holdBtn.onpointerdown = (e) => {
-          e.preventDefault();
-          startHold();
-        };
+        holdBtn.onpointerdown = (e) => { e.preventDefault(); startHold(); };
         holdBtn.onpointerup = cancelHold;
         holdBtn.onpointerleave = cancelHold;
         holdBtn.onpointercancel = cancelHold;
 
         squareBtn.onclick = async () => {
-          if (!serverChallengeId) {
-            const ok = await initChallenge();
-            if (!ok) return;
-          }
-
+          if (!serverChallengeId) { const ok = await initChallenge(); if (!ok) return; }
           squareBtn.disabled = true;
           squareBtn.classList.add('checked');
           squareBtn.textContent = '✓';
@@ -3379,7 +2877,6 @@
             updateLastCommand(`galpAntiBot 3.0 -> ${result.reason}`, 'warn');
             return;
           }
-
           if (result.status === 'blocked') {
             accessBlocked = true;
             setAntiBotModeBarVisible(false);
@@ -3390,7 +2887,6 @@
             updateLastCommand(`galpAntiBot 3.0 -> BLOCKED (score ${result.score})`, 'warn');
             return;
           }
-
           if (result.status === 'extra_check') {
             pendingHoldChallengeId = result.nextChallengeId;
             resetDial();
@@ -3398,7 +2894,6 @@
             updateLastCommand('galpAntiBot 3.0 -> EXTRA_CHECK (5 поділок / 5 сек)', 'warn');
             return;
           }
-
           serverToken = result.token || null;
           setAntiBotModeBarVisible(false);
           updateLastCommand(`galpAntiBot 3.0 -> CONFIRMED (score ${result.score})`, 'done');
@@ -3417,18 +2912,115 @@
     const jumpArticlesBtn = document.getElementById('btn-jump-articles');
     const mainArticlesSection = document.getElementById('main-articles-section');
 
+    const drawerFilterBtn = document.getElementById('btn-drawer-danger-filter');
+    const drawerFilterOptions = document.getElementById('drawer-filter-options');
+    const drawerFilterBadge = document.getElementById('drawer-filter-badge');
+    const drawerFilterStatus = document.getElementById('drawer-filter-status');
+    const drawerClearFiltersBtn = document.getElementById('btn-drawer-clear-filters');
+    const dangerChips = document.querySelectorAll('.danger-chip');
+    const almondChips = document.querySelectorAll('.almond-chip');
+    const suppliesChips = document.querySelectorAll('.supplies-chip');
+    const articleCards = document.querySelectorAll('.article-card-btn');
+    const articlesSectionHeading = document.getElementById('articles-section-heading');
+    const resetDangerFilterBtn = document.getElementById('btn-reset-danger-filter');
+    const filterEmptyNote = document.getElementById('filter-empty-note');
+
+    let selectedDangers = new Set();
+    let selectedAlmond = 'all';
+    let selectedSupplies = 'all';
+
+    function matchesFilters(item) {
+      const itemDanger = item.dataset.dangerClass;
+      const itemAlmond = item.dataset.almond;
+      const itemSupplies = item.dataset.supplies;
+      const hasAnyFilter = selectedDangers.size > 0 || selectedAlmond !== 'all' || selectedSupplies !== 'all';
+      if (!itemDanger) return !hasAnyFilter;
+      if (selectedDangers.size > 0 && !selectedDangers.has(itemDanger)) return false;
+      if (selectedAlmond !== 'all' && itemAlmond !== selectedAlmond) return false;
+      if (selectedSupplies !== 'all' && itemSupplies !== selectedSupplies) return false;
+      return true;
+    }
+
+    function syncChipsUI() {
+      const allDangerBtn = document.querySelector('.danger-chip[data-danger="all"]');
+      if (allDangerBtn) allDangerBtn.classList.toggle('active', selectedDangers.size === 0);
+      dangerChips.forEach((chip) => {
+        const val = chip.dataset.danger;
+        if (val !== 'all') chip.classList.toggle('active', selectedDangers.has(val));
+      });
+      almondChips.forEach((chip) => chip.classList.toggle('active', chip.dataset.almond === selectedAlmond));
+      suppliesChips.forEach((chip) => chip.classList.toggle('active', chip.dataset.supplies === selectedSupplies));
+    }
+
+    function applyAllFilters() {
+      syncChipsUI();
+      const hasAnyFilter = selectedDangers.size > 0 || selectedAlmond !== 'all' || selectedSupplies !== 'all';
+      drawerFilterBtn.classList.toggle('has-filter', hasAnyFilter);
+      resetDangerFilterBtn.classList.toggle('visible', hasAnyFilter);
+
+      const badgeParts = [];
+      if (selectedDangers.size > 0) badgeParts.push(`Клас: ${Array.from(selectedDangers).join(', ')}`);
+      if (selectedAlmond !== 'all') badgeParts.push(`Вода: ${selectedAlmond === 'yes' ? 'Є' : 'Немає'}`);
+      if (selectedSupplies !== 'all') badgeParts.push(`Припаси: ${selectedSupplies === 'yes' ? 'Є' : 'Немає'}`);
+      drawerFilterBadge.textContent = badgeParts.length > 0 ? badgeParts.join(' • ') : 'Усі';
+
+      drawerItems.forEach((item) => item.classList.toggle('filtered-hidden', !matchesFilters(item)));
+
+      let matchedCards = 0;
+      articleCards.forEach((card) => {
+        const visible = matchesFilters(card);
+        card.classList.toggle('filtered-hidden', !visible);
+        if (visible && card.dataset.dangerClass) matchedCards += 1;
+      });
+
+      if (!hasAnyFilter) {
+        drawerFilterStatus.textContent = 'Фільтри вимкнено — показано всі рівні.';
+        articlesSectionHeading.textContent = 'Розділи та статті архіву';
+        filterEmptyNote.classList.remove('visible');
+      } else {
+        const summary = badgeParts.join(' | ');
+        drawerFilterStatus.textContent = `Активно (${summary}): знайдено рівнів — ${matchedCards}.`;
+        articlesSectionHeading.textContent = matchedCards > 0 ? `Відфільтровані рівні: ${matchedCards} (${summary})` : `Відфільтровані рівні (${summary})`;
+        filterEmptyNote.classList.toggle('visible', matchedCards === 0);
+      }
+    }
+
+    function resetAllFilters() {
+      selectedDangers.clear();
+      selectedAlmond = 'all';
+      selectedSupplies = 'all';
+      applyAllFilters();
+    }
+
+    drawerFilterBtn.addEventListener('click', () => {
+      const isOpen = drawerFilterOptions.classList.toggle('open');
+      drawerFilterBtn.classList.toggle('open', isOpen);
+      drawerFilterBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    dangerChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const val = chip.dataset.danger;
+        if (val === 'all') selectedDangers.clear();
+        else if (selectedDangers.has(val)) selectedDangers.delete(val);
+        else selectedDangers.add(val);
+        applyAllFilters();
+      });
+    });
+
+    almondChips.forEach((chip) => chip.addEventListener('click', () => { selectedAlmond = chip.dataset.almond; applyAllFilters(); }));
+    suppliesChips.forEach((chip) => chip.addEventListener('click', () => { selectedSupplies = chip.dataset.supplies; applyAllFilters(); }));
+    drawerClearFiltersBtn.addEventListener('click', resetAllFilters);
+    resetDangerFilterBtn.addEventListener('click', resetAllFilters);
+
     function toggleDrawer(open) {
       drawer.classList.toggle('open', open);
       backdrop.classList.toggle('open', open);
     }
 
     function openTab(target) {
-      drawerItems.forEach((el) => {
-        el.classList.toggle('active', el.dataset.tab === target);
-      });
-      sectionPanels.forEach((panel) => {
-        panel.classList.toggle('active', panel.id === `tab-${target}`);
-      });
+      drawerItems.forEach((el) => el.classList.toggle('active', el.dataset.tab === target));
+      sectionPanels.forEach((panel) => panel.classList.toggle('active', panel.id === `tab-${target}`));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3444,9 +3036,7 @@
     });
 
     if (jumpArticlesBtn && mainArticlesSection) {
-      jumpArticlesBtn.addEventListener('click', () => {
-        mainArticlesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+      jumpArticlesBtn.addEventListener('click', () => mainArticlesSection.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     }
 
     async function bootSequence() {
@@ -3458,26 +3048,10 @@
       skipGalpOsRequested = false;
       setSkipButtonVisible(true);
 
-      await runProgress(
-        'Встановлення galpOS 0.8.1',
-        'install-slow',
-        'galpos_install --version=0.8.1'
-      );
-      await runProgress(
-        'Розпакування файлів galpOS',
-        'very-fast',
-        'galpos_unpack --archive=base.pkg'
-      );
-      await runProgress(
-        'Перевірка файлів galpOS',
-        'verify-slow',
-        'galpos_verify --integrity-check'
-      );
-      await runProgress(
-        'Запуск galpOS 0.8.1',
-        'medium',
-        'galpos_boot --service=kernel-0.8.1'
-      );
+      await runProgress('Встановлення galpOS 0.8.3', 'install-slow', 'galpos_install --version=0.8.3');
+      await runProgress('Розпакування файлів galpOS', 'very-fast', 'galpos_unpack --archive=base.pkg');
+      await runProgress('Перевірка файлів galpOS', 'verify-slow', 'galpos_verify --integrity-check');
+      await runProgress('Запуск galpOS 0.8.3', 'medium', 'galpos_boot --service=kernel-0.8.3');
 
       setSkipButtonVisible(false);
       skipGalpOsRequested = false;
@@ -3486,25 +3060,19 @@
       await runConnectorCheck();
       await runAntiBot3();
 
-      if (accessBlocked) {
-        return;
-      }
+      if (accessBlocked) return;
 
       showScreen('screen-galp-app');
-      pushCommand('app_launch --target=GALP --version=0.6.1 (5000ms)', 'active');
+      pushCommand('app_launch --target=GALP --version=0.6.3 (5000ms)', 'active');
       await wait(5000);
       updateLastCommand('app_launch --target=GALP [готово]', 'done');
 
       pushCommand('auth_token --verify', 'active');
       const tokenCheck = await verifyTokenOnServer(serverToken);
+      if (!tokenCheck || !tokenCheck.ok) updateLastCommand('auth_token -> WARN', 'warn');
+      else updateLastCommand('auth_token -> OK', 'done');
 
-      if (!tokenCheck || !tokenCheck.ok) {
-        updateLastCommand('auth_token -> WARN', 'warn');
-      } else {
-        updateLastCommand('auth_token -> OK', 'done');
-      }
-
-      pushCommand('ui_render --screen=main (GALP v0.6.1)', 'done');
+      pushCommand('ui_render --screen=main (GALP v0.6.3)', 'done');
       showScreen('screen-main');
     }
 
