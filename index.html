@@ -205,7 +205,7 @@
       z-index: 10;
     }
 
-    /* Пасхалка Софії: велике кольорове піксельне яйце внизу головного вікна + знак "i" */
+    /* Пасхалка Софії: велике кольорове піксельне яйце внизу головного вікна + "i" + "✕" */
     #sofia-egg-wrap {
       display: none;
       position: fixed;
@@ -218,6 +218,11 @@
     }
 
     #sofia-egg-wrap.visible { display: block; }
+    #sofia-egg-wrap.dismissed #sofia-egg-stage,
+    #sofia-egg-wrap.dismissed .egg-controls-row,
+    #sofia-egg-wrap.dismissed .egg-info-popover {
+      display: none;
+    }
 
     #sofia-egg-stage {
       display: block;
@@ -228,32 +233,54 @@
       pointer-events: auto;
     }
 
-    .egg-info-btn {
+    .egg-controls-row {
       position: absolute;
       top: 4px;
       left: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .egg-info-btn,
+    .egg-close-btn {
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      border: 1.5px solid #38bdf8;
       background: var(--bg-surface);
-      color: #38bdf8;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-style: italic;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      pointer-events: auto;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .egg-info-btn:hover {
+    .egg-info-btn {
+      border: 1.5px solid #38bdf8;
+      color: #38bdf8;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+    }
+
+    .egg-close-btn {
+      border: 1.5px solid #9ca3af;
+      color: var(--text-muted);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .egg-info-btn:hover,
+    .egg-close-btn:hover {
       transform: scale(1.08);
       background: var(--bg-elevated);
+    }
+
+    .egg-close-btn:hover {
+      border-color: #f87171;
+      color: #f87171;
     }
 
     .egg-info-popover {
@@ -276,6 +303,39 @@
 
     .egg-info-popover.open {
       display: block;
+    }
+
+    /* Сіра напівпрозора штучка зі значком куточка вгору, коли яйце закрито */
+    .egg-restore-tab {
+      display: none;
+      position: fixed;
+      right: 48px;
+      bottom: 0;
+      width: 44px;
+      height: 24px;
+      border-radius: 10px 10px 0 0;
+      background: rgba(148, 163, 184, 0.45);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(203, 213, 225, 0.35);
+      border-bottom: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.85rem;
+      font-weight: 800;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    #sofia-egg-wrap.visible.dismissed .egg-restore-tab {
+      display: inline-flex;
+    }
+
+    .egg-restore-tab:hover {
+      background: rgba(148, 163, 184, 0.68);
+      transform: translateY(-2px);
     }
 
     .ny-window-decor {
@@ -2212,13 +2272,17 @@
     </footer>
   </div>
 
-  <!-- Піксельне полотно пасхалки Софії + напис "i" -->
+  <!-- Піксельне полотно пасхалки Софії + "i" + "✕" + вкладка повернення "⌃" -->
   <div id="sofia-egg-wrap">
     <div id="sofia-egg-popover" class="egg-info-popover" role="tooltip">
       Рекомендуємо запускати пасхалку з яйцем з чорною, новорічною або притивогазною темою
     </div>
-    <button id="sofia-egg-info-btn" class="egg-info-btn" type="button" aria-label="Інформація про пасхалку" aria-expanded="false">i</button>
+    <div class="egg-controls-row">
+      <button id="sofia-egg-info-btn" class="egg-info-btn" type="button" aria-label="Інформація про пасхалку" aria-expanded="false">i</button>
+      <button id="sofia-egg-close-btn" class="egg-close-btn" type="button" aria-label="Приховати пасхалку">✕</button>
+    </div>
     <canvas id="sofia-egg-stage" width="240" height="230" title="Пасхалка Софії"></canvas>
+    <button id="sofia-egg-restore-btn" class="egg-restore-tab" type="button" aria-label="Повернути пасхалку" title="Повернути пасхалку">⌃</button>
   </div>
 
   <div class="footer-os">
@@ -2369,11 +2433,13 @@
       });
     }
 
-    /* Пасхалка Софії: один зелений протигаз з 2 лінзами і фільтром на персонажі + збільшене тіло + кнопка "i" */
+    /* Пасхалка Софії: симетричне лице й голова + кнопки "i", "✕" і сіра вкладка "⌃" */
     (() => {
       const wrap = document.getElementById('sofia-egg-wrap');
       const canvas = document.getElementById('sofia-egg-stage');
       const infoBtn = document.getElementById('sofia-egg-info-btn');
+      const closeBtn = document.getElementById('sofia-egg-close-btn');
+      const restoreBtn = document.getElementById('sofia-egg-restore-btn');
       const popover = document.getElementById('sofia-egg-popover');
       if (!wrap || !canvas) return;
       const ctx = canvas.getContext('2d');
@@ -2396,6 +2462,22 @@
             popover.classList.remove('open');
             infoBtn.setAttribute('aria-expanded', 'false');
           }
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          wrap.classList.add('dismissed');
+          if (popover) popover.classList.remove('open');
+          if (infoBtn) infoBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      if (restoreBtn) {
+        restoreBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          wrap.classList.remove('dismissed');
         });
       }
 
@@ -2422,30 +2504,31 @@
         '.....111111.....',
       ];
 
+      /* Рівна симетрична голова та лице (16 пікселів завширшки, центр між 7 і 8) */
       const SOFIA_HEAD = [
-        '.....777777.....',
-        '....77222277....',
+        '....77777777....',
         '...77222222277...',
-        '...723332233327...',
-        '...723432234327...',
-        '...723332233327...',
-        '...7722255522277..',
-        '....77225652277...',
-        '.....722555227....',
-        '......222222......',
+        '..7722222222277..',
+        '..7223322233227..',
+        '..7223422234227..',
+        '..7223322233227..',
+        '..72622222222627.',
+        '..77222255222277.',
+        '...772225522277..',
+        '.....22222222....',
       ];
 
       const SOFIA_BODY_LARGE = [
-        '..88888888888888..',
-        '.8888888888888888.',
-        '8888.88888888.8888',
-        '8888.88888888.8888',
-        '8888.88888888.8888',
-        '.....88888888.....',
-        '.....88888888.....',
-        '.....888..888.....',
-        '.....888..888.....',
-        '....7777..7777....',
+        '.88888888888888.',
+        '8888888888888888',
+        '888.88888888.888',
+        '888.88888888.888',
+        '888.88888888.888',
+        '....88888888....',
+        '....88888888....',
+        '....888..888....',
+        '....888..888....',
+        '...7777..7777...',
       ];
 
       const UFO = [
@@ -2483,9 +2566,8 @@
       }
 
       function drawCharacter(x, y, scale = PX) {
-        const bodyOffsetX = -1 * scale;
         const headBottomY = y + SOFIA_HEAD.length * scale;
-        drawGrid(SOFIA_BODY_LARGE, x + bodyOffsetX, headBottomY, scale);
+        drawGrid(SOFIA_BODY_LARGE, x, headBottomY, scale);
         drawGrid(SOFIA_HEAD, x, y, scale);
       }
 
