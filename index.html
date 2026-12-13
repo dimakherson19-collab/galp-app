@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090d16" />
-  <title>GALP v0.6.3 — galpOS 0.8.3</title>
+  <title>GALP v0.6.6 — galpOS 0.8.6</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <style>
@@ -50,7 +50,6 @@
       --border-ctrl: #9ca3af;
     }
 
-    /* М'яка "Жовта" тема */
     body.theme-yellow {
       --bg-main: #f5efe0;
       --bg-surface: #fbf7ee;
@@ -205,7 +204,6 @@
       z-index: 10;
     }
 
-    /* Пасхалка Софії: велике кольорове піксельне яйце внизу головного вікна + "i" + "✕" */
     #sofia-egg-wrap {
       display: none;
       position: fixed;
@@ -218,19 +216,51 @@
     }
 
     #sofia-egg-wrap.visible { display: block; }
-    #sofia-egg-wrap.dismissed #sofia-egg-stage,
+    #sofia-egg-wrap.dismissed .egg-error-box,
     #sofia-egg-wrap.dismissed .egg-controls-row,
     #sofia-egg-wrap.dismissed .egg-info-popover {
       display: none;
     }
 
-    #sofia-egg-stage {
-      display: block;
-      width: 240px;
-      height: 230px;
-      cursor: pointer;
-      image-rendering: pixelated;
+    .egg-error-box {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 38px;
+      bottom: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
       pointer-events: auto;
+    }
+
+    .egg-error-code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #f87171;
+      line-height: 1.25;
+    }
+
+    .egg-error-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.3;
+    }
+
+    .egg-error-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
     }
 
     .egg-controls-row {
@@ -305,7 +335,6 @@
       display: block;
     }
 
-    /* Сіра напівпрозора штучка зі значком куточка вгору, коли яйце закрито */
     .egg-restore-tab {
       display: none;
       position: fixed;
@@ -487,7 +516,7 @@
       z-index: 200;
       display: flex;
       align-items: center;
-      gap: 0;
+      gap: 8px;
       flex-wrap: wrap;
       pointer-events: none;
     }
@@ -499,7 +528,7 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      margin-right: 10px;
+      margin-right: 2px;
       transition: margin-right 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -543,7 +572,7 @@
     .skip-btn-wrap.visible {
       max-width: 52px;
       opacity: 1;
-      margin-right: 10px;
+      margin-right: 2px;
       overflow: visible;
       pointer-events: auto;
       transform: translateX(0);
@@ -570,6 +599,57 @@
       border: 1px solid var(--border-main);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
       transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .top-lang-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-main);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-ctrl);
+      background: var(--bg-btn);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      transform: translateY(-1px);
+      border-color: #38bdf8;
+    }
+
+    .lang-btn.active {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: #16a34a;
+      color: #15803d;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
+    }
+
+    body.theme-dark .lang-btn.active,
+    body.theme-newyear .lang-btn.active,
+    body.theme-gasmask .lang-btn.active {
+      border-color: #4ade80;
+      color: #4ade80;
+    }
+
+    .lang-check {
+      font-size: 0.85rem;
+      font-weight: 900;
     }
 
     .corner-tooltip {
@@ -1114,6 +1194,7 @@
     }
 
     .top-left { display: flex; align-items: center; gap: 14px; }
+    .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .menu-toggle {
       background: var(--bg-btn);
@@ -1364,6 +1445,21 @@
 
     .home-theme-title { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
     .home-theme-btns { display: flex; flex-direction: column; gap: 8px; }
+
+    .home-lang-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-main);
+    }
+
+    .home-lang-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .home-blocks-stack { margin-top: 22px; display: flex; flex-direction: column; gap: 18px; width: 100%; }
 
     .home-info-block {
@@ -1614,7 +1710,6 @@
 </head>
 <body class="theme-dark">
 
-  <!-- Зелений протигаз з двома лінзами / очима -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <g id="gasmask-icon-shape">
@@ -1635,27 +1730,27 @@
   <div id="boot-corner-controls" class="boot-corner-controls">
     <div class="corner-btn-wrap">
       <button id="btn-cmd-monitor" class="corner-icon-btn" type="button" aria-label="Монітор команд" aria-expanded="false">☰</button>
-      <div class="corner-tooltip">Монітор команд</div>
+      <div class="corner-tooltip" data-i18n="cmdMonitor">Монітор команд</div>
     </div>
 
     <div id="skip-btn-wrap" class="corner-btn-wrap skip-btn-wrap">
       <button id="btn-skip-galpos" class="corner-icon-btn skip-os-btn" type="button" aria-label="Пропустити встановлення galpOS (тільки на Бета)">→</button>
-      <div class="corner-tooltip">Пропустити встановлення galpOS (тільки на Бета)</div>
+      <div class="corner-tooltip" data-i18n="skipBeta">Пропустити встановлення galpOS (тільки на Бета)</div>
     </div>
 
     <div class="top-theme-bar" aria-label="Тема оформлення">
       <div class="theme-buttons-row">
         <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
-          <span>Чорна</span>
+          <span data-i18n="themeDark">Чорна</span>
           <span class="theme-check" data-theme-check="dark"></span>
         </button>
         <button type="button" class="theme-btn theme-btn-light" data-theme="light">
-          <span>Біла</span>
+          <span data-i18n="themeLight">Біла</span>
           <span class="theme-new-badge">NEW</span>
           <span class="theme-check" data-theme-check="light"></span>
         </button>
         <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
-          <span>Жовта</span>
+          <span data-i18n="themeYellow">Жовта</span>
           <span class="theme-new-badge">NEW</span>
           <span class="theme-check" data-theme-check="yellow"></span>
         </button>
@@ -1664,7 +1759,7 @@
             <span class="ny-tree-icon" aria-hidden="true">🎄</span>
             <span class="ny-snow-icon" aria-hidden="true">❄️</span>
           </span>
-          <span>Новорічна</span>
+          <span data-i18n="themeNewYear">Новорічна</span>
           <span class="theme-new-badge">NEW</span>
           <span class="theme-check" data-theme-check="newyear"></span>
         </button>
@@ -1672,11 +1767,26 @@
           <svg class="gasmask-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
             <use href="#gasmask-icon-shape"></use>
           </svg>
-          <span>Противогазна</span>
+          <span data-i18n="themeGasmask">Противогазна</span>
           <span class="theme-new-badge">NEW</span>
           <span class="theme-check" data-theme-check="gasmask"></span>
         </button>
       </div>
+    </div>
+
+    <div class="top-lang-bar" aria-label="Мова інтерфейсу">
+      <button type="button" class="lang-btn active" data-lang="uk">
+        <span>UA</span>
+        <span class="lang-check" data-lang-check="uk">✓</span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="en">
+        <span>EN</span>
+        <span class="lang-check" data-lang-check="en"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="de">
+        <span>DE</span>
+        <span class="lang-check" data-lang-check="de"></span>
+      </button>
     </div>
   </div>
 
@@ -1693,15 +1803,15 @@
       </svg>
     </div>
     <div class="cmd-monitor-header">
-      <span>Монітор команд • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.3</span>
+      <span><span data-i18n="cmdMonitor">Монітор команд</span> • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.6</span>
       <button id="btn-close-monitor" class="cmd-close-btn" type="button" aria-label="Закрити монітор команд">✕</button>
     </div>
     <div id="antibot-mode-bar" class="antibot-mode-bar">
-      <button id="btn-mode-part-1" class="mode-switch-btn active" type="button">1-ша частина</button>
-      <button id="btn-mode-part-2" class="mode-switch-btn" type="button">2-га частина (0.5)</button>
+      <button id="btn-mode-part-1" class="mode-switch-btn active" type="button" data-i18n="part1">1-ша частина</button>
+      <button id="btn-mode-part-2" class="mode-switch-btn" type="button" data-i18n="part2">2-га частина (0.5)</button>
     </div>
     <div id="cmd-monitor-body" class="cmd-monitor-body">
-      <div class="cmd-line">Очікування запуску команд...</div>
+      <div class="cmd-line" data-i18n="cmdWaiting">Очікування запуску команд...</div>
     </div>
   </div>
 
@@ -1725,7 +1835,7 @@
   <div id="screen-progress" class="boot-screen">
     <div class="boot-box">
       <div id="progress-title" class="status-text">
-        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.3
+        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.6
       </div>
       <div class="progress-wrapper">
         <div id="progress-bar" class="progress-fill"></div>
@@ -1749,13 +1859,13 @@
           </svg>
         </div>
         <div class="connector-header-row">
-          <div class="connector-title">Перевірка з'єднання з сервером galpConnectorSystem 1.0</div>
+          <div class="connector-title" data-i18n="connectorTitle">Перевірка з'єднання з сервером galpConnectorSystem 1.0</div>
           <div class="circle-spinner" aria-hidden="true"></div>
         </div>
-        <div id="connector-probe-status" class="connector-probe-status">Статус: сервер не відповів</div>
+        <div id="connector-probe-status" class="connector-probe-status" data-i18n="statusNoReply">Статус: сервер не відповів</div>
         <div class="connector-info-box">
           <span class="connector-info-badge" aria-hidden="true">i</span>
-          <div class="connector-info-text">
+          <div class="connector-info-text" data-i18n="connectorInfo">
             Сервер знаходиться в розробці, натисніть на стрілочку нище щоб перейти далі
           </div>
         </div>
@@ -1781,15 +1891,15 @@
           </svg>
         </div>
         <div class="antibot-top-row">
-          <div class="antibot-title">Перевірка на бота galpAntiBot 3.0</div>
+          <div class="antibot-title" data-i18n="antibotTitle">Перевірка на бота galpAntiBot 3.0</div>
           <button id="btn-square-check" class="square-check-btn" type="button" aria-label="Перевірка на бота galpAntiBot 3.0"></button>
         </div>
         <div id="antibot-wait-row" class="antibot-wait-row">
           <div class="circle-spinner"></div>
-          <span>Очікування відповіді від сервера...</span>
+          <span data-i18n="antibotWait">Очікування відповіді від сервера...</span>
         </div>
         <div id="extra-check-box" class="extra-check-box">
-          <div class="extra-check-heading">Додаткова перевірка galpAntiBot 3.0</div>
+          <div class="extra-check-heading" data-i18n="extraCheckTitle">Додаткова перевірка galpAntiBot 3.0</div>
           <div class="dial-wrapper">
             <svg class="dial-svg" viewBox="0 0 140 140" aria-hidden="true">
               <circle class="dial-seg" cx="70" cy="70" r="54" fill="none" stroke="#1f2937" stroke-width="12" stroke-dasharray="54 13.86" stroke-dashoffset="0" />
@@ -1800,10 +1910,10 @@
             </svg>
             <div class="dial-center-label">
               <div id="dial-segments-text" class="dial-segments-count">0 / 5</div>
-              <div id="dial-timer-text" class="dial-sec-sub">5.0 с</div>
+              <div id="dial-timer-text" class="dial-sec-sub" data-i18n="dialSec">5.0 с</div>
             </div>
           </div>
-          <button id="btn-hold-5s" class="hold-trigger-btn" type="button">Утримуйте 5 сек</button>
+          <button id="btn-hold-5s" class="hold-trigger-btn" type="button" data-i18n="hold5s">Утримуйте 5 сек</button>
         </div>
         <div id="antibot-error-msg" class="antibot-error-msg"></div>
       </div>
@@ -1823,7 +1933,7 @@
   <div id="screen-galp-app" class="boot-screen">
     <div class="boot-box">
       <div class="launch-row">
-        <div class="status-text">Запуск додатку GALP</div>
+        <div class="status-text" data-i18n="launchingApp">Запуск додатку GALP</div>
         <div class="circle-spinner"></div>
       </div>
     </div>
@@ -1833,21 +1943,21 @@
 
   <aside id="side-drawer" class="side-drawer" aria-label="Бічне меню">
     <div class="drawer-header">
-      <span style="font-weight: 700; color: var(--text-strong);">Навігація GALP</span>
+      <span style="font-weight: 700; color: var(--text-strong);" data-i18n="navTitle">Навігація GALP</span>
       <button id="close-drawer" class="close-drawer" type="button" aria-label="Закрити меню">✕</button>
     </div>
 
     <div class="drawer-filter-box" aria-label="Фільтри рівнів">
       <button id="btn-drawer-danger-filter" class="drawer-filter-btn" type="button" aria-expanded="false">
-        <span>Фільтри рівнів</span>
-        <span id="drawer-filter-badge" class="drawer-filter-badge">Усі</span>
+        <span data-i18n="levelFilters">Фільтри рівнів</span>
+        <span id="drawer-filter-badge" class="drawer-filter-badge" data-i18n="all">Усі</span>
       </button>
 
       <div id="drawer-filter-options" class="drawer-filter-options">
         <div>
-          <div class="filter-group-label">Клас небезпеки (можна кілька):</div>
+          <div class="filter-group-label" data-i18n="dangerMulti">Клас небезпеки (можна кілька):</div>
           <div class="filter-chips-row">
-            <button type="button" class="filter-chip-btn danger-chip active" data-danger="all">Усі</button>
+            <button type="button" class="filter-chip-btn danger-chip active" data-danger="all" data-i18n="all">Усі</button>
             <button type="button" class="filter-chip-btn danger-chip" data-danger="-1">-1</button>
             <button type="button" class="filter-chip-btn danger-chip" data-danger="0">0</button>
             <button type="button" class="filter-chip-btn danger-chip" data-danger="1">1</button>
@@ -1860,20 +1970,20 @@
         </div>
 
         <div>
-          <div class="filter-group-label">Мигдальна вода:</div>
+          <div class="filter-group-label" data-i18n="almondLabel">Мигдальна вода:</div>
           <div class="filter-chips-row">
-            <button type="button" class="filter-chip-btn almond-chip active" data-almond="all">Усі</button>
-            <button type="button" class="filter-chip-btn almond-chip" data-almond="yes">Є</button>
-            <button type="button" class="filter-chip-btn almond-chip" data-almond="no">Немає</button>
+            <button type="button" class="filter-chip-btn almond-chip active" data-almond="all" data-i18n="all">Усі</button>
+            <button type="button" class="filter-chip-btn almond-chip" data-almond="yes" data-i18n="yes">Є</button>
+            <button type="button" class="filter-chip-btn almond-chip" data-almond="no" data-i18n="no">Немає</button>
           </div>
         </div>
 
         <div>
-          <div class="filter-group-label">Припаси:</div>
+          <div class="filter-group-label" data-i18n="suppliesLabel">Припаси:</div>
           <div class="filter-chips-row">
-            <button type="button" class="filter-chip-btn supplies-chip active" data-supplies="all">Усі</button>
-            <button type="button" class="filter-chip-btn supplies-chip" data-supplies="yes">Є</button>
-            <button type="button" class="filter-chip-btn supplies-chip" data-supplies="no">Немає</button>
+            <button type="button" class="filter-chip-btn supplies-chip active" data-supplies="all" data-i18n="all">Усі</button>
+            <button type="button" class="filter-chip-btn supplies-chip" data-supplies="yes" data-i18n="yes">Є</button>
+            <button type="button" class="filter-chip-btn supplies-chip" data-supplies="no" data-i18n="no">Немає</button>
           </div>
         </div>
       </div>
@@ -1882,44 +1992,44 @@
         <div id="drawer-filter-status" class="drawer-filter-status">
           Фільтри вимкнено — показано всі рівні.
         </div>
-        <button id="btn-drawer-clear-filters" class="drawer-clear-btn" type="button">Скинути</button>
+        <button id="btn-drawer-clear-filters" class="drawer-clear-btn" type="button" data-i18n="reset">Скинути</button>
       </div>
     </div>
 
     <button type="button" class="drawer-item active" data-tab="home">
-      <span>Головна сторінка</span>
+      <span data-i18n="homePage">Головна сторінка</span>
     </button>
     <button type="button" class="drawer-item" data-tab="lvl-0-1" data-danger-class="4" data-almond="yes" data-supplies="unknown">
-      <span>Рівень 0.1</span>
-      <span class="wip-tag">Клас небезпеки: 4</span>
+      <span data-i18n="lvl01Title">Рівень 0.1</span>
+      <span class="wip-tag" data-i18n="lvl01Tag">Клас небезпеки: 4</span>
     </button>
     <button type="button" class="drawer-item" data-tab="lvl-37" data-danger-class="1" data-almond="yes" data-supplies="yes">
-      <span>Рівень 37</span>
-      <span class="wip-tag">Клас небезпеки: 1</span>
+      <span data-i18n="lvl37Title">Рівень 37</span>
+      <span class="wip-tag" data-i18n="lvl37Tag">Клас небезпеки: 1</span>
     </button>
     <button type="button" class="drawer-item" data-tab="lvl-hub" data-danger-class="-1" data-almond="yes" data-supplies="yes">
-      <span>Рівень Хаб</span>
-      <span class="wip-tag">Клас небезпеки: -1</span>
+      <span data-i18n="lvlHubTitle">Рівень Хаб</span>
+      <span class="wip-tag" data-i18n="lvlHubTag">Клас небезпеки: -1</span>
     </button>
     <button type="button" class="drawer-item" data-tab="lvl-end-num" data-danger-class="4" data-almond="no" data-supplies="no">
-      <span>Рівень 9223372036854775999</span>
-      <span class="wip-tag">Клас небезпеки: 4</span>
+      <span data-i18n="lvlEndTitle">Рівень 9223372036854775999</span>
+      <span class="wip-tag" data-i18n="lvlEndTag">Клас небезпеки: 4</span>
     </button>
     <button type="button" class="drawer-item" data-tab="lvl-run" data-danger-class="+5" data-almond="yes" data-supplies="yes">
-      <span>Рівень !</span>
-      <span class="wip-tag">Клас небезпеки: +5</span>
+      <span data-i18n="lvlRunTitle">Рівень !</span>
+      <span class="wip-tag" data-i18n="lvlRunTag">Клас небезпеки: +5</span>
     </button>
     <button type="button" class="drawer-item" data-tab="lvl-fun" data-danger-class="5" data-almond="yes" data-supplies="yes">
-      <span>Рівень Веселощі</span>
-      <span class="wip-tag">Клас небезпеки: 5</span>
+      <span data-i18n="lvlFunTitle">Рівень Веселощі</span>
+      <span class="wip-tag" data-i18n="lvlFunTag">Клас небезпеки: 5</span>
     </button>
     <button type="button" class="drawer-item" data-tab="lvl-fun-plus" data-danger-class="+5" data-almond="yes" data-supplies="yes">
-      <span>Рівень Веселощі+</span>
-      <span class="wip-tag">Клас небезпеки: +5</span>
+      <span data-i18n="lvlFunPlusTitle">Рівень Веселощі+</span>
+      <span class="wip-tag" data-i18n="lvlFunPlusTag">Клас небезпеки: +5</span>
     </button>
     <button type="button" class="drawer-item" data-tab="privacy">
-      <span>Політика конфіденційності (В РОЗРОБЦІ)</span>
-      <span class="wip-tag">Документ архіву</span>
+      <span data-i18n="privacyTitle">Політика конфіденційності (В РОЗРОБЦІ)</span>
+      <span class="wip-tag" data-i18n="privacyTag">Документ архіву</span>
     </button>
   </aside>
 
@@ -1935,8 +2045,25 @@
         </div>
       </div>
 
-      <div class="version-badge">
-        GALP v0.6.3 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.3 (Бета)
+      <div class="top-right">
+        <div class="top-lang-bar" aria-label="Мова інтерфейсу">
+          <button type="button" class="lang-btn active" data-lang="uk">
+            <span>UA</span>
+            <span class="lang-check" data-lang-check="uk">✓</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="en">
+            <span>EN</span>
+            <span class="lang-check" data-lang-check="en"></span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="de">
+            <span>DE</span>
+            <span class="lang-check" data-lang-check="de"></span>
+          </button>
+        </div>
+
+        <div class="version-badge">
+          GALP v0.6.6 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.6 (<span data-i18n="betaWord">Бета</span>)
+        </div>
       </div>
     </header>
 
@@ -1956,13 +2083,13 @@
           </div>
           <div class="hero-text">
             <div class="promo-pill-row">
-              <span class="promo-pill pill-blue">АРХІВ 2026</span>
-              <span class="promo-pill pill-green">РЕАЛЬНІ ПРОСТОРИ</span>
+              <span class="promo-pill pill-blue" data-i18n="pillArchive">АРХІВ 2026</span>
+              <span class="promo-pill pill-green" data-i18n="pillReal">РЕАЛЬНІ ПРОСТОРИ</span>
               <span class="promo-pill pill-amber">galpOS BETA</span>
             </div>
-            <h1 class="hero-title">Глобальний Архів Лімінальних Просторів</h1>
+            <h1 class="hero-title" data-i18n="heroTitle">Глобальний Архів Лімінальних Просторів</h1>
             <p id="beta-message" class="hero-message">
-              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.3 (Бета) запущена. Це не повна та не стабільна версія додатку — можуть бути баги.
+              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.6 (<span data-i18n="betaWord">Бета</span>) <span data-i18n="betaRunningTail">запущена. Це не повна та не стабільна версія додатку — можуть бути баги.</span>
             </p>
           </div>
 
@@ -1980,19 +2107,19 @@
             </div>
 
             <div class="home-theme-selector" aria-label="Вибір теми оформлення">
-              <div class="home-theme-title">Тема оформлення:</div>
+              <div class="home-theme-title" data-i18n="themeLabel">Тема оформлення:</div>
               <div class="home-theme-btns">
                 <button type="button" class="theme-btn theme-btn-dark" data-theme="dark">
-                  <span>Чорна</span>
+                  <span data-i18n="themeDark">Чорна</span>
                   <span class="theme-check" data-theme-check="dark"></span>
                 </button>
                 <button type="button" class="theme-btn theme-btn-light" data-theme="light">
-                  <span>Біла</span>
+                  <span data-i18n="themeLight">Біла</span>
                   <span class="theme-new-badge">NEW</span>
                   <span class="theme-check" data-theme-check="light"></span>
                 </button>
                 <button type="button" class="theme-btn theme-btn-yellow" data-theme="yellow">
-                  <span>Жовта</span>
+                  <span data-i18n="themeYellow">Жовта</span>
                   <span class="theme-new-badge">NEW</span>
                   <span class="theme-check" data-theme-check="yellow"></span>
                 </button>
@@ -2001,7 +2128,7 @@
                     <span class="ny-tree-icon" aria-hidden="true">🎄</span>
                     <span class="ny-snow-icon" aria-hidden="true">❄️</span>
                   </span>
-                  <span>Новорічна</span>
+                  <span data-i18n="themeNewYear">Новорічна</span>
                   <span class="theme-new-badge">NEW</span>
                   <span class="theme-check" data-theme-check="newyear"></span>
                 </button>
@@ -2009,10 +2136,28 @@
                   <svg class="gasmask-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
                     <use href="#gasmask-icon-shape"></use>
                   </svg>
-                  <span>Противогазна</span>
+                  <span data-i18n="themeGasmask">Противогазна</span>
                   <span class="theme-new-badge">NEW</span>
                   <span class="theme-check" data-theme-check="gasmask"></span>
                 </button>
+              </div>
+
+              <div class="home-lang-selector" aria-label="Мова">
+                <div class="home-theme-title" data-i18n="langLabel">Мова / Language:</div>
+                <div class="home-lang-btns">
+                  <button type="button" class="lang-btn active" data-lang="uk">
+                    <span>UA</span>
+                    <span class="lang-check" data-lang-check="uk">✓</span>
+                  </button>
+                  <button type="button" class="lang-btn" data-lang="en">
+                    <span>EN</span>
+                    <span class="lang-check" data-lang-check="en"></span>
+                  </button>
+                  <button type="button" class="lang-btn" data-lang="de">
+                    <span>DE</span>
+                    <span class="lang-check" data-lang-check="de"></span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -2032,11 +2177,11 @@
               </svg>
             </div>
             <div class="promo-pill-row">
-              <span class="promo-pill pill-amber">ШВИДКИЙ ПЕРЕХІД</span>
+              <span class="promo-pill pill-amber" data-i18n="pillQuickJump">ШВИДКИЙ ПЕРЕХІД</span>
             </div>
             <p class="jump-banner-text">
-              Щоб перейти до основної частини інформації натисніть
-              <button type="button" id="btn-jump-articles" class="jump-here-btn">СЮДИ</button>
+              <span data-i18n="jumpPrefix">Щоб перейти до основної частини інформації натисніть</span>
+              <button type="button" id="btn-jump-articles" class="jump-here-btn" data-i18n="jumpHere">СЮДИ</button>
             </p>
           </div>
 
@@ -2053,20 +2198,20 @@
               </svg>
             </div>
             <div class="promo-pill-row">
-              <span class="promo-pill pill-green">БЕКРУМС • ДРІМКОР • ВЕЙРКОР • ТРАВМАКОР</span>
+              <span class="promo-pill pill-green" data-i18n="pillCores">БЕКРУМС • ДРІМКОР • ВЕЙРКОР • ТРАВМАКОР</span>
             </div>
-            <h2 class="block-heading">Вітаємо в Архіві!</h2>
-            <p class="block-copy">
+            <h2 class="block-heading" data-i18n="welcomeHeading">Вітаємо в Архіві!</h2>
+            <p class="block-copy" data-i18n="welcomeCopy1">
               Вітаємо! Ми перший додаток, та сайт який розповідає про Бекрумс, Дрімкор, Вейркор, Травмакор.
             </p>
             <div class="inline-info-box">
               <span class="connector-info-badge" aria-hidden="true">i</span>
-              <span class="connector-info-text">
+              <span class="connector-info-text" data-i18n="welcomeInfo">
                 Ми розповідаємо про лімінальні простори як реальні, фізичні місця, ми не використовуємо це як маркетинг або введеня в оману
               </span>
             </div>
             <p class="block-copy">
-              Деяка наша інформація або зображеня захищені авторським правом (©), цю інформацію не можна брати без вказування посилання на наш сайт (
+              <span data-i18n="welcomeCopyright">Деяка наша інформація або зображеня захищені авторським правом (©), цю інформацію не можна брати без вказування посилання на наш сайт (</span>
               <a class="archive-link" href="https://sites.google.com/view/global-backrooms-archive/" target="_blank" rel="noopener noreferrer">https://sites.google.com/view/global-backrooms-archive/</a>
               )
             </p>
@@ -2085,60 +2230,60 @@
               </svg>
             </div>
             <div class="promo-pill-row">
-              <span class="promo-pill pill-blue">ВЛАСНА СИСТЕМА</span>
-              <span class="promo-pill pill-green">АКТИВНА РОЗРОБКА</span>
+              <span class="promo-pill pill-blue" data-i18n="pillOwnOs">ВЛАСНА СИСТЕМА</span>
+              <span class="promo-pill pill-green" data-i18n="pillDev">АКТИВНА РОЗРОБКА</span>
             </div>
-            <h2 class="block-heading">Наше програмне забезпечення</h2>
+            <h2 class="block-heading" data-i18n="osHeading">Наше програмне забезпечення</h2>
             <p class="block-copy">
-              Тепер в нас є своє програмне забезпечення для нашого додатку:
+              <span data-i18n="osCopyPrefix">Тепер в нас є своє програмне забезпечення для нашого додатку:</span>
               <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>!
-              Воно знаходиться у активній розробці та в фазі покращення.
+              <span data-i18n="osCopySuffix">Воно знаходиться у активній розробці та в фазі покращення.</span>
             </p>
           </div>
         </div>
 
         <section id="main-articles-section" class="articles-section" aria-label="Статті та розділи архіву">
           <div class="articles-header-row">
-            <div id="articles-section-heading" class="articles-heading">Розділи та статті архіву</div>
-            <button id="btn-reset-danger-filter" class="active-filter-reset-btn" type="button">✕ Скинути фільтри</button>
+            <div id="articles-section-heading" class="articles-heading" data-i18n="articlesHeading">Розділи та статті архіву</div>
+            <button id="btn-reset-danger-filter" class="active-filter-reset-btn" type="button" data-i18n="resetFiltersBtn">✕ Скинути фільтри</button>
           </div>
 
-          <div id="filter-empty-note" class="filter-empty-note">
+          <div id="filter-empty-note" class="filter-empty-note" data-i18n="filterEmpty">
             За обраними критеріями рівнів не знайдено. Спробуйте змінити або скинути фільтри.
           </div>
 
           <div class="articles-grid">
             <button type="button" class="article-card-btn" data-tab="lvl-0-1" data-danger-class="4" data-almond="yes" data-supplies="unknown">
-              <span class="article-card-title">Рівень 0.1</span>
-              <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Є</span>
+              <span class="article-card-title" data-i18n="lvl01Title">Рівень 0.1</span>
+              <span class="article-card-desc" data-i18n="lvl01Desc">Клас небезпеки: 4 • Мигдальна вода: Є</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="lvl-37" data-danger-class="1" data-almond="yes" data-supplies="yes">
-              <span class="article-card-title">Рівень 37</span>
-              <span class="article-card-desc">Клас небезпеки: 1 • Мигдальна вода: Є (дуже рідко) • Припаси: Є (дуже рідко)</span>
+              <span class="article-card-title" data-i18n="lvl37Title">Рівень 37</span>
+              <span class="article-card-desc" data-i18n="lvl37Desc">Клас небезпеки: 1 • Мигдальна вода: Є (дуже рідко) • Припаси: Є (дуже рідко)</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="lvl-hub" data-danger-class="-1" data-almond="yes" data-supplies="yes">
-              <span class="article-card-title">Рівень Хаб</span>
-              <span class="article-card-desc">Клас небезпеки: -1 • Мигдальна вода: Є • Припаси: Є</span>
+              <span class="article-card-title" data-i18n="lvlHubTitle">Рівень Хаб</span>
+              <span class="article-card-desc" data-i18n="lvlHubDesc">Клас небезпеки: -1 • Мигдальна вода: Є • Припаси: Є</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="lvl-end-num" data-danger-class="4" data-almond="no" data-supplies="no">
-              <span class="article-card-title">Рівень 9223372036854775999</span>
-              <span class="article-card-desc">Клас небезпеки: 4 • Мигдальна вода: Немає • Припаси: Немає</span>
+              <span class="article-card-title" data-i18n="lvlEndTitle">Рівень 9223372036854775999</span>
+              <span class="article-card-desc" data-i18n="lvlEndDesc">Клас небезпеки: 4 • Мигдальна вода: Немає • Припаси: Немає</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="lvl-run" data-danger-class="+5" data-almond="yes" data-supplies="yes">
-              <span class="article-card-title">Рівень !</span>
-              <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є • Припаси: Є</span>
+              <span class="article-card-title" data-i18n="lvlRunTitle">Рівень !</span>
+              <span class="article-card-desc" data-i18n="lvlRunDesc">Клас небезпеки: +5 • Мигдальна вода: Є • Припаси: Є</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="lvl-fun" data-danger-class="5" data-almond="yes" data-supplies="yes">
-              <span class="article-card-title">Рівень Веселощі</span>
-              <span class="article-card-desc">Клас небезпеки: 5 • Мигдальна вода: Є • Припаси: Є</span>
+              <span class="article-card-title" data-i18n="lvlFunTitle">Рівень Веселощі</span>
+              <span class="article-card-desc" data-i18n="lvlFunDesc">Клас небезпеки: 5 • Мигдальна вода: Є • Припаси: Є</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="lvl-fun-plus" data-danger-class="+5" data-almond="yes" data-supplies="yes">
-              <span class="article-card-title">Рівень Веселощі+</span>
-              <span class="article-card-desc">Клас небезпеки: +5 • Мигдальна вода: Є • Припаси: Є</span>
+              <span class="article-card-title" data-i18n="lvlFunPlusTitle">Рівень Веселощі+</span>
+              <span class="article-card-desc" data-i18n="lvlFunPlusDesc">Клас небезпеки: +5 • Мигдальна вода: Є • Припаси: Є</span>
             </button>
             <button type="button" class="article-card-btn" data-tab="privacy">
-              <span class="article-card-title">Політика конфіденційності (В РОЗРОБЦІ)</span>
-              <span class="article-card-desc">Розділ готується до публікації • GALP / galpOS</span>
+              <span class="article-card-title" data-i18n="privacyTitle">Політика конфіденційності (В РОЗРОБЦІ)</span>
+              <span class="article-card-desc" data-i18n="privacyDesc">Розділ готується до публікації • GALP / galpOS</span>
             </button>
           </div>
         </section>
@@ -2146,8 +2291,8 @@
 
       <div id="tab-lvl-0-1" class="section-panel">
         <div class="article-view-box">
-          <h2 class="article-view-title">Рівень 0.1</h2>
-          <div class="article-view-body">
+          <h2 class="article-view-title" data-i18n="lvl01Title">Рівень 0.1</h2>
+          <div class="article-view-body" data-i18n-html="lvl01Body">
             <p>Рівень <span class="c-yellow">0.1</span> — небезпечний підрівень, між рівнями 0 та 1. Увесь простір має жовто-оранжевий відтінок, порвані шпалери та брудний килим. Чим далі ви просуваєтеся, тим сильніше рівень здається зруйнованим.</p>
             <p>Кожні 4 години всі лампи гаснуть, і в темряві з’являються сутності. Більшість із сутностей досі не вивчена. Щоб покинути рівень, потрібно знайти скляні двері — вони ведуть на рівень <span class="c-yellow">1.1</span>.</p>
             <p>Клас небезпеки: <span class="c-red">4</span><br />Мигдальна вода: <span class="c-green">Є</span></p>
@@ -2160,14 +2305,14 @@
               <li>Щоб потрапити на рівень <span class="c-yellow">2</span>, потрібно знайти місце, де килим стає мокрим, а зі стелі капає гаряча вода. Після цього йдіть на звук пари.</li>
             </ul>
           </div>
-          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+          <button type="button" class="btn-back-home" data-tab="home" data-i18n="backHome">← На головну сторінку</button>
         </div>
       </div>
 
       <div id="tab-lvl-37" class="section-panel">
         <div class="article-view-box">
-          <h2 class="article-view-title">Рівень 37</h2>
-          <div class="article-view-body">
+          <h2 class="article-view-title" data-i18n="lvl37Title">Рівень 37</h2>
+          <div class="article-view-body" data-i18n-html="lvl37Body">
             <p>Рівень 37 — це величезний комплекс взаємопов'язаних кімнат, коридорів та залів, що повністю заповнені теплою водою. Усе навколо — стіни, підлога, колони — вкрите білою керамічною плиткою. Але пити цю воду дуже не рекомендується так як в ній є дуже високий вміст хлору а також іноді під видом води там ховається Рідкий біль. Суттностей майже немає але іноді зустрічаються Гідроліти (безпечні) та Провідники (корисні)</p>
             <p>Клас небезпеки: <span class="c-green">1</span><br />Мигдальна вода: <span class="c-green">Є</span> <span class="c-red">(але зустрічається дуже рідко)</span><br />Інші припаси: <span class="c-green">Є</span> <span class="c-red">(але зустрічається дуже рідко)</span></p>
             <h3>Виходи:</h3>
@@ -2176,55 +2321,55 @@
               <li>Іноді можна знайти звичайні металеві двері, що ведуть на Рівень <span class="c-yellow">34</span> або назад на Рівень <span class="c-yellow">0</span>.</li>
             </ul>
           </div>
-          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+          <button type="button" class="btn-back-home" data-tab="home" data-i18n="backHome">← На головну сторінку</button>
         </div>
       </div>
 
       <div id="tab-lvl-hub" class="section-panel">
         <div class="article-view-box">
-          <h2 class="article-view-title">Рівень Хаб</h2>
-          <div class="article-view-body">
+          <h2 class="article-view-title" data-i18n="lvlHubTitle">Рівень Хаб</h2>
+          <div class="article-view-body" data-i18n-html="lvlHubBody">
             <p>Хаб виглядає як нескінченний підземний тунель або паркінг із бетонними стінами та підлогою. Його головна фішка — величезна кількість дверей, кожна з яких веде на певний рівень.</p>
             <p>На цьому рівні завжди прохолода. Деякі двері зачинені а ключі від них розкидані по інших рівнях. Тут дуже часто тримає всій пост група дослідників (Одна з баз Б.И.Г.) Також будь-яка агресія в Хабі карається самим рівнем. Дуже багато людей залишаються тут перепочити, або навіть жити так, як рівень повністю безпечний.</p>
             <p>Клас небезпеки: <span class="c-green">-1</span><br />Мигдальна вода: <span class="c-green">Є</span><br />Інші припаси: <span class="c-green">Є</span></p>
             <p>На мою думку це найголовніший та найбезпечніший рівень.</p>
             <p>Саме тут збирається дуже багато людей щоб обмінятися ресурсами. Також тут роздають медикаменти, Мигдальну воду та інші корисні ресурси тим кому це треба. Моя особиста порада: якщо ви потрапите на цей рівень залишіться там хоча б на декілька тижнів.</p>
           </div>
-          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+          <button type="button" class="btn-back-home" data-tab="home" data-i18n="backHome">← На головну сторінку</button>
         </div>
       </div>
 
       <div id="tab-lvl-end-num" class="section-panel">
         <div class="article-view-box">
-          <h2 class="article-view-title">Рівень 9223372036854775999</h2>
-          <div class="article-view-body">
+          <h2 class="article-view-title" data-i18n="lvlEndTitle">Рівень 9223372036854775999</h2>
+          <div class="article-view-body" data-i18n-html="lvlEndBody">
             <p>Рівень 9223372036854775999 є одним з найзагадковіших рівнів в бекрумс, так як цей рівень теоретично може бути останнім. Але відомо про нього дуже мало.</p>
             <p>Рівень складається з бетонних кільцевих сходів з бетонною опорою по середині. Б.И.Г. або інших організацій там немає.</p>
             <p>Клас небезпеки: <span class="c-red">4</span><br />Мигдальна вода: <span class="c-red">Немає</span><br />Інші припаси: <span class="c-red">Немає</span></p>
             <p>Суттностей тут немає, але є легенда що на самій останній сходинці стоїть Охоронець Межі, він або поверне вас назад у реальність або просто зітре. Головне прийти туди з збереженим самовладанням та людяністю.</p>
             <p>Нажаль на даний момент більше інформації не відомо...</p>
           </div>
-          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+          <button type="button" class="btn-back-home" data-tab="home" data-i18n="backHome">← На головну сторінку</button>
         </div>
       </div>
 
       <div id="tab-lvl-run" class="section-panel">
         <div class="article-view-box">
-          <h2 class="article-view-title">Рівень !</h2>
-          <div class="article-view-body">
+          <h2 class="article-view-title" data-i18n="lvlRunTitle">Рівень !</h2>
+          <div class="article-view-body" data-i18n-html="lvlRunBody">
             <p>Один з найвідоміших та найнебезпечніших рівнів в бекрумс. Як тільки ви потрапляєте на рівень відразу пролунає звук сирени. Приблизно за 100 метрів позаду вас з’явиться велика кількість сутностей. Сам рівень виглядає як коридор в лікарні, скрізь червоні лампи. Також по всьому коридору розташовані лікарняні ліжка, каталки та інше медичне обладнання.</p>
             <p>Довжина коридору приблизно 10 кілометрів. Щоб вийти потрібно пробігти всю довжину, в самому кінці будуть двері якщо ви встигнете зайти в них і зачинити, то опинитесь на безпечнішому рівні (зазвичай це рівень 4 або Хаб)</p>
             <p>Клас небезпеки: <span class="c-red">+5</span><br />Мигдальна вода: <span class="c-green">Є</span><br />Інші припаси: <span class="c-green">Є</span></p>
             <p>Не можна зупинятися не на секунду.</p>
           </div>
-          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+          <button type="button" class="btn-back-home" data-tab="home" data-i18n="backHome">← На головну сторінку</button>
         </div>
       </div>
 
       <div id="tab-lvl-fun" class="section-panel">
         <div class="article-view-box">
-          <h2 class="article-view-title">Рівень Веселощі</h2>
-          <div class="article-view-body">
+          <h2 class="article-view-title" data-i18n="lvlFunTitle">Рівень Веселощі</h2>
+          <div class="article-view-body" data-i18n-html="lvlFunBody">
             <p>З першого погляду це схоже на ідеальну дитячу кімнату для святкування днів народження. Нескінченні залі, заставлені довгими столами, накритими яскравими скатертинами. На столах стоїть купа тортів, кексів, солодощів та склянок із мигдальною водою (але пити її тут не можна, вона отруєна!) Стіни обклеєні шпалерами з малюнками повітряних кульок, скрізь розкидані іграшки, конфетті, свічки та святкові ковпаки. Освітлення дуже яскраве, а на фоні постійно грає моторошна, зациклена дитяча музика, від якої можна збожеволіти.</p>
             <p>Але не все так добре як здається... Насправді торти і т.д. зроблені трошки не з глазурі та коржів а з люд*ни.</p>
             <p>Як тільки ви потрапите на рівень то Тусовщики відразу почнуть за вами гнатися щоб перетворити на той самий торт або кекс.</p>
@@ -2232,27 +2377,27 @@
             <h3>Виходи:</h3>
             <p>Особиста порада: Як тільки ви потрапили на цей рівень відразу старайтеся провалитися крізь текстури щоб з’явитися на безпечнішому рівні.</p>
           </div>
-          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+          <button type="button" class="btn-back-home" data-tab="home" data-i18n="backHome">← На головну сторінку</button>
         </div>
       </div>
 
       <div id="tab-lvl-fun-plus" class="section-panel">
         <div class="article-view-box">
-          <h2 class="article-view-title">Рівень Веселощі+</h2>
-          <div class="article-view-body">
+          <h2 class="article-view-title" data-i18n="lvlFunPlusTitle">Рівень Веселощі+</h2>
+          <div class="article-view-body" data-i18n-html="lvlFunPlusBody">
             <p>Зовні цей рівень виглядає як нескінченний лабіринт із дитячих ігрових кімнат, залів для святкування днів народження та коридорів, прикрашених яскравими кульками, конфетті й пластиковими меблями. Але не все так кольорово як здається. Кольори тут викручені на максимум, що викликає сильний головний біль. А в повітрі стоїть нудотно-солодкий запах гнилого цукру та старої пластмаси. Стеля повністю завішена кольоровими прапорцями, які приховують оголені дроти та труби, з яких іноді капає невідома жовтувата рідина. Це ще більш ускладнена версія рівня Веселощі. Шанс вибратись з відси становить менше ніж 1%.</p>
             <p>Рівень Веселощі+ працює як хижа рослина-мухоловка. Головна зброя цього місця — акустичні та візуальні галюцинації. Мандрівники починають чути глухий дитячий сміх за стінами, звуки лопання кульок та далеку приглушену музику, яка здається знайомою з дитинства.</p>
             <p>Це зроблено для того, щоб виманити людину, змусити її бігти на звук і втратити пильність. Як тільки ти піддаєшся ілюзії, що тут безпечно — ти програв. Тут є Тусовщики, Шкірокради, Сміхотуни і це далеко не всі.</p>
             <p>Клас небезпеки: <span class="c-red">+5</span><br />Мигдальна вода: <span class="c-green">Є</span> <span class="c-yellow">(Але обережно та вода яка стоїть розлита по стаканах це не зовсім мигдальна вода!)</span><br />Інші припаси: <span class="c-green">Є</span> <span class="c-yellow">(Але безпечні припаси знаходяться тільки в покинутих рюкзаках інших людей)</span></p>
           </div>
-          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+          <button type="button" class="btn-back-home" data-tab="home" data-i18n="backHome">← На головну сторінку</button>
         </div>
       </div>
 
       <div id="tab-privacy" class="section-panel">
         <div class="article-view-box">
-          <h2 class="article-view-title">Політика конфіденційності (В РОЗРОБЦІ)</h2>
-          <div class="article-view-body">
+          <h2 class="article-view-title" data-i18n="privacyTitle">Політика конфіденційності (В РОЗРОБЦІ)</h2>
+          <div class="article-view-body" data-i18n-html="privacyBody">
             <p>Статус: <span class="c-yellow">В РОЗРОБЦІ</span></p>
             <p>Повна версія політики конфіденційності для додатку <strong>GALP</strong> та операційної системи <strong>galpOS</strong> наразі готується та доповнюється.</p>
             <h3>Що буде описано у фінальній версії:</h3>
@@ -2262,26 +2407,29 @@
               <li>Правила роботи з зовнішніми посиланнями та матеріалами проєкту.</li>
             </ul>
           </div>
-          <button type="button" class="btn-back-home" data-tab="home">← На головну сторінку</button>
+          <button type="button" class="btn-back-home" data-tab="home" data-i18n="backHome">← На головну сторінку</button>
         </div>
       </div>
     </main>
 
-    <footer class="site-bottom-footer">
+    <footer class="site-bottom-footer" data-i18n="footerCopyright">
       © 2026 ГАЛП (Глобальний Архів Лімінальних Просторів) Усі права захищено.
     </footer>
   </div>
 
-  <!-- Піксельне полотно пасхалки Софії + "i" + "✕" + вкладка повернення "⌃" -->
   <div id="sofia-egg-wrap">
-    <div id="sofia-egg-popover" class="egg-info-popover" role="tooltip">
+    <div id="sofia-egg-popover" class="egg-info-popover" role="tooltip" data-i18n="eggPopover">
       Рекомендуємо запускати пасхалку з яйцем з чорною, новорічною або притивогазною темою
     </div>
     <div class="egg-controls-row">
       <button id="sofia-egg-info-btn" class="egg-info-btn" type="button" aria-label="Інформація про пасхалку" aria-expanded="false">i</button>
       <button id="sofia-egg-close-btn" class="egg-close-btn" type="button" aria-label="Приховати пасхалку">✕</button>
     </div>
-    <canvas id="sofia-egg-stage" width="240" height="230" title="Пасхалка Софії"></canvas>
+    <div class="egg-error-box" role="alert">
+      <div class="egg-error-code">HTTP 500</div>
+      <div class="egg-error-title">Internal Server Error</div>
+      <div class="egg-error-sub" data-i18n="eggErrSub">Тимчасова помилка сервера під час завантаження модуля пасхалки.</div>
+    </div>
     <button id="sofia-egg-restore-btn" class="egg-restore-tab" type="button" aria-label="Повернути пасхалку" title="Повернути пасхалку">⌃</button>
   </div>
 
@@ -2291,6 +2439,331 @@
 
   <script>
     const THEME_STORAGE_KEY = 'galp_theme';
+    const LANG_STORAGE_KEY = 'galp_lang';
+
+    let selectedDangers = new Set();
+    let selectedAlmond = 'all';
+    let selectedSupplies = 'all';
+
+    const drawer = document.getElementById('side-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const openBtn = document.getElementById('open-drawer');
+    const closeBtn = document.getElementById('close-drawer');
+    const drawerItems = document.querySelectorAll('.drawer-item');
+    const sectionPanels = document.querySelectorAll('.section-panel');
+    const tabTriggers = document.querySelectorAll('[data-tab]');
+    const jumpArticlesBtn = document.getElementById('btn-jump-articles');
+    const mainArticlesSection = document.getElementById('main-articles-section');
+
+    const drawerFilterBtn = document.getElementById('btn-drawer-danger-filter');
+    const drawerFilterOptions = document.getElementById('drawer-filter-options');
+    const drawerFilterBadge = document.getElementById('drawer-filter-badge');
+    const drawerFilterStatus = document.getElementById('drawer-filter-status');
+    const drawerClearFiltersBtn = document.getElementById('btn-drawer-clear-filters');
+    const dangerChips = document.querySelectorAll('.danger-chip');
+    const almondChips = document.querySelectorAll('.almond-chip');
+    const suppliesChips = document.querySelectorAll('.supplies-chip');
+    const articleCards = document.querySelectorAll('.article-card-btn');
+    const articlesSectionHeading = document.getElementById('articles-section-heading');
+    const resetDangerFilterBtn = document.getElementById('btn-reset-danger-filter');
+    const filterEmptyNote = document.getElementById('filter-empty-note');
+
+    const I18N = {
+      uk: {
+        htmlLang: 'uk',
+        cmdMonitor: 'Монітор команд',
+        skipBeta: 'Пропустити встановлення galpOS (тільки на Бета)',
+        themeLabel: 'Тема оформлення:',
+        themeDark: 'Чорна',
+        themeLight: 'Біла',
+        themeYellow: 'Жовта',
+        themeNewYear: 'Новорічна',
+        themeGasmask: 'Противогазна',
+        langLabel: 'Мова / Language:',
+        part1: '1-ша частина',
+        part2: '2-га частина (0.5)',
+        cmdWaiting: 'Очікування запуску команд...',
+        installStage: 'Встановлення galpOS 0.8.6',
+        unpackStage: 'Розпакування файлів galpOS',
+        verifyStage: 'Перевірка файлів galpOS',
+        bootStage: 'Запуск galpOS 0.8.6',
+        connectorTitle: "Перевірка з'єднання з сервером galpConnectorSystem 1.0",
+        statusNoReply: 'Статус: сервер не відповів',
+        statusReply: 'Статус: сервер відповів',
+        connectorInfo: 'Сервер знаходиться в розробці, натисніть на стрілочку нище щоб перейти далі',
+        antibotTitle: 'Перевірка на бота galpAntiBot 3.0',
+        antibotWait: 'Очікування відповіді від сервера...',
+        extraCheckTitle: 'Додаткова перевірка galpAntiBot 3.0',
+        dialSec: '5.0 с',
+        hold5s: 'Утримуйте 5 сек',
+        holdErr: 'Утримуйте кнопку безперервно 5 секунд, щоб заповнилися всі 5 поділок.',
+        launchingApp: 'Запуск додатку GALP',
+        betaWord: 'Бета',
+        betaRunningTail: 'запущена. Це не повна та не стабільна версія додатку — можуть бути баги.',
+        navTitle: 'Навігація GALP',
+        levelFilters: 'Фільтри рівнів',
+        all: 'Усі',
+        yes: 'Є',
+        no: 'Немає',
+        dangerMulti: 'Клас небезпеки (можна кілька):',
+        almondLabel: 'Мигдальна вода:',
+        suppliesLabel: 'Припаси:',
+        filtersOff: 'Фільтри вимкнено — показано всі рівні.',
+        reset: 'Скинути',
+        resetFiltersBtn: '✕ Скинути фільтри',
+        filterEmpty: 'За обраними критеріями рівнів не знайдено. Спробуйте змінити або скинути фільтри.',
+        homePage: 'Головна сторінка',
+        pillArchive: 'АРХІВ 2026',
+        pillReal: 'РЕАЛЬНІ ПРОСТОРИ',
+        heroTitle: 'Глобальний Архів Лімінальних Просторів',
+        pillQuickJump: 'ШВИДКИЙ ПЕРЕХІД',
+        jumpPrefix: 'Щоб перейти до основної частини інформації натисніть',
+        jumpHere: 'СЮДИ',
+        pillCores: 'БЕКРУМС • ДРІМКОР • ВЕЙРКОР • ТРАВМАКОР',
+        welcomeHeading: 'Вітаємо в Архіві!',
+        welcomeCopy1: 'Вітаємо! Ми перший додаток, та сайт який розповідає про Бекрумс, Дрімкор, Вейркор, Травмакор.',
+        welcomeInfo: 'Ми розповідаємо про лімінальні простори як реальні, фізичні місця, ми не використовуємо це як маркетинг або введеня в оману',
+        welcomeCopyright: 'Деяка наша інформація або зображеня захищені авторським правом (©), цю інформацію не можна брати без вказування посилання на наш сайт (',
+        pillOwnOs: 'ВЛАСНА СИСТЕМА',
+        pillDev: 'АКТИВНА РОЗРОБКА',
+        osHeading: 'Наше програмне забезпечення',
+        osCopyPrefix: 'Тепер в нас є своє програмне забезпечення для нашого додатку:',
+        osCopySuffix: 'Воно знаходиться у активній розробці та в фазі покращення.',
+        articlesHeading: 'Розділи та статті архіву',
+        backHome: '← На головну сторінку',
+        footerCopyright: '© 2026 ГАЛП (Глобальний Архів Лімінальних Просторів) Усі права захищено.',
+        eggPopover: 'Рекомендуємо запускати пасхалку з яйцем з чорною, новорічною або притивогазною темою',
+        eggErrSub: 'Тимчасова помилка сервера під час завантаження модуля пасхалки.',
+        lvl01Title: 'Рівень 0.1',
+        lvl01Tag: 'Клас небезпеки: 4',
+        lvl01Desc: 'Клас небезпеки: 4 • Мигдальна вода: Є',
+        lvl01Body: "<p>Рівень <span class='c-yellow'>0.1</span> — небезпечний підрівень, між рівнями 0 та 1. Увесь простір має жовто-оранжевий відтінок, порвані шпалери та брудний килим. Чим далі ви просуваєтеся, тим сильніше рівень здається зруйнованим.</p><p>Кожні 4 години всі лампи гаснуть, і в темряві з’являються сутності. Більшість із сутностей досі не вивчена. Щоб покинути рівень, потрібно знайти скляні двері — вони ведуть на рівень <span class='c-yellow'>1.1</span>.</p><p>Клас небезпеки: <span class='c-red'>4</span><br />Мигдальна вода: <span class='c-green'>Є</span></p><h3>Виходи:</h3><ul><li>Щоб потрапити на рівень <span class='c-yellow'>1</span>, потрібно шукати «неправильні» стіни, підлогу.</li><li>Щоб повернутися на рівень <span class='c-yellow'>0</span>, потрібно знайти місце, де лампи та стіни стають жовтими, і рухатися в цьому напрямку.</li><li>У рідкісних випадках можна потрапити на рівень <span class='c-yellow'>Хаб</span>. Для цього потрібно знайти місце, де шпалери стають сірими або з’являються подвійні металеві двері.</li><li>Якщо ви побачите двері з написом EXIT, не заходьте в них. Це пастка, яка веде на рівень <span class='c-red'>Кінець</span>, звідки майже неможливо вибратися.</li><li>Щоб потрапити на рівень <span class='c-yellow'>2</span>, потрібно знайти місце, де килим стає мокрим, а зі стелі капає гаряча вода. Після цього йдіть на звук пари.</li></ul>",
+        lvl37Title: 'Рівень 37',
+        lvl37Tag: 'Клас небезпеки: 1',
+        lvl37Desc: 'Клас небезпеки: 1 • Мигдальна вода: Є (дуже рідко) • Припаси: Є (дуже рідко)',
+        lvl37Body: "<p>Рівень 37 — це величезний комплекс взаємопов'язаних кімнат, коридорів та залів, що повністю заповнені теплою водою. Усе навколо — стіни, підлога, колони — вкрите білою керамічною плиткою. Але пити цю воду дуже не рекомендується так як в ній є дуже високий вміст хлору а також іноді під видом води там ховається Рідкий біль. Суттностей майже немає але іноді зустрічаються Гідроліти (безпечні) та Провідники (корисні)</p><p>Клас небезпеки: <span class='c-green'>1</span><br />Мигдальна вода: <span class='c-green'>Є</span> <span class='c-red'>(але зустрічається дуже рідко)</span><br />Інші припаси: <span class='c-green'>Є</span> <span class='c-red'>(але зустрічається дуже рідко)</span></p><h3>Виходи:</h3><ul><li>Якщо знайти найтемнішу ділянку на дні глибокого басейну і пірнути туди, можна потрапити на Рівень <span class='c-yellow'>7</span> (але обережно, він набагато небезпечніший!)</li><li>Іноді можна знайти звичайні металеві двері, що ведуть на Рівень <span class='c-yellow'>34</span> або назад на Рівень <span class='c-yellow'>0</span>.</li></ul>",
+        lvlHubTitle: 'Рівень Хаб',
+        lvlHubTag: 'Клас небезпеки: -1',
+        lvlHubDesc: 'Клас небезпеки: -1 • Мигдальна вода: Є • Припаси: Є',
+        lvlHubBody: '<p>Хаб виглядає як нескінченний підземний тунель або паркінг із бетонними стінами та підлогою. Його головна фішка — величезна кількість дверей, кожна з яких веде на певний рівень.</p><p>На цьому рівні завжди прохолода. Деякі двері зачинені а ключі від них розкидані по інших рівнях. Тут дуже часто тримає всій пост група дослідників (Одна з баз Б.И.Г.) Також будь-яка агресія в Хабі карається самим рівнем. Дуже багато людей залишаються тут перепочити, або навіть жити так, як рівень повністю безпечний.</p><p>Клас небезпеки: <span class="c-green">-1</span><br />Мигдальна вода: <span class="c-green">Є</span><br />Інші припаси: <span class="c-green">Є</span></p><p>На мою думку це найголовніший та найбезпечніший рівень.</p><p>Саме тут збирається дуже багато людей щоб обмінятися ресурсами. Також тут роздають медикаменти, Мигдальну воду та інші корисні ресурси тим кому це треба. Моя особиста порада: якщо ви потрапите на цей рівень залишіться там хоча б на декілька тижнів.</p>',
+        lvlEndTitle: 'Рівень 9223372036854775999',
+        lvlEndTag: 'Клас небезпеки: 4',
+        lvlEndDesc: 'Клас небезпеки: 4 • Мигдальна вода: Немає • Припаси: Немає',
+        lvlEndBody: '<p>Рівень 9223372036854775999 є одним з найзагадковіших рівнів в бекрумс, так як цей рівень теоретично може бути останнім. Але відомо про нього дуже мало.</p><p>Рівень складається з бетонних кільцевих сходів з бетонною опорою по середині. Б.И.Г. або інших організацій там немає.</p><p>Клас небезпеки: <span class="c-red">4</span><br />Мигдальна вода: <span class="c-red">Немає</span><br />Інші припаси: <span class="c-red">Немає</span></p><p>Суттностей тут немає, але є легенда що на самій останній сходинці стоїть Охоронець Межі, він або поверне вас назад у реальність або просто зітре. Головне прийти туди з збереженим самовладанням та людяністю.</p><p>Нажаль на даний момент більше інформації не відомо...</p>',
+        lvlRunTitle: 'Рівень !',
+        lvlRunTag: 'Клас небезпеки: +5',
+        lvlRunDesc: 'Клас небезпеки: +5 • Мигдальна вода: Є • Припаси: Є',
+        lvlRunBody: '<p>Один з найвідоміших та найнебезпечніших рівнів в бекрумс. Як тільки ви потрапляєте на рівень відразу пролунає звук сирени. Приблизно за 100 метрів позаду вас з’явиться велика кількість сутностей. Сам рівень виглядає як коридор в лікарні, скрізь червоні лампи. Також по всьому коридору розташовані лікарняні ліжка, каталки та інше медичне обладнання.</p><p>Довжина коридору приблизно 10 кілометрів. Щоб вийти потрібно пробігти всю довжину, в самому кінці будуть двері якщо ви встигнете зайти в них і зачинити, то опинитесь на безпечнішому рівні (зазвичай це рівень 4 або Хаб)</p><p>Клас небезпеки: <span class="c-red">+5</span><br />Мигдальна вода: <span class="c-green">Є</span><br />Інші припаси: <span class="c-green">Є</span></p><p>Не можна зупинятися не на секунду.</p>',
+        lvlFunTitle: 'Рівень Веселощі',
+        lvlFunTag: 'Клас небезпеки: 5',
+        lvlFunDesc: 'Клас небезпеки: 5 • Мигдальна вода: Є • Припаси: Є',
+        lvlFunBody: "<p>З першого погляду це схоже на ідеальну дитячу кімнату для святкування днів народження. Нескінченні залі, заставлені довгими столами, накритими яскравими скатертинами. На столах стоїть купа тортів, кексів, солодощів та склянок із мигдальною водою (але пити її тут не можна, вона отруєна!) Стіни обклеєні шпалерами з малюнками повітряних кульок, скрізь розкидані іграшки, конфетті, свічки та святкові ковпаки. Освітлення дуже яскраве, а на фоні постійно грає моторошна, зациклена дитяча музика, від якої можна збожеволіти.</p><p>Але не все так добре як здається... Насправді торти і т.д. зроблені трошки не з глазурі та коржів а з люд*ни.</p><p>Як тільки ви потрапите на рівень то Тусовщики відразу почнуть за вами гнатися щоб перетворити на той самий торт або кекс.</p><p>Клас небезпеки: <span class='c-red'>5</span><br />Мигдальна вода: <span class='c-green'>Є</span> <span class='c-yellow'>(Але обережно та вода яка стоїть розлита по стаканах це не зовсім мигдальна вода!)</span><br />Інші припаси: <span class='c-green'>Є</span> <span class='c-yellow'>(Але безпечні припаси знаходяться тільки в покинутих рюкзаках інших людей)</span></p><h3>Виходи:</h3><p>Особиста порада: Як тільки ви потрапили на цей рівень відразу старайтеся провалитися крізь текстури щоб з’явитися на безпечнішому рівні.</p>",
+        lvlFunPlusTitle: 'Рівень Веселощі+',
+        lvlFunPlusTag: 'Клас небезпеки: +5',
+        lvlFunPlusDesc: 'Клас небезпеки: +5 • Мигдальна вода: Є • Припаси: Є',
+        lvlFunPlusBody: '<p>Зовні цей рівень виглядає як нескінченний лабіринт із дитячих ігрових кімнат, залів для святкування днів народження та коридорів, прикрашених яскравими кульками, конфетті й пластиковими меблями. Але не все так кольорово як здається. Кольори тут викручені на максимум, що викликає сильний головний біль. А в повітрі стоїть нудотно-солодкий запах гнилого цукру та старої пластмаси. Стеля повністю завішена кольоровими прапорцями, які приховують оголені дроти та труби, з яких іноді капає невідома жовтувата рідина. Це ще більш ускладнена версія рівня Веселощі. Шанс вибратись з відси становить менше ніж 1%.</p><p>Рівень Веселощі+ працює як хижа рослина-мухоловка. Головна зброя цього місця — акустичні та візуальні галюцинації. Мандрівники починають чути глухий дитячий сміх за стінами, звуки лопання кульок та далеку приглушену музику, яка здається знайомою з дитинства.</p><p>Це зроблено для того, щоб виманити людину, змусити її бігти на звук і втратити пильність. Як тільки ти піддаєшся ілюзії, що тут безпечно — ти програв. Тут є Тусовщики, Шкірокради, Сміхотуни і це далеко не всі.</p><p>Клас небезпеки: <span class="c-red">+5</span><br />Мигдальна вода: <span class="c-green">Є</span> <span class="c-yellow">(Але обережно та вода яка стоїть розлита по стаканах це не зовсім мигдальна вода!)</span><br />Інші припаси: <span class="c-green">Є</span> <span class="c-yellow">(Але безпечні припаси знаходяться тільки в покинутих рюкзаках інших людей)</span></p>',
+        privacyTitle: 'Політика конфіденційності (В РОЗРОБЦІ)',
+        privacyTag: 'Документ архіву',
+        privacyDesc: 'Розділ готується до публікації • GALP / galpOS',
+        privacyBody: '<p>Статус: <span class="c-yellow">В РОЗРОБЦІ</span></p><p>Повна версія політики конфіденційності для додатку <strong>GALP</strong> та операційної системи <strong>galpOS</strong> наразі готується та доповнюється.</p><h3>Що буде описано у фінальній версії:</h3><ul><li>Які дані використовуються для перевірки доступу та роботи сервісів архіву.</li><li>Як зберігаються локальні налаштування (наприклад, тема оформлення та кеш).</li><li>Правила роботи з зовнішніми посиланнями та матеріалами проєкту.</li></ul>',
+      },
+      en: {
+        htmlLang: 'en',
+        cmdMonitor: 'Command Monitor',
+        skipBeta: 'Skip galpOS installation (Beta only)',
+        themeLabel: 'Color Theme:',
+        themeDark: 'Dark',
+        themeLight: 'Light',
+        themeYellow: 'Yellow',
+        themeNewYear: 'New Year',
+        themeGasmask: 'Gasmask',
+        langLabel: 'Language / Мова:',
+        part1: 'Part 1',
+        part2: 'Part 2 (0.5)',
+        cmdWaiting: 'Waiting for commands...',
+        installStage: 'Installing galpOS 0.8.6',
+        unpackStage: 'Unpacking galpOS files',
+        verifyStage: 'Verifying galpOS files',
+        bootStage: 'Booting galpOS 0.8.6',
+        connectorTitle: 'Checking connection to galpConnectorSystem 1.0 server',
+        statusNoReply: 'Status: server did not respond',
+        statusReply: 'Status: server responded',
+        connectorInfo: 'The server is under development, click the arrow below to continue',
+        antibotTitle: 'Bot check galpAntiBot 3.0',
+        antibotWait: 'Waiting for server response...',
+        extraCheckTitle: 'Additional check galpAntiBot 3.0',
+        dialSec: '5.0 s',
+        hold5s: 'Hold for 5 sec',
+        holdErr: 'Hold the button continuously for 5 seconds until all 5 segments fill.',
+        launchingApp: 'Launching GALP app',
+        betaWord: 'Beta',
+        betaRunningTail: 'is running. This is not a complete or stable release — bugs may occur.',
+        navTitle: 'GALP Navigation',
+        levelFilters: 'Level Filters',
+        all: 'All',
+        yes: 'Yes',
+        no: 'No',
+        dangerMulti: 'Hazard class (multiple allowed):',
+        almondLabel: 'Almond water:',
+        suppliesLabel: 'Supplies:',
+        filtersOff: 'Filters off — showing all levels.',
+        reset: 'Reset',
+        resetFiltersBtn: '✕ Reset filters',
+        filterEmpty: 'No levels match the selected criteria. Change or reset the filters.',
+        homePage: 'Home Page',
+        pillArchive: 'ARCHIVE 2026',
+        pillReal: 'REAL SPACES',
+        heroTitle: 'Global Archive of Liminal Spaces',
+        pillQuickJump: 'QUICK JUMP',
+        jumpPrefix: 'To jump to the main information section click',
+        jumpHere: 'HERE',
+        pillCores: 'BACKROOMS • DREAMCORE • WEIRDCORE • TRAUMACORE',
+        welcomeHeading: 'Welcome to the Archive!',
+        welcomeCopy1: 'Welcome! We are the first app and website covering Backrooms, Dreamcore, Weirdcore, and Traumacore.',
+        welcomeInfo: 'We present liminal spaces as real, physical places, not as marketing or misleading hype',
+        welcomeCopyright: 'Some information or images are copyrighted (©) and may not be used without linking to our site (',
+        pillOwnOs: 'OWN SYSTEM',
+        pillDev: 'ACTIVE DEVELOPMENT',
+        osHeading: 'Our Software',
+        osCopyPrefix: 'Now we have our own operating system for our app:',
+        osCopySuffix: 'It is in active development and continuous improvement.',
+        articlesHeading: 'Archive Sections & Articles',
+        backHome: '← Back to home page',
+        footerCopyright: '© 2026 GALP (Global Archive of Liminal Spaces) All rights reserved.',
+        eggPopover: 'We recommend running the egg easter egg with the Dark, New Year, or Gasmask theme',
+        eggErrSub: 'Temporary server error while loading the easter egg module.',
+        lvl01Title: 'Level 0.1',
+        lvl01Tag: 'Hazard class: 4',
+        lvl01Desc: 'Hazard class: 4 • Almond water: Yes',
+        lvl01Body: '<p>Level <span class="c-yellow">0.1</span> is a hazardous sublevel between Levels 0 and 1. The entire space has a yellow-orange tint, torn wallpaper, and dirty carpet. The deeper you go, the more damaged the level feels.</p><p>Every 4 hours all lights go out and entities appear in the dark. Most entities remain unstudied. To leave, find a glass door leading to Level <span class="c-yellow">1.1</span>.</p><p>Hazard class: <span class="c-red">4</span><br />Almond water: <span class="c-green">Yes</span></p><h3>Exits:</h3><ul><li>To reach Level <span class="c-yellow">1</span>, look for "wrong" walls or flooring.</li><li>To return to Level <span class="c-yellow">0</span>, find where lamps and walls turn yellow and head that way.</li><li>Rarely, you can reach <span class="c-yellow">The Hub</span> via gray wallpaper or double metal doors.</li><li>Do not enter doors marked EXIT — it is a trap leading to Level <span class="c-red">The End</span>.</li><li>To reach Level <span class="c-yellow">2</span>, find wet carpet with hot water dripping from the ceiling and follow the steam sound.</li></ul>',
+        lvl37Title: 'Level 37',
+        lvl37Tag: 'Hazard class: 1',
+        lvl37Desc: 'Hazard class: 1 • Almond water: Yes (very rare) • Supplies: Yes (very rare)',
+        lvl37Body: '<p>Level 37 is a vast network of interconnected rooms, corridors, and halls filled with warm water. Everything around is covered in white ceramic tiles. Drinking the water is strongly discouraged due to high chlorine and occasional Liquid Pain. Entities are rare, mostly safe Hydroletes and helpful Guides.</p><p>Hazard class: <span class="c-green">1</span><br />Almond water: <span class="c-green">Yes</span> <span class="c-red">(very rare)</span><br />Other supplies: <span class="c-green">Yes</span> <span class="c-red">(very rare)</span></p><h3>Exits:</h3><ul><li>Diving into the darkest spot at the bottom of a deep pool can lead to Level <span class="c-yellow">7</span> (much more dangerous!).</li><li>Standard metal doors occasionally lead to Level <span class="c-yellow">34</span> or back to Level <span class="c-yellow">0</span>.</li></ul>',
+        lvlHubTitle: 'The Hub',
+        lvlHubTag: 'Hazard class: -1',
+        lvlHubDesc: 'Hazard class: -1 • Almond water: Yes • Supplies: Yes',
+        lvlHubBody: '<p>The Hub looks like an endless underground tunnel or concrete parking structure with countless doors leading to different levels.</p><p>It is always cool here. Some doors are locked with keys scattered across other levels. Researcher groups often hold a post here, and any aggression is punished by the level itself. Many wanderers rest or live here safely.</p><p>Hazard class: <span class="c-green">-1</span><br />Almond water: <span class="c-green">Yes</span><br />Other supplies: <span class="c-green">Yes</span></p><p>In my view, this is the most important and safest level.</p><p>Wanderers gather here to trade supplies, medicine, and Almond Water. Stay for at least a few weeks if you make it here.</p>',
+        lvlEndTitle: 'Level 9223372036854775999',
+        lvlEndTag: 'Hazard class: 4',
+        lvlEndDesc: 'Hazard class: 4 • Almond water: No • Supplies: No',
+        lvlEndBody: '<p>Level 9223372036854775999 is one of the most mysterious levels in the Backrooms and could theoretically be the final one, though little is known about it.</p><p>It consists of circular concrete stairs around a central concrete pillar, with no major factions present.</p><p>Hazard class: <span class="c-red">4</span><br />Almond water: <span class="c-red">No</span><br />Other supplies: <span class="c-red">No</span></p><p>No entities are reported, though legend speaks of a Border Keeper on the final step who either returns you to reality or erases you. Keep your composure and humanity.</p><p>No further information is available yet...</p>',
+        lvlRunTitle: 'Level !',
+        lvlRunTag: 'Hazard class: +5',
+        lvlRunDesc: 'Hazard class: +5 • Almond water: Yes • Supplies: Yes',
+        lvlRunBody: '<p>One of the most famous and dangerous Backrooms levels. A siren sounds immediately upon entry, and a horde of entities appears roughly 100 meters behind you in a red-lit hospital corridor filled with beds, gurneys, and medical gear.</p><p>The corridor is about 10 kilometers long. Run the entire length to reach exit doors at the end and close them behind you (usually leading to Level 4 or The Hub).</p><p>Hazard class: <span class="c-red">+5</span><br />Almond water: <span class="c-green">Yes</span><br />Other supplies: <span class="c-green">Yes</span></p><p>Do not stop for even a second.</p>',
+        lvlFunTitle: 'Level Fun',
+        lvlFunTag: 'Hazard class: 5',
+        lvlFunDesc: 'Hazard class: 5 • Almond water: Yes • Supplies: Yes',
+        lvlFunBody: '<p>At first glance it looks like an endless birthday party room with bright tablecloths, cakes, sweets, balloons, confetti, party hats, and eerie looping children\'s music.</p><p>Nothing is as it seems — the treats are not made of normal ingredients, and Partygoers immediately chase newcomers.</p><p>Hazard class: <span class="c-red">5</span><br />Almond water: <span class="c-green">Yes</span> <span class="c-yellow">(Careful: cups sitting on tables are not safe almond water!)</span><br />Other supplies: <span class="c-green">Yes</span> <span class="c-yellow">(Safe supplies are only in abandoned backpacks)</span></p><h3>Exits:</h3><p>Personal tip: try to no-clip through textures right away to reach a safer level.</p>',
+        lvlFunPlusTitle: 'Level Fun+',
+        lvlFunPlusTag: 'Hazard class: +5',
+        lvlFunPlusDesc: 'Hazard class: +5 • Almond water: Yes • Supplies: Yes',
+        lvlFunPlusBody: '<p>Outside it looks like an endless maze of party halls with over-saturated colors that cause severe headaches, a sickly sweet smell of spoiled sugar and old plastic, and banners hiding exposed wires and dripping yellow liquid. Escape odds are under 1%.</p><p>Level Fun+ acts like a trap, using acoustic and visual hallucinations — distant laughter, popping balloons, and familiar childhood tunes — to lure wanderers off guard.</p><p>Hazard class: <span class="c-red">+5</span><br />Almond water: <span class="c-green">Yes</span> <span class="c-yellow">(Careful: cups sitting on tables are not safe almond water!)</span><br />Other supplies: <span class="c-green">Yes</span> <span class="c-yellow">(Safe supplies are only in abandoned backpacks)</span></p>',
+        privacyTitle: 'Privacy Policy (IN DEVELOPMENT)',
+        privacyTag: 'Archive document',
+        privacyDesc: 'Section being prepared for release • GALP / galpOS',
+        privacyBody: '<p>Status: <span class="c-yellow">IN DEVELOPMENT</span></p><p>The full privacy policy for <strong>GALP</strong> and <strong>galpOS</strong> is currently being drafted.</p><h3>Planned sections:</h3><ul><li>Data used for access verification and archive services.</li><li>How local settings (such as theme, language, and cache) are stored.</li><li>Rules for external links and project materials.</li></ul>',
+      },
+      de: {
+        htmlLang: 'de',
+        cmdMonitor: 'Befehlsmonitor',
+        skipBeta: 'galpOS-Installation überspringen (nur Beta)',
+        themeLabel: 'Farbthema:',
+        themeDark: 'Dunkel',
+        themeLight: 'Hell',
+        themeYellow: 'Gelb',
+        themeNewYear: 'Neujahr',
+        themeGasmask: 'Gasmaske',
+        langLabel: 'Sprache / Мова:',
+        part1: 'Teil 1',
+        part2: 'Teil 2 (0.5)',
+        cmdWaiting: 'Warte auf Befehle...',
+        installStage: 'Installiere galpOS 0.8.6',
+        unpackStage: 'Entpacke galpOS-Dateien',
+        verifyStage: 'Überprüfe galpOS-Dateien',
+        bootStage: 'Starte galpOS 0.8.6',
+        connectorTitle: 'Verbindung zum galpConnectorSystem 1.0 Server wird geprüft',
+        statusNoReply: 'Status: Server hat nicht geantwortet',
+        statusReply: 'Status: Server hat geantwortet',
+        connectorInfo: 'Der Server befindet sich in Entwicklung, klicke unten auf den Pfeil, um fortzufahren',
+        antibotTitle: 'Bot-Prüfung galpAntiBot 3.0',
+        antibotWait: 'Warte auf Serverantwort...',
+        extraCheckTitle: 'Zusätzliche Prüfung galpAntiBot 3.0',
+        dialSec: '5.0 s',
+        hold5s: '5 Sek. gedrückt halten',
+        holdErr: 'Halte die Taste 5 Sekunden lang ununterbrochen gedrückt, bis alle 5 Segmente gefüllt sind.',
+        launchingApp: 'Starte GALP-App',
+        betaWord: 'Beta',
+        betaRunningTail: 'läuft. Dies ist keine vollständige oder stabile Version — Fehler sind möglich.',
+        navTitle: 'GALP-Navigation',
+        levelFilters: 'Ebenenfilter',
+        all: 'Alle',
+        yes: 'Ja',
+        no: 'Nein',
+        dangerMulti: 'Gefahrenklasse (mehrere möglich):',
+        almondLabel: 'Mandelwasser:',
+        suppliesLabel: 'Vorräte:',
+        filtersOff: 'Filter aus — alle Ebenen werden angezeigt.',
+        reset: 'Zurücksetzen',
+        resetFiltersBtn: '✕ Filter zurücksetzen',
+        filterEmpty: 'Keine Ebenen für die gewählten Kriterien gefunden. Ändere oder setze die Filter zurück.',
+        homePage: 'Startseite',
+        pillArchive: 'ARCHIV 2026',
+        pillReal: 'REALE RÄUME',
+        heroTitle: 'Globales Archiv Liminaler Räume',
+        pillQuickJump: 'SCHNELLZUGRIFF',
+        jumpPrefix: 'Um zum Hauptteil der Informationen zu springen, klicke',
+        jumpHere: 'HIER',
+        pillCores: 'BACKROOMS • DREAMCORE • WEIRDCORE • TRAUMACORE',
+        welcomeHeading: 'Willkommen im Archiv!',
+        welcomeCopy1: 'Willkommen! Wir sind die erste App und Website über Backrooms, Dreamcore, Weirdcore und Traumacore.',
+        welcomeInfo: 'Wir beschreiben liminale Räume als reale, physische Orte — nicht als Marketing oder Irreführung',
+        welcomeCopyright: 'Einige Informationen oder Bilder sind urheberrechtlich geschützt (©) und dürfen nur mit Link auf unsere Website verwendet werden (',
+        pillOwnOs: 'EIGENES SYSTEM',
+        pillDev: 'AKTIVE ENTWICKLUNG',
+        osHeading: 'Unsere Software',
+        osCopyPrefix: 'Jetzt haben wir unser eigenes Betriebssystem für unsere App:',
+        osCopySuffix: 'Es befindet sich in aktiver Entwicklung und wird laufend verbessert.',
+        articlesHeading: 'Archivbereiche & Artikel',
+        backHome: '← Zur Startseite',
+        footerCopyright: '© 2026 GALP (Globales Archiv Liminaler Räume) Alle Rechte vorbehalten.',
+        eggPopover: 'Wir empfehlen das Ei-Easter-Egg mit dem Thema Dunkel, Neujahr oder Gasmaske zu starten',
+        eggErrSub: 'Vorübergehender Serverfehler beim Laden des Easter-Egg-Moduls.',
+        lvl01Title: 'Ebene 0.1',
+        lvl01Tag: 'Gefahrenklasse: 4',
+        lvl01Desc: 'Gefahrenklasse: 4 • Mandelwasser: Ja',
+        lvl01Body: '<p>Ebene <span class="c-yellow">0.1</span> ist eine gefährliche Unterebene zwischen Ebene 0 und 1. Alles wirkt gelb-orange mit zerrissener Tapete und schmutzigem Teppich. Je weiter man geht, desto zerstörter wirkt die Ebene.</p><p>Alle 4 Stunden gehen alle Lampen aus und Entitäten erscheinen im Dunkeln. Ein Glastür-Ausgang führt auf Ebene <span class="c-yellow">1.1</span>.</p><p>Gefahrenklasse: <span class="c-red">4</span><br />Mandelwasser: <span class="c-green">Ja</span></p><h3>Ausgänge:</h3><ul><li>Für Ebene <span class="c-yellow">1</span> nach „falschen“ Wänden oder Böden suchen.</li><li>Für Ebene <span class="c-yellow">0</span> dorthin gehen, wo Lampen und Wände gelb werden.</li><li>Selten führt graue Tapete oder Doppeltüren in den <span class="c-yellow">Hub</span>.</li><li>Türen mit der Aufschrift EXIT meiden — Falle zu Ebene <span class="c-red">Das Ende</span>.</li><li>Für Ebene <span class="c-yellow">2</span> nassem Teppich und heißem Tropfen folgen und dem Dampf nachgehen.</li></ul>',
+        lvl37Title: 'Ebene 37',
+        lvl37Tag: 'Gefahrenklasse: 1',
+        lvl37Desc: 'Gefahrenklasse: 1 • Mandelwasser: Ja (sehr selten) • Vorräte: Ja (sehr selten)',
+        lvl37Body: '<p>Ebene 37 ist ein riesiger Komplex aus Räumen, Gängen und Hallen voller warmem Wasser und weißen Keramikfliesen. Wegen hohem Chlorgehalt und möglichem Flüssigschmerz sollte man das Wasser nicht trinken. Entitäten sind selten (meist sichere Hydrolyten und hilfreiche Führer).</p><p>Gefahrenklasse: <span class="c-green">1</span><br />Mandelwasser: <span class="c-green">Ja</span> <span class="c-red">(sehr selten)</span><br />Andere Vorräte: <span class="c-green">Ja</span> <span class="c-red">(sehr selten)</span></p><h3>Ausgänge:</h3><ul><li>Ein Tauchgang in die dunkelste Stelle am Grund eines tiefen Beckens kann auf Ebene <span class="c-yellow">7</span> führen (deutlich gefährlicher!).</li><li>Normale Metalltüren führen manchmal auf Ebene <span class="c-yellow">34</span> oder zurück auf Ebene <span class="c-yellow">0</span>.</li></ul>',
+        lvlHubTitle: 'Ebene Hub',
+        lvlHubTag: 'Gefahrenklasse: -1',
+        lvlHubDesc: 'Gefahrenklasse: -1 • Mandelwasser: Ja • Vorräte: Ja',
+        lvlHubBody: '<p>Der Hub wirkt wie ein endloser unterirdischer Tunnel oder ein Betonparkhaus mit zahllosen Türen zu verschiedenen Ebenen.</p><p>Es ist hier stets kühl. Einige Türen sind verschlossen, Schlüssel liegen auf anderen Ebenen. Forschungsgruppen halten hier oft Posten, und Aggression wird durch die Ebene selbst geahndet.</p><p>Gefahrenklasse: <span class="c-green">-1</span><br />Mandelwasser: <span class="c-green">Ja</span><br />Andere Vorräte: <span class="c-green">Ja</span></p><p>Meiner Meinung nach die wichtigste und sicherste Ebene.</p><p>Hier tauschen viele Reisende Vorräte, Medizin und Mandelwasser aus. Bleib am besten mindestens ein paar Wochen hier.</p>',
+        lvlEndTitle: 'Ebene 9223372036854775999',
+        lvlEndTag: 'Gefahrenklasse: 4',
+        lvlEndDesc: 'Gefahrenklasse: 4 • Mandelwasser: Nein • Vorräte: Nein',
+        lvlEndBody: '<p>Ebene 9223372036854775999 gehört zu den rätselhaftesten Ebenen der Backrooms und könnte theoretisch die letzte sein, doch es ist nur wenig bekannt.</p><p>Sie besteht aus kreisförmigen Betontreppen um eine mittlere Betonsäule ohne große Gruppen.</p><p>Gefahrenklasse: <span class="c-red">4</span><br />Mandelwasser: <span class="c-red">Nein</span><br />Andere Vorräte: <span class="c-red">Nein</span></p><p>Es gibt keine Entitäten, aber der Legende nach steht auf der letzten Stufe ein Grenzwächter, der dich zurückholt oder auslöscht. Bewahre Ruhe und Menschlichkeit.</p><p>Derzeit sind keine weiteren Informationen bekannt...</p>',
+        lvlRunTitle: 'Ebene !',
+        lvlRunTag: 'Gefahrenklasse: +5',
+        lvlRunDesc: 'Gefahrenklasse: +5 • Mandelwasser: Ja • Vorräte: Ja',
+        lvlRunBody: '<p>Eine der bekanntesten und gefährlichsten Ebenen der Backrooms. Sofort ertönt eine Sirene, und etwa 100 Meter hinter dir folgen Entitäten durch einen rot beleuchteten Krankenhausgang mit Betten, Liegen und medizinischer Ausrüstung.</p><p>Der Gang ist rund 10 Kilometer lang. Renne bis zum Ende und schließe die Ausgangstüren hinter dir (meist Ebene 4 oder der Hub).</p><p>Gefahrenklasse: <span class="c-red">+5</span><br />Mandelwasser: <span class="c-green">Ja</span><br />Andere Vorräte: <span class="c-green">Ja</span></p><p>Keine Sekunde anhalten.</p>',
+        lvlFunTitle: 'Ebene Spaß',
+        lvlFunTag: 'Gefahrenklasse: 5',
+        lvlFunDesc: 'Gefahrenklasse: 5 • Mandelwasser: Ja • Vorräte: Ja',
+        lvlFunBody: '<p>Auf den ersten Blick wie ein endloser Geburtstagsraum mit bunten Tischdecken, Kuchen, Süßigkeiten, Luftballons, Konfetti, Partyhüten und unheimlicher Kinder-Endlosschleife.</p><p>Doch nichts ist wie es scheint — die Leckereien bestehen nicht aus normalem Gebäck, und Partygänger jagen sofort jeden Neuankömmling.</p><p>Gefahrenklasse: <span class="c-red">5</span><br />Mandelwasser: <span class="c-green">Ja</span> <span class="c-yellow">(Vorsicht: Wasser in Gläsern auf Tischen ist kein sicheres Mandelwasser!)</span><br />Andere Vorräte: <span class="c-green">Ja</span> <span class="c-yellow">(Sichere Vorräte nur in zurückgelassenen Rucksäcken)</span></p><h3>Ausgänge:</h3><p>Persönlicher Tipp: Versuche sofort durch Texturen zu gleiten, um eine sicherere Ebene zu erreichen.</p>',
+        lvlFunPlusTitle: 'Ebene Spaß+',
+        lvlFunPlusTag: 'Gefahrenklasse: +5',
+        lvlFunPlusDesc: 'Gefahrenklasse: +5 • Mandelwasser: Ja • Vorräte: Ja',
+        lvlFunPlusBody: '<p>Außen wie ein endloses Labyrinth aus Partyräumen mit grellen Farben, die Kopfschmerzen verursachen, süßlichem Geruch nach altem Zucker und Plastik sowie Girlanden über blanken Kabeln und gelbem Tropfwasser. Fluchtchance unter 1 %.</p><p>Ebene Spaß+ wirkt wie eine Falle mit akustischen und visuellen Halluzinationen — fernes Lachen, platzende Ballons und vertraute Kinderlieder — um Unvorsichtige zu locken.</p><p>Gefahrenklasse: <span class="c-red">+5</span><br />Mandelwasser: <span class="c-green">Ja</span> <span class="c-yellow">(Vorsicht: Wasser in Gläsern auf Tischen ist kein sicheres Mandelwasser!)</span><br />Andere Vorräte: <span class="c-green">Ja</span> <span class="c-yellow">(Sichere Vorräte nur in zurückgelassenen Rucksäcken)</span></p>',
+        privacyTitle: 'Datenschutzrichtlinie (IN ENTWICKLUNG)',
+        privacyTag: 'Archivdokument',
+        privacyDesc: 'Abschnitt wird für die Veröffentlichung vorbereitet • GALP / galpOS',
+        privacyBody: '<p>Status: <span class="c-yellow">IN ENTWICKLUNG</span></p><p>Die vollständige Datenschutzrichtlinie für <strong>GALP</strong> und <strong>galpOS</strong> wird derzeit erstellt.</p><h3>Geplante Punkte:</h3><ul><li>Welche Daten für Zugriffs- und Archivdienste genutzt werden.</li><li>Wie lokale Einstellungen (z. B. Farbthema und Cache) gespeichert werden.</li><li>Regeln für externe Links und Projektinhalte.</li></ul>',
+      },
+    };
 
     const THEME_META_COLORS = {
       dark: '#090d16',
@@ -2305,6 +2778,115 @@
     const airLayerEl = document.getElementById('gasmask-air-layer');
     let snowInitialized = false;
     let gasmaskAirInitialized = false;
+    let currentLang = 'uk';
+    let lastProgressStageKey = null;
+
+    function t(key) {
+      const dict = I18N[currentLang] || I18N.uk;
+      return dict[key] !== undefined ? dict[key] : I18N.uk[key] || '';
+    }
+
+    function matchesFilters(item) {
+      const itemDanger = item.dataset.dangerClass;
+      const itemAlmond = item.dataset.almond;
+      const itemSupplies = item.dataset.supplies;
+      const hasAnyFilter = selectedDangers.size > 0 || selectedAlmond !== 'all' || selectedSupplies !== 'all';
+      if (!itemDanger) return !hasAnyFilter;
+      if (selectedDangers.size > 0 && !selectedDangers.has(itemDanger)) return false;
+      if (selectedAlmond !== 'all' && itemAlmond !== selectedAlmond) return false;
+      if (selectedSupplies !== 'all' && itemSupplies !== selectedSupplies) return false;
+      return true;
+    }
+
+    function syncChipsUI() {
+      const allDangerBtn = document.querySelector('.danger-chip[data-danger="all"]');
+      if (allDangerBtn) allDangerBtn.classList.toggle('active', selectedDangers.size === 0);
+      dangerChips.forEach((chip) => {
+        const val = chip.dataset.danger;
+        if (val !== 'all') chip.classList.toggle('active', selectedDangers.has(val));
+      });
+      almondChips.forEach((chip) => chip.classList.toggle('active', chip.dataset.almond === selectedAlmond));
+      suppliesChips.forEach((chip) => chip.classList.toggle('active', chip.dataset.supplies === selectedSupplies));
+    }
+
+    function applyAllFilters() {
+      syncChipsUI();
+      const hasAnyFilter = selectedDangers.size > 0 || selectedAlmond !== 'all' || selectedSupplies !== 'all';
+      drawerFilterBtn.classList.toggle('has-filter', hasAnyFilter);
+      resetDangerFilterBtn.classList.toggle('visible', hasAnyFilter);
+
+      const waterShort = currentLang === 'en' ? 'Water' : currentLang === 'de' ? 'Wasser' : 'Вода';
+      const supShort = currentLang === 'en' ? 'Supplies' : currentLang === 'de' ? 'Vorräte' : 'Припаси';
+      const clsShort = currentLang === 'en' ? 'Class' : currentLang === 'de' ? 'Klasse' : 'Клас';
+
+      const badgeParts = [];
+      if (selectedDangers.size > 0) badgeParts.push(`${clsShort}: ${Array.from(selectedDangers).join(', ')}`);
+      if (selectedAlmond !== 'all') badgeParts.push(`${waterShort}: ${selectedAlmond === 'yes' ? t('yes') : t('no')}`);
+      if (selectedSupplies !== 'all') badgeParts.push(`${supShort}: ${selectedSupplies === 'yes' ? t('yes') : t('no')}`);
+      drawerFilterBadge.textContent = badgeParts.length > 0 ? badgeParts.join(' • ') : t('all');
+
+      drawerItems.forEach((item) => item.classList.toggle('filtered-hidden', !matchesFilters(item)));
+
+      let matchedCards = 0;
+      articleCards.forEach((card) => {
+        const visible = matchesFilters(card);
+        card.classList.toggle('filtered-hidden', !visible);
+        if (visible && card.dataset.dangerClass) matchedCards += 1;
+      });
+
+      if (!hasAnyFilter) {
+        drawerFilterStatus.textContent = t('filtersOff');
+        articlesSectionHeading.textContent = t('articlesHeading');
+        filterEmptyNote.classList.remove('visible');
+      } else {
+        const summary = badgeParts.join(' | ');
+        if (currentLang === 'en') {
+          drawerFilterStatus.textContent = `Active (${summary}): levels found — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Filtered levels: ${matchedCards} (${summary})` : `Filtered levels (${summary})`;
+        } else if (currentLang === 'de') {
+          drawerFilterStatus.textContent = `Aktiv (${summary}): Ebenen gefunden — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Gefilterte Ebenen: ${matchedCards} (${summary})` : `Gefilterte Ebenen (${summary})`;
+        } else {
+          drawerFilterStatus.textContent = `Активно (${summary}): знайдено рівнів — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Відфільтровані рівні: ${matchedCards} (${summary})` : `Відфільтровані рівні (${summary})`;
+        }
+        filterEmptyNote.classList.toggle('visible', matchedCards === 0);
+      }
+    }
+
+    function applyLanguage(lang) {
+      currentLang = ['uk', 'en', 'de'].includes(lang) ? lang : 'uk';
+      document.documentElement.lang = t('htmlLang');
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (key) el.textContent = t(key);
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.dataset.i18nHtml;
+        if (key) el.innerHTML = t(key);
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
+      });
+
+      document.querySelectorAll('.lang-check').forEach((el) => {
+        el.textContent = el.dataset.langCheck === currentLang ? '✓' : '';
+      });
+
+      if (lastProgressStageKey) {
+        const titleEl = document.getElementById('progress-title');
+        if (titleEl) titleEl.innerHTML = formatStageTitle(t(lastProgressStageKey));
+      }
+
+      applyAllFilters();
+
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      } catch {}
+    }
 
     function initNewYearSnow() {
       if (snowInitialized || !snowLayerEl) return;
@@ -2416,13 +2998,20 @@
     }
 
     let savedTheme = 'dark';
+    let savedLang = 'uk';
     try {
       savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+      savedLang = localStorage.getItem(LANG_STORAGE_KEY) || 'uk';
     } catch {}
     applyTheme(savedTheme);
+    applyLanguage(savedLang);
 
     document.querySelectorAll('.theme-btn').forEach((btn) => {
       btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+    });
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
     });
 
     if ('serviceWorker' in navigator) {
@@ -2433,17 +3022,13 @@
       });
     }
 
-    /* Пасхалка Софії: симетричне лице й голова + кнопки "i", "✕" і сіра вкладка "⌃" */
     (() => {
       const wrap = document.getElementById('sofia-egg-wrap');
-      const canvas = document.getElementById('sofia-egg-stage');
       const infoBtn = document.getElementById('sofia-egg-info-btn');
       const closeBtn = document.getElementById('sofia-egg-close-btn');
       const restoreBtn = document.getElementById('sofia-egg-restore-btn');
       const popover = document.getElementById('sofia-egg-popover');
-      if (!wrap || !canvas) return;
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = false;
+      if (!wrap) return;
 
       if (infoBtn && popover) {
         const togglePopover = (e) => {
@@ -2481,166 +3066,14 @@
         });
       }
 
-      const PX = 6;
-      const EGG_TOP = [
-        '.....111111.....',
-        '...1122222211...',
-        '..123333333321..',
-        '.12344444444321.',
-        '.12345555554321.',
-        '1234566666654321',
-        '1234677777643211',
-        '1235672227653211',
-        '1245672227654211',
-      ];
-      const EGG_BOTTOM = [
-        '1245672227654211',
-        '1235672227653211',
-        '1234566666654321',
-        '.12345555554321.',
-        '.12344444444321.',
-        '..123333333321..',
-        '...1122222211...',
-        '.....111111.....',
-      ];
-
-      /* Рівна симетрична голова та лице (16 пікселів завширшки, центр між 7 і 8) */
-      const SOFIA_HEAD = [
-        '....77777777....',
-        '...77222222277...',
-        '..7722222222277..',
-        '..7223322233227..',
-        '..7223422234227..',
-        '..7223322233227..',
-        '..72622222222627.',
-        '..77222255222277.',
-        '...772225522277..',
-        '.....22222222....',
-      ];
-
-      const SOFIA_BODY_LARGE = [
-        '.88888888888888.',
-        '8888888888888888',
-        '888.88888888.888',
-        '888.88888888.888',
-        '888.88888888.888',
-        '....88888888....',
-        '....88888888....',
-        '....888..888....',
-        '....888..888....',
-        '...7777..7777...',
-      ];
-
-      const UFO = [
-        '.......777777.......',
-        '.....7744444477.....',
-        '...77444444444477...',
-        '.333333333333333333.',
-        '33633533433533633333',
-        '.333333333333333333.',
-        '.....33......33.....',
-        '....................',
-      ];
-
-      const PAL = {
-        '1': '#ef4444',
-        '2': '#22c55e',
-        '3': '#38bdf8',
-        '4': '#facc15',
-        '5': '#15803d',
-        '6': '#a3e635',
-        '7': '#f97316',
-        '8': '#f8fafc',
-      };
-
-      function drawGrid(grid, x, y, scale = PX) {
-        for (let r = 0; r < grid.length; r++) {
-          const row = grid[r];
-          for (let c = 0; c < row.length; c++) {
-            const ch = row[c];
-            if (ch === '0' || ch === '.' || !PAL[ch]) continue;
-            ctx.fillStyle = PAL[ch];
-            ctx.fillRect(Math.round(x + c * scale), Math.round(y + r * scale), scale, scale);
-          }
-        }
-      }
-
-      function drawCharacter(x, y, scale = PX) {
-        const headBottomY = y + SOFIA_HEAD.length * scale;
-        drawGrid(SOFIA_BODY_LARGE, x, headBottomY, scale);
-        drawGrid(SOFIA_HEAD, x, y, scale);
-      }
-
-      let stage = 'egg';
-      let t0 = performance.now();
-
-      canvas.addEventListener('click', () => {
-        if (stage === 'egg') stage = 'dance';
-        else if (stage === 'dance') stage = 'ufo';
-        else stage = 'egg';
-        t0 = performance.now();
-      });
-
-      function frame(now) {
+      function syncEggVisibility() {
         const mainScreen = document.getElementById('screen-main');
         const active = Boolean(mainScreen && mainScreen.classList.contains('active'));
         wrap.classList.toggle('visible', active);
-
-        if (active) {
-          const t = (now - t0) / 1000;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          const bx = 72;
-          const by = 172;
-
-          if (stage === 'egg') {
-            const shake = (t % 2.2) < 0.45 ? Math.sin(t * 55) * 4 : 0;
-            drawGrid(EGG_TOP, bx + shake, by - EGG_TOP.length * PX);
-            drawGrid(EGG_BOTTOM, bx + shake, by);
-          } else if (stage === 'dance') {
-            drawGrid(EGG_BOTTOM, bx, by);
-            const beamW = 54 + Math.sin(t * 12) * 6;
-            const g = ctx.createLinearGradient(0, by, 0, 12);
-            g.addColorStop(0, 'rgba(250, 204, 21, 0.85)');
-            g.addColorStop(0.5, 'rgba(56, 189, 248, 0.35)');
-            g.addColorStop(1, 'rgba(74, 222, 128, 0)');
-            ctx.fillStyle = g;
-            ctx.fillRect(bx + 48 - beamW / 2, 12, beamW, by - 12);
-
-            const jump = Math.abs(Math.sin(t * 6)) * 20;
-            const tilt = Math.sin(t * 10) * 10;
-            drawCharacter(bx + tilt, by - 114 - jump, PX);
-          } else {
-            drawGrid(EGG_BOTTOM, bx, by);
-            const p = Math.min(1, t / 0.8);
-            const ux = bx - 12;
-            const uy = -28 + p * 52 + Math.sin(t * 5) * 3;
-
-            if (p >= 0.65) {
-              const gg = ctx.createLinearGradient(0, uy + 36, 0, by);
-              gg.addColorStop(0, 'rgba(74, 222, 128, 0.75)');
-              gg.addColorStop(0.5, 'rgba(56, 189, 248, 0.35)');
-              gg.addColorStop(1, 'rgba(250, 204, 21, 0.12)');
-              ctx.fillStyle = gg;
-              ctx.beginPath();
-              ctx.moveTo(ux + 35, uy + 36);
-              ctx.lineTo(ux + 85, uy + 36);
-              ctx.lineTo(ux + 115, by);
-              ctx.lineTo(ux + 5, by);
-              ctx.closePath();
-              ctx.fill();
-
-              const lift = Math.min(1, (t - 0.5) / 1.4);
-              const sy = (by - 114) * (1 - lift) + (uy + 34) * lift;
-              const sc = Math.max(2, Math.round(PX * Math.max(0.25, 1 - lift * 0.65)));
-              drawCharacter(bx + Math.sin(t * 14) * 8 + lift * 24, sy, sc);
-            }
-            drawGrid(UFO, ux, uy);
-          }
-        }
-        requestAnimationFrame(frame);
+        requestAnimationFrame(syncEggVisibility);
       }
 
-      requestAnimationFrame(frame);
+      requestAnimationFrame(syncEggVisibility);
     })();
 
     const API_BASE = window.location.origin.includes('vercel.app')
@@ -2681,7 +3114,7 @@
 
     function renderCommands() {
       if (commandEntries.length === 0) {
-        cmdMonitorBody.innerHTML = '<div class="cmd-line">Очікування запуску команд...</div>';
+        cmdMonitorBody.innerHTML = `<div class="cmd-line">${t('cmdWaiting')}</div>`;
         return;
       }
       cmdMonitorBody.innerHTML = commandEntries.map((entry) => {
@@ -2724,7 +3157,7 @@
     skipOsBtn.addEventListener('click', () => {
       skipGalpOsRequested = true;
       setSkipButtonVisible(false);
-      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.8.3', 'warn');
+      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.8.6', 'warn');
       if (typeof activeSkipResolver === 'function') {
         const fn = activeSkipResolver;
         activeSkipResolver = null;
@@ -2751,13 +3184,14 @@
       return title.replace(/galpOS/g, '<span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>');
     }
 
-    function runProgress(title, speedMode, cmdLabel) {
+    function runProgress(stageKey, speedMode, cmdLabel) {
       return new Promise((resolve) => {
         if (skipGalpOsRequested) { resolve(); return; }
+        lastProgressStageKey = stageKey;
         const titleEl = document.getElementById('progress-title');
         const barEl = document.getElementById('progress-bar');
         const percentEl = document.getElementById('progress-percent');
-        titleEl.innerHTML = formatStageTitle(title);
+        titleEl.innerHTML = formatStageTitle(t(stageKey));
         let current = 0;
         barEl.style.width = '0%';
         percentEl.textContent = '0%';
@@ -2842,14 +3276,14 @@
       return new Promise(async (resolve) => {
         showScreen('screen-connector');
         const probeEl = document.getElementById('connector-probe-status');
-        probeEl.textContent = 'Статус: сервер не відповів';
+        probeEl.textContent = t('statusNoReply');
         pushCommand('galpConnectorSystem 1.0 --ping-datacenter', 'active');
         const result = await probeDataCenterWithFallback();
         if (result.responded) {
-          probeEl.textContent = 'Статус: сервер відповів';
+          probeEl.textContent = t('statusReply');
           updateLastCommand('galpConnectorSystem 1.0 -> сервер відповів', 'done');
         } else {
-          probeEl.textContent = 'Статус: сервер не відповів';
+          probeEl.textContent = t('statusNoReply');
           updateLastCommand(`galpConnectorSystem 1.0 -> сервер не відповів (${result.fallbackCode || CONNECTOR_FALLBACK_CODE})`, 'done');
         }
         const nextBtn = document.getElementById('btn-connector-next');
@@ -2950,7 +3384,7 @@
         function updateDialVisual(filledCount, remainingSec) {
           dialSegments.forEach((seg, idx) => seg.setAttribute('stroke', idx < filledCount ? '#4ade80' : '#1f2937'));
           segmentsText.textContent = `${filledCount} / 5`;
-          timerText.textContent = `${Math.max(0, remainingSec).toFixed(1)} с`;
+          timerText.textContent = `${Math.max(0, remainingSec).toFixed(1)} ${currentLang === 'en' ? 's' : currentLang === 'de' ? 's' : 'с'}`;
         }
 
         function resetDial() {
@@ -3056,7 +3490,7 @@
           const elapsed = performance.now() - holdStartTime;
           resetDial();
           if (elapsed < 5000) {
-            errorMsg.textContent = 'Утримуйте кнопку безперервно 5 секунд, щоб заповнилися всі 5 поділок.';
+            errorMsg.textContent = t('holdErr');
             errorMsg.classList.add('active');
           }
         }
@@ -3123,89 +3557,6 @@
       });
     }
 
-    const drawer = document.getElementById('side-drawer');
-    const backdrop = document.getElementById('drawer-backdrop');
-    const openBtn = document.getElementById('open-drawer');
-    const closeBtn = document.getElementById('close-drawer');
-    const drawerItems = document.querySelectorAll('.drawer-item');
-    const sectionPanels = document.querySelectorAll('.section-panel');
-    const tabTriggers = document.querySelectorAll('[data-tab]');
-    const jumpArticlesBtn = document.getElementById('btn-jump-articles');
-    const mainArticlesSection = document.getElementById('main-articles-section');
-
-    const drawerFilterBtn = document.getElementById('btn-drawer-danger-filter');
-    const drawerFilterOptions = document.getElementById('drawer-filter-options');
-    const drawerFilterBadge = document.getElementById('drawer-filter-badge');
-    const drawerFilterStatus = document.getElementById('drawer-filter-status');
-    const drawerClearFiltersBtn = document.getElementById('btn-drawer-clear-filters');
-    const dangerChips = document.querySelectorAll('.danger-chip');
-    const almondChips = document.querySelectorAll('.almond-chip');
-    const suppliesChips = document.querySelectorAll('.supplies-chip');
-    const articleCards = document.querySelectorAll('.article-card-btn');
-    const articlesSectionHeading = document.getElementById('articles-section-heading');
-    const resetDangerFilterBtn = document.getElementById('btn-reset-danger-filter');
-    const filterEmptyNote = document.getElementById('filter-empty-note');
-
-    let selectedDangers = new Set();
-    let selectedAlmond = 'all';
-    let selectedSupplies = 'all';
-
-    function matchesFilters(item) {
-      const itemDanger = item.dataset.dangerClass;
-      const itemAlmond = item.dataset.almond;
-      const itemSupplies = item.dataset.supplies;
-      const hasAnyFilter = selectedDangers.size > 0 || selectedAlmond !== 'all' || selectedSupplies !== 'all';
-      if (!itemDanger) return !hasAnyFilter;
-      if (selectedDangers.size > 0 && !selectedDangers.has(itemDanger)) return false;
-      if (selectedAlmond !== 'all' && itemAlmond !== selectedAlmond) return false;
-      if (selectedSupplies !== 'all' && itemSupplies !== selectedSupplies) return false;
-      return true;
-    }
-
-    function syncChipsUI() {
-      const allDangerBtn = document.querySelector('.danger-chip[data-danger="all"]');
-      if (allDangerBtn) allDangerBtn.classList.toggle('active', selectedDangers.size === 0);
-      dangerChips.forEach((chip) => {
-        const val = chip.dataset.danger;
-        if (val !== 'all') chip.classList.toggle('active', selectedDangers.has(val));
-      });
-      almondChips.forEach((chip) => chip.classList.toggle('active', chip.dataset.almond === selectedAlmond));
-      suppliesChips.forEach((chip) => chip.classList.toggle('active', chip.dataset.supplies === selectedSupplies));
-    }
-
-    function applyAllFilters() {
-      syncChipsUI();
-      const hasAnyFilter = selectedDangers.size > 0 || selectedAlmond !== 'all' || selectedSupplies !== 'all';
-      drawerFilterBtn.classList.toggle('has-filter', hasAnyFilter);
-      resetDangerFilterBtn.classList.toggle('visible', hasAnyFilter);
-
-      const badgeParts = [];
-      if (selectedDangers.size > 0) badgeParts.push(`Клас: ${Array.from(selectedDangers).join(', ')}`);
-      if (selectedAlmond !== 'all') badgeParts.push(`Вода: ${selectedAlmond === 'yes' ? 'Є' : 'Немає'}`);
-      if (selectedSupplies !== 'all') badgeParts.push(`Припаси: ${selectedSupplies === 'yes' ? 'Є' : 'Немає'}`);
-      drawerFilterBadge.textContent = badgeParts.length > 0 ? badgeParts.join(' • ') : 'Усі';
-
-      drawerItems.forEach((item) => item.classList.toggle('filtered-hidden', !matchesFilters(item)));
-
-      let matchedCards = 0;
-      articleCards.forEach((card) => {
-        const visible = matchesFilters(card);
-        card.classList.toggle('filtered-hidden', !visible);
-        if (visible && card.dataset.dangerClass) matchedCards += 1;
-      });
-
-      if (!hasAnyFilter) {
-        drawerFilterStatus.textContent = 'Фільтри вимкнено — показано всі рівні.';
-        articlesSectionHeading.textContent = 'Розділи та статті архіву';
-        filterEmptyNote.classList.remove('visible');
-      } else {
-        const summary = badgeParts.join(' | ');
-        drawerFilterStatus.textContent = `Активно (${summary}): знайдено рівнів — ${matchedCards}.`;
-        articlesSectionHeading.textContent = matchedCards > 0 ? `Відфільтровані рівні: ${matchedCards} (${summary})` : `Відфільтровані рівні (${summary})`;
-        filterEmptyNote.classList.toggle('visible', matchedCards === 0);
-      }
-    }
-
     function resetAllFilters() {
       selectedDangers.clear();
       selectedAlmond = 'all';
@@ -3269,11 +3620,12 @@
       skipGalpOsRequested = false;
       setSkipButtonVisible(true);
 
-      await runProgress('Встановлення galpOS 0.8.3', 'install-slow', 'galpos_install --version=0.8.3');
-      await runProgress('Розпакування файлів galpOS', 'very-fast', 'galpos_unpack --archive=base.pkg');
-      await runProgress('Перевірка файлів galpOS', 'verify-slow', 'galpos_verify --integrity-check');
-      await runProgress('Запуск galpOS 0.8.3', 'medium', 'galpos_boot --service=kernel-0.8.3');
+      await runProgress('installStage', 'install-slow', 'galpos_install --version=0.8.6');
+      await runProgress('unpackStage', 'very-fast', 'galpos_unpack --archive=base.pkg');
+      await runProgress('verifyStage', 'verify-slow', 'galpos_verify --integrity-check');
+      await runProgress('bootStage', 'medium', 'galpos_boot --service=kernel-0.8.6');
 
+      lastProgressStageKey = null;
       setSkipButtonVisible(false);
       skipGalpOsRequested = false;
       activeSkipResolver = null;
@@ -3284,7 +3636,7 @@
       if (accessBlocked) return;
 
       showScreen('screen-galp-app');
-      pushCommand('app_launch --target=GALP --version=0.6.3 (5000ms)', 'active');
+      pushCommand('app_launch --target=GALP --version=0.6.6 (5000ms)', 'active');
       await wait(5000);
       updateLastCommand('app_launch --target=GALP [готово]', 'done');
 
@@ -3293,7 +3645,7 @@
       if (!tokenCheck || !tokenCheck.ok) updateLastCommand('auth_token -> WARN', 'warn');
       else updateLastCommand('auth_token -> OK', 'done');
 
-      pushCommand('ui_render --screen=main (GALP v0.6.3)', 'done');
+      pushCommand('ui_render --screen=main (GALP v0.6.6)', 'done');
       showScreen('screen-main');
     }
 
