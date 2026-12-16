@@ -520,14 +520,41 @@
       left: 16px;
       right: 16px;
       z-index: 200;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 10px;
       pointer-events: none;
     }
 
     .boot-corner-controls > * { pointer-events: auto; }
+
+    .boot-corner-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      justify-self: start;
+    }
+
+    .boot-corner-controls .top-theme-bar {
+      justify-self: center;
+    }
+
+    @media (max-width: 900px) {
+      .boot-corner-controls {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+
+      .boot-corner-left {
+        justify-self: start;
+      }
+
+      .boot-screen {
+        padding-top: 140px;
+      }
+    }
+
     body.main-open .boot-corner-controls { display: none; }
 
     .corner-btn-wrap {
@@ -889,7 +916,7 @@
       text-align: center;
       min-height: 100vh;
       width: 100%;
-      padding: 96px 16px 90px;
+      padding: 96px 16px 132px;
       animation: fadeIn 0.25s ease;
     }
 
@@ -1695,12 +1722,25 @@
       pointer-events: none;
     }
 
-    .footer-os {
+    .boot-bottom-bar {
       position: fixed;
-      bottom: 34px;
-      left: 0;
+      bottom: 12px;
+      left: 16px;
+      right: 16px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .boot-bottom-bar > * {
+      pointer-events: auto;
+    }
+
+    .footer-os {
       width: 100%;
-      z-index: 9999;
       text-align: center;
       font-size: 1.15rem;
       letter-spacing: 2px;
@@ -1709,7 +1749,7 @@
       pointer-events: none;
     }
 
-    body.main-open .footer-os { display: none; }
+    body.main-open .boot-bottom-bar { display: none; }
   </style>
 </head>
 <body class="theme-dark">
@@ -1769,14 +1809,16 @@
   <div id="gasmask-air-layer" aria-hidden="true"></div>
 
   <div id="boot-corner-controls" class="boot-corner-controls">
-    <div class="corner-btn-wrap">
-      <button id="btn-cmd-monitor" class="corner-icon-btn" type="button" aria-label="Монітор команд" aria-expanded="false">☰</button>
-      <div class="corner-tooltip" data-i18n="cmdMonitor">Монітор команд</div>
-    </div>
+    <div class="boot-corner-left">
+      <div class="corner-btn-wrap">
+        <button id="btn-cmd-monitor" class="corner-icon-btn" type="button" aria-label="Монітор команд" aria-expanded="false">☰</button>
+        <div class="corner-tooltip" data-i18n="cmdMonitor">Монітор команд</div>
+      </div>
 
-    <div id="skip-btn-wrap" class="corner-btn-wrap skip-btn-wrap">
-      <button id="btn-skip-galpos" class="corner-icon-btn skip-os-btn" type="button" aria-label="Пропустити встановлення galpOS (тільки на Бета)">→</button>
-      <div class="corner-tooltip" data-i18n="skipBeta">Пропустити встановлення galpOS (тільки на Бета)</div>
+      <div id="skip-btn-wrap" class="corner-btn-wrap skip-btn-wrap">
+        <button id="btn-skip-galpos" class="corner-icon-btn skip-os-btn" type="button" aria-label="Пропустити встановлення galpOS (тільки на Бета)">→</button>
+        <div class="corner-tooltip" data-i18n="skipBeta">Пропустити встановлення galpOS (тільки на Бета)</div>
+      </div>
     </div>
 
     <div class="top-theme-bar" aria-label="Тема оформлення">
@@ -1813,44 +1855,6 @@
           <span class="theme-check" data-theme-check="gasmask"></span>
         </button>
       </div>
-    </div>
-
-    <div class="top-lang-bar" aria-label="Мова інтерфейсу">
-      <button type="button" class="lang-btn active" data-lang="uk">
-        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-uk"></use></svg>
-        <span>UA</span>
-        <span class="lang-check" data-lang-check="uk">✓</span>
-      </button>
-      <button type="button" class="lang-btn" data-lang="en">
-        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-en"></use></svg>
-        <span>EN</span>
-        <span class="lang-check" data-lang-check="en"></span>
-      </button>
-      <button type="button" class="lang-btn" data-lang="de">
-        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-de"></use></svg>
-        <span>DE</span>
-        <span class="lang-check" data-lang-check="de"></span>
-      </button>
-      <button type="button" class="lang-btn" data-lang="fr">
-        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-fr"></use></svg>
-        <span>FR</span>
-        <span class="lang-check" data-lang-check="fr"></span>
-      </button>
-      <button type="button" class="lang-btn" data-lang="pl">
-        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-pl"></use></svg>
-        <span>PL</span>
-        <span class="lang-check" data-lang-check="pl"></span>
-      </button>
-      <button type="button" class="lang-btn" data-lang="ja">
-        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-ja"></use></svg>
-        <span>JA</span>
-        <span class="lang-check" data-lang-check="ja"></span>
-      </button>
-      <button type="button" class="lang-btn" data-lang="zh">
-        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-zh"></use></svg>
-        <span>ZH</span>
-        <span class="lang-check" data-lang-check="zh"></span>
-      </button>
     </div>
   </div>
 
@@ -2170,13 +2174,13 @@
           </div>
           <div class="hero-text">
             <div class="promo-pill-row">
-              <span class="promo-pill pill-blue" data-i18n="pillArchive">АРХІВ 2026</span>
-              <span class="promo-pill pill-green" data-i18n="pillReal">РЕАЛЬНІ ПРОСТОРИ</span>
-              <span class="promo-pill pill-amber">galpOS BETA</span>
+              <span class="promo-pill pill-blue" data-i18n="pillArchive">Архів 2026 - 2027</span>
+              <span class="promo-pill pill-green" data-i18n="pillReal">Про реальні лімінальні простори</span>
+              <span class="promo-pill pill-amber" data-i18n="pillPoweredBy">На базі galpOS</span>
             </div>
             <h1 class="hero-title" data-i18n="heroTitle">Глобальний Архів Лімінальних Просторів</h1>
             <p id="beta-message" class="hero-message">
-              Система <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.6 (<span data-i18n="betaWord">Бета</span>) <span data-i18n="betaRunningTail">запущена. Це не повна та не стабільна версія додатку — можуть бути баги.</span>
+              <span data-i18n="systemWord">Система</span> <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.6 (<span data-i18n="betaWord">Бета</span>) <span data-i18n="betaRunningTail">запущена. Це не повна та не стабільна версія додатку — можуть бути баги.</span>
             </p>
           </div>
 
@@ -2246,7 +2250,7 @@
               </svg>
             </div>
             <div class="promo-pill-row">
-              <span class="promo-pill pill-amber" data-i18n="pillQuickJump">ШВИДКИЙ ПЕРЕХІД</span>
+              <span class="promo-pill pill-amber" data-i18n="pillQuickJump">Швидкий перехід</span>
             </div>
             <p class="jump-banner-text">
               <span data-i18n="jumpPrefix">Щоб перейти до основної частини інформації натисніть</span>
@@ -2265,9 +2269,6 @@
               <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
                 <use href="#gasmask-icon-shape"></use>
               </svg>
-            </div>
-            <div class="promo-pill-row">
-              <span class="promo-pill pill-green" data-i18n="pillCores">БЕКРУМС • ДРІМКОР • ВЕЙРКОР • ТРАВМАКОР</span>
             </div>
             <h2 class="block-heading" data-i18n="welcomeHeading">Вітаємо в Архіві!</h2>
             <p class="block-copy" data-i18n="welcomeCopy1">
@@ -2299,8 +2300,7 @@
               </svg>
             </div>
             <div class="promo-pill-row">
-              <span class="promo-pill pill-blue" data-i18n="pillOwnOs">ВЛАСНА СИСТЕМА</span>
-              <span class="promo-pill pill-green" data-i18n="pillDev">АКТИВНА РОЗРОБКА</span>
+              <span class="promo-pill pill-blue" data-i18n="pillOwnOs">Власне програмне забезпечення</span>
             </div>
             <h2 class="block-heading" data-i18n="osHeading">Наше програмне забезпечення</h2>
             <p class="block-copy">
@@ -2502,8 +2502,48 @@
     <button id="sofia-egg-restore-btn" class="egg-restore-tab" type="button" aria-label="Повернути пасхалку" title="Повернути пасхалку">⌃</button>
   </div>
 
-  <div class="footer-os">
-    Powered by <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>
+  <div id="boot-bottom-bar" class="boot-bottom-bar">
+    <div class="footer-os">
+      Powered by <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>
+    </div>
+
+    <div class="top-lang-bar" aria-label="Мова інтерфейсу">
+      <button type="button" class="lang-btn active" data-lang="uk">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-uk"></use></svg>
+        <span>UA</span>
+        <span class="lang-check" data-lang-check="uk">✓</span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="en">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-en"></use></svg>
+        <span>EN</span>
+        <span class="lang-check" data-lang-check="en"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="de">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-de"></use></svg>
+        <span>DE</span>
+        <span class="lang-check" data-lang-check="de"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="fr">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-fr"></use></svg>
+        <span>FR</span>
+        <span class="lang-check" data-lang-check="fr"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="pl">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-pl"></use></svg>
+        <span>PL</span>
+        <span class="lang-check" data-lang-check="pl"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="ja">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-ja"></use></svg>
+        <span>JA</span>
+        <span class="lang-check" data-lang-check="ja"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="zh">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-zh"></use></svg>
+        <span>ZH</span>
+        <span class="lang-check" data-lang-check="zh"></span>
+      </button>
+    </div>
   </div>
 
   <script>
@@ -2567,6 +2607,7 @@
         hold5s: 'Утримуйте 5 сек',
         holdErr: 'Утримуйте кнопку безперервно 5 секунд, щоб заповнилися всі 5 поділок.',
         launchingApp: 'Запуск додатку GALP',
+        systemWord: 'Система',
         betaWord: 'Бета',
         betaRunningTail: 'запущена. Це не повна та не стабільна версія додатку — можуть бути баги.',
         navTitle: 'Навігація GALP',
@@ -2582,19 +2623,18 @@
         resetFiltersBtn: '✕ Скинути фільтри',
         filterEmpty: 'За обраними критеріями рівнів не знайдено. Спробуйте змінити або скинути фільтри.',
         homePage: 'Головна сторінка',
-        pillArchive: 'АРХІВ 2026',
-        pillReal: 'РЕАЛЬНІ ПРОСТОРИ',
+        pillArchive: 'Архів 2026 - 2027',
+        pillReal: 'Про реальні лімінальні простори',
+        pillPoweredBy: 'На базі galpOS',
         heroTitle: 'Глобальний Архів Лімінальних Просторів',
-        pillQuickJump: 'ШВИДКИЙ ПЕРЕХІД',
+        pillQuickJump: 'Швидкий перехід',
         jumpPrefix: 'Щоб перейти до основної частини інформації натисніть',
         jumpHere: 'СЮДИ',
-        pillCores: 'БЕКРУМС • ДРІМКОР • ВЕЙРКОР • ТРАВМАКОР',
         welcomeHeading: 'Вітаємо в Архіві!',
         welcomeCopy1: 'Вітаємо! Ми перший додаток, та сайт який розповідає про Бекрумс, Дрімкор, Вейркор, Травмакор.',
         welcomeInfo: 'Ми розповідаємо про лімінальні простори як реальні, фізичні місця, ми не використовуємо це як маркетинг або введеня в оману',
         welcomeCopyright: 'Деяка наша інформація або зображеня захищені авторським правом (©), цю інформацію не можна брати без вказування посилання на наш сайт (',
-        pillOwnOs: 'ВЛАСНА СИСТЕМА',
-        pillDev: 'АКТИВНА РОЗРОБКА',
+        pillOwnOs: 'Власне програмне забезпечення',
         osHeading: 'Наше програмне забезпечення',
         osCopyPrefix: 'Тепер в нас є своє програмне забезпечення для нашого додатку:',
         osCopySuffix: 'Воно знаходиться у активній розробці та в фазі покращення.',
@@ -2665,6 +2705,7 @@
         hold5s: 'Hold for 5 sec',
         holdErr: 'Hold the button continuously for 5 seconds until all 5 segments fill.',
         launchingApp: 'Launching GALP app',
+        systemWord: 'System',
         betaWord: 'Beta',
         betaRunningTail: 'is running. This is not a complete or stable release — bugs may occur.',
         navTitle: 'GALP Navigation',
@@ -2680,19 +2721,18 @@
         resetFiltersBtn: '✕ Reset filters',
         filterEmpty: 'No levels match the selected criteria. Change or reset the filters.',
         homePage: 'Home Page',
-        pillArchive: 'ARCHIVE 2026',
-        pillReal: 'REAL SPACES',
+        pillArchive: 'Archive 2026 - 2027',
+        pillReal: 'About real liminal spaces',
+        pillPoweredBy: 'Powered by galpOS',
         heroTitle: 'Global Archive of Liminal Spaces',
-        pillQuickJump: 'QUICK JUMP',
+        pillQuickJump: 'Quick jump',
         jumpPrefix: 'To jump to the main information section click',
         jumpHere: 'HERE',
-        pillCores: 'BACKROOMS • DREAMCORE • WEIRDCORE • TRAUMACORE',
         welcomeHeading: 'Welcome to the Archive!',
         welcomeCopy1: 'Welcome! We are the first app and website covering Backrooms, Dreamcore, Weirdcore, and Traumacore.',
         welcomeInfo: 'We present liminal spaces as real, physical places, not as marketing or misleading hype',
         welcomeCopyright: 'Some information or images are copyrighted (©) and may not be used without linking to our site (',
-        pillOwnOs: 'OWN SYSTEM',
-        pillDev: 'ACTIVE DEVELOPMENT',
+        pillOwnOs: 'Proprietary software',
         osHeading: 'Our Software',
         osCopyPrefix: 'Now we have our own operating system for our app:',
         osCopySuffix: 'It is in active development and continuous improvement.',
@@ -2763,6 +2803,7 @@
         hold5s: '5 Sek. gedrückt halten',
         holdErr: 'Halte die Taste 5 Sekunden lang ununterbrochen gedrückt, bis alle 5 Segmente gefüllt sind.',
         launchingApp: 'Starte GALP-App',
+        systemWord: 'System',
         betaWord: 'Beta',
         betaRunningTail: 'läuft. Dies ist keine vollständige oder stabile Version — Fehler sind möglich.',
         navTitle: 'GALP-Navigation',
@@ -2778,19 +2819,18 @@
         resetFiltersBtn: '✕ Filter zurücksetzen',
         filterEmpty: 'Keine Ebenen für die gewählten Kriterien gefunden. Ändere oder setze die Filter zurück.',
         homePage: 'Startseite',
-        pillArchive: 'ARCHIV 2026',
-        pillReal: 'REALE RÄUME',
+        pillArchive: 'Archiv 2026 - 2027',
+        pillReal: 'Über reale liminale Räume',
+        pillPoweredBy: 'Basierend auf galpOS',
         heroTitle: 'Globales Archiv Liminaler Räume',
-        pillQuickJump: 'SCHNELLZUGRIFF',
+        pillQuickJump: 'Schnellzugriff',
         jumpPrefix: 'Um zum Hauptteil der Informationen zu springen, klicke',
         jumpHere: 'HIER',
-        pillCores: 'BACKROOMS • DREAMCORE • WEIRDCORE • TRAUMACORE',
         welcomeHeading: 'Willkommen im Archiv!',
         welcomeCopy1: 'Willkommen! Wir sind die erste App und Website über Backrooms, Dreamcore, Weirdcore und Traumacore.',
         welcomeInfo: 'Wir beschreiben liminale Räume als reale, physische Orte — nicht als Marketing oder Irreführung',
         welcomeCopyright: 'Einige Informationen oder Bilder sind urheberrechtlich geschützt (©) und dürfen nur mit Link auf unsere Website verwendet werden (',
-        pillOwnOs: 'EIGENES SYSTEM',
-        pillDev: 'AKTIVE ENTWICKLUNG',
+        pillOwnOs: 'Eigene Software',
         osHeading: 'Unsere Software',
         osCopyPrefix: 'Jetzt haben wir unser eigenes Betriebssystem für unsere App:',
         osCopySuffix: 'Es befindet sich in aktiver Entwicklung und wird laufend verbessert.',
@@ -2861,6 +2901,7 @@
         hold5s: 'Maintenir 5 sec',
         holdErr: 'Maintenez le bouton enfoncé pendant 5 secondes pour remplir les 5 segments.',
         launchingApp: 'Lancement de l’application GALP',
+        systemWord: 'Le système',
         betaWord: 'Bêta',
         betaRunningTail: 'est en cours d’exécution. Ce n’est pas une version complète ou stable — des bugs peuvent survenir.',
         navTitle: 'Navigation GALP',
@@ -2876,19 +2917,18 @@
         resetFiltersBtn: '✕ Réinitialiser les filtres',
         filterEmpty: 'Aucun niveau ne correspond aux critères sélectionnés. Modifiez ou réinitialisez les filtres.',
         homePage: 'Accueil',
-        pillArchive: 'ARCHIVE 2026',
-        pillReal: 'ESPACES RÉELS',
+        pillArchive: 'Archives 2026 - 2027',
+        pillReal: 'Sur les espaces liminaux réels',
+        pillPoweredBy: 'Propulsé par galpOS',
         heroTitle: 'Archives Globales des Espaces Liminaux',
-        pillQuickJump: 'ACCÈS RAPIDE',
+        pillQuickJump: 'Accès rapide',
         jumpPrefix: 'Pour accéder à la section principale des informations, cliquez',
         jumpHere: 'ICI',
-        pillCores: 'BACKROOMS • DREAMCORE • WEIRDCORE • TRAUMACORE',
         welcomeHeading: 'Bienvenue dans les Archives !',
         welcomeCopy1: 'Bienvenue ! Nous sommes la première application et le premier site consacré aux Backrooms, Dreamcore, Weirdcore et Traumacore.',
         welcomeInfo: 'Nous présentons les espaces liminaux comme des lieux physiques réels, pas comme du marketing ou une tromperie',
         welcomeCopyright: 'Certaines informations ou images sont protégées par le droit d’auteur (©) et ne peuvent être reprises sans lien vers notre site (',
-        pillOwnOs: 'SYSTÈME PROPRE',
-        pillDev: 'DÉVELOPPEMENT ACTIF',
+        pillOwnOs: 'Logiciel propriétaire',
         osHeading: 'Notre logiciel',
         osCopyPrefix: 'Nous avons désormais notre propre système pour notre application :',
         osCopySuffix: 'Il est en développement actif et en cours d’amélioration.',
@@ -2959,8 +2999,9 @@
         hold5s: 'Przytrzymaj 5 sek.',
         holdErr: 'Przytrzymaj przycisk nieprzerwanie przez 5 sekund, aby zapełnić wszystkie 5 pól.',
         launchingApp: 'Uruchamianie aplikacji GALP',
+        systemWord: 'System',
         betaWord: 'Beta',
-        betaRunningTail: 'jest uruchomiona. To nie jest pełna ani stabilna wersja aplikacji — mogą wystąpić błędy.',
+        betaRunningTail: 'jest uruchomiony. To nie jest pełna ani stabilna wersja aplikacji — mogą wystąpić błędy.',
         navTitle: 'Nawigacja GALP',
         levelFilters: 'Filtry poziomów',
         all: 'Wszystkie',
@@ -2974,19 +3015,18 @@
         resetFiltersBtn: '✕ Resetuj filtry',
         filterEmpty: 'Nie znaleziono poziomów spełniających wybrane kryteria. Zmień lub zresetuj filtry.',
         homePage: 'Strona główna',
-        pillArchive: 'ARCHIWUM 2026',
-        pillReal: 'PRAWDZIWE PRZESTRZENIE',
+        pillArchive: 'Archiwum 2026 - 2027',
+        pillReal: 'O prawdziwych przestrzeniach liminalnych',
+        pillPoweredBy: 'Na bazie galpOS',
         heroTitle: 'Globalne Archiwum Przestrzeni Liminalnych',
-        pillQuickJump: 'SZYBKIE PRZEJŚCIE',
+        pillQuickJump: 'Szybkie przejście',
         jumpPrefix: 'Aby przejść do głównej części informacji kliknij',
         jumpHere: 'TUTAJ',
-        pillCores: 'BACKROOMS • DREAMCORE • WEIRDCORE • TRAUMACORE',
         welcomeHeading: 'Witamy w Archiwum!',
         welcomeCopy1: 'Witamy! Jesteśmy pierwszą aplikacją i stroną opowiadającą o Backrooms, Dreamcore, Weirdcore i Traumacore.',
         welcomeInfo: 'Opisujemy przestrzenie liminalne jako prawdziwe, fizyczne miejsca — nie używamy tego jako marketingu ani wprowadzania w błąd',
         welcomeCopyright: 'Niektóre informacje lub obrazy są chronione prawem autorskim (©) i nie można ich kopiować bez podania linku do naszej strony (',
-        pillOwnOs: 'WŁASNY SYSTEM',
-        pillDev: 'AKTYWNY ROZWÓJ',
+        pillOwnOs: 'Własne oprogramowanie',
         osHeading: 'Nasze oprogramowanie',
         osCopyPrefix: 'Teraz mamy własny system operacyjny dla naszej aplikacji:',
         osCopySuffix: 'Znajduje się on w aktywnym rozwoju i fazie ulepszeń.',
@@ -3057,6 +3097,7 @@
         hold5s: '5秒間長押し',
         holdErr: '5つの目盛りがすべて埋まるまで、ボタンを5秒間押し続けてください。',
         launchingApp: 'GALP アプリを起動中',
+        systemWord: 'システム',
         betaWord: 'ベータ',
         betaRunningTail: 'が起動しています。これは完全版・安定版ではないため、バグが発生する可能性があります。',
         navTitle: 'GALP ナビゲーション',
@@ -3072,19 +3113,18 @@
         resetFiltersBtn: '✕ フィルターをリセット',
         filterEmpty: '選択した条件に一致するレベルが見つかりません。フィルターを変更またはリセットしてください。',
         homePage: 'ホームページ',
-        pillArchive: 'アーカイブ 2026',
-        pillReal: '実在する空間',
+        pillArchive: 'アーカイブ 2026 - 2027',
+        pillReal: '実在するリミナルスペースについて',
+        pillPoweredBy: 'galpOS ベース',
         heroTitle: 'リミナルスペース・グローバルアーカイブ',
         pillQuickJump: 'クイックジャンプ',
         jumpPrefix: 'メインの情報セクションへ移動するにはクリック:',
         jumpHere: 'こちら',
-        pillCores: 'BACKROOMS • DREAMCORE • WEIRDCORE • TRAUMACORE',
         welcomeHeading: 'アーカイブへようこそ！',
         welcomeCopy1: 'ようこそ！私たちは Backrooms、Dreamcore、Weirdcore、Traumacore を扱う最初のアプリ兼ウェブサイトです。',
         welcomeInfo: '私たちはリミナルスペースを実在する物理的な場所として紹介しており、マーケティングや誤解を招く演出としては使用していません',
         welcomeCopyright: '一部の情報や画像は著作権（©）で保護されており、当サイトへのリンクなしで転載することはできません（',
-        pillOwnOs: '独自システム',
-        pillDev: '積極開発中',
+        pillOwnOs: '独自ソフトウェア',
         osHeading: '私たちのソフトウェア',
         osCopyPrefix: 'アプリ専用の独自オペレーティングシステムを搭載しました:',
         osCopySuffix: '現在も活発に開発および改善が進められています。',
@@ -3155,6 +3195,7 @@
         hold5s: '按住 5 秒',
         holdErr: '请持续按住按钮 5 秒，直到 5 个刻度全部填满。',
         launchingApp: '正在启动 GALP 应用',
+        systemWord: '系统',
         betaWord: '测试版',
         betaRunningTail: '已启动。此版本尚不完整且不稳定，可能会出现错误。',
         navTitle: 'GALP 导航',
@@ -3170,19 +3211,18 @@
         resetFiltersBtn: '✕ 重置筛选',
         filterEmpty: '未找到符合所选条件的层级，请更改或重置筛选条件。',
         homePage: '首页',
-        pillArchive: '档案库 2026',
-        pillReal: '真实空间',
+        pillArchive: '档案库 2026 - 2027',
+        pillReal: '关于真实的阈限空间',
+        pillPoweredBy: '基于 galpOS',
         heroTitle: '全球阈限空间档案馆',
         pillQuickJump: '快速跳转',
         jumpPrefix: '如需跳转到主要信息部分，请点击',
         jumpHere: '这里',
-        pillCores: '后室 • 梦核 • 怪核 • 创伤核',
         welcomeHeading: '欢迎来到档案馆！',
         welcomeCopy1: '欢迎！我们是首个介绍 Backrooms（后室）、Dreamcore（梦核）、Weirdcore（怪核）与 Traumacore（创伤核）的应用与网站。',
         welcomeInfo: '我们将阈限空间作为真实存在的物理场所进行记录与介绍，绝非营销噱头或误导宣传',
         welcomeCopyright: '部分信息或图像受版权保护（©），未经标注本站链接不得转载（',
-        pillOwnOs: '自研系统',
-        pillDev: '积极开发中',
+        pillOwnOs: '自研软件',
         osHeading: '我们的软件系统',
         osCopyPrefix: '现在我们的应用拥有了专属操作系统：',
         osCopySuffix: '目前正处于积极开发与持续优化阶段。',
