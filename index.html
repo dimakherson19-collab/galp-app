@@ -1037,6 +1037,10 @@
       to { transform: rotate(360deg); }
     }
 
+    #screen-human .boot-box {
+      gap: 16px;
+    }
+
     .antibot-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-main);
@@ -1044,9 +1048,47 @@
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
       width: 100%;
+      transition: opacity 0.3s ease, filter 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .connector-header-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; }
+    .antibot-part1-wrap {
+      border-radius: 12px;
+      transition: opacity 0.3s ease, filter 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .antibot-part1-wrap.is-dimmed {
+      padding: 10px 12px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 0 14px rgba(148, 163, 184, 0.14);
+    }
+
+    .is-dimmed {
+      opacity: 0.45;
+      filter: grayscale(0.85);
+      pointer-events: none;
+      user-select: none;
+      border-color: rgba(148, 163, 184, 0.38) !important;
+      box-shadow: 0 0 18px rgba(148, 163, 184, 0.18) !important;
+    }
+
+    .is-dimmed .circle-spinner {
+      animation-play-state: paused;
+      opacity: 0.45;
+    }
+
+    #antibot-card.is-dimmed .is-dimmed {
+      opacity: 1;
+      filter: none;
+      box-shadow: none !important;
+    }
+
+    #connector-card.is-dimmed #connector-spinner,
+    #connector-card.is-dimmed #connector-probe-status {
+      display: none;
+    }
+
+    .connector-header-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; min-height: 24px; }
     .connector-title { font-size: 1.15rem; font-weight: 700; color: var(--text-main); line-height: 1.35; }
     .connector-probe-status { margin-top: 10px; font-family: Consolas, 'Courier New', monospace; font-size: 0.88rem; color: #1d4ed8; text-align: left; }
 
@@ -1124,8 +1166,15 @@
       transition: transform 0.14s ease, filter 0.15s ease;
     }
 
-    .connector-next-btn:hover { transform: translateX(2px); filter: brightness(1.08); }
-    .connector-next-btn:active { transform: scale(0.97); }
+    .connector-next-btn:hover:not(:disabled) { transform: translateX(2px); filter: brightness(1.08); }
+    .connector-next-btn:active:not(:disabled) { transform: scale(0.97); }
+    .connector-next-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+      pointer-events: none;
+      filter: grayscale(0.6);
+      box-shadow: none;
+    }
 
     .antibot-top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .antibot-title { font-size: 1.2rem; font-weight: 700; color: var(--text-main); text-align: left; }
@@ -1858,11 +1907,6 @@
         <button id="btn-cmd-monitor" class="corner-icon-btn" type="button" aria-label="Монітор команд" aria-expanded="false">☰</button>
         <div class="corner-tooltip" data-i18n="cmdMonitor">Монітор команд</div>
       </div>
-
-      <div id="skip-btn-wrap" class="corner-btn-wrap skip-btn-wrap">
-        <button id="btn-skip-galpos" class="corner-icon-btn skip-os-btn" type="button" aria-label="Пропустити встановлення galpOS (тільки на Бета)">→</button>
-        <div class="corner-tooltip" data-i18n="skipBeta">Пропустити встановлення galpOS (тільки на Бета)</div>
-      </div>
     </div>
 
     <div class="top-theme-bar" aria-label="Тема оформлення">
@@ -1944,53 +1988,9 @@
     </div>
   </div>
 
-  <div id="screen-progress" class="boot-screen">
-    <div class="boot-box">
-      <div id="progress-title" class="status-text">
-        Встановлення <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 0.8.6
-      </div>
-      <div class="progress-wrapper">
-        <div id="progress-bar" class="progress-fill"></div>
-      </div>
-      <div id="progress-percent" class="percent-text">0%</div>
-    </div>
-  </div>
-
-  <div id="screen-connector" class="boot-screen">
-    <div class="boot-box">
-      <div class="antibot-card">
-        <div class="ny-window-decor">
-          <div class="ny-garland-strip">
-            <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
-          </div>
-          <span class="ny-corner-tree">🎄</span>
-        </div>
-        <div class="gm-window-decor">
-          <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="#gasmask-icon-shape"></use>
-          </svg>
-        </div>
-        <div class="connector-header-row">
-          <div class="connector-title" data-i18n="connectorTitle">Перевірка з'єднання з сервером galpConnectorSystem 1.0</div>
-          <div class="circle-spinner" aria-hidden="true"></div>
-        </div>
-        <div id="connector-probe-status" class="connector-probe-status" data-i18n="statusNoReply">Статус: сервер не відповів</div>
-        <div class="connector-info-box">
-          <span class="connector-info-badge" aria-hidden="true">i</span>
-          <div class="connector-info-text" data-i18n="connectorInfo">
-            Сервер знаходиться в розробці, натисніть на стрілочку нище щоб перейти далі
-          </div>
-        </div>
-        <div class="connector-actions">
-          <button id="btn-connector-next" class="connector-next-btn" type="button" aria-label="Перейти далі">→</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div id="screen-human" class="boot-screen">
     <div class="boot-box">
-      <div class="antibot-card">
+      <div id="antibot-card" class="antibot-card">
         <div class="ny-window-decor">
           <div class="ny-garland-strip">
             <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
@@ -2002,16 +2002,14 @@
             <use href="#gasmask-icon-shape"></use>
           </svg>
         </div>
-        <div class="antibot-top-row">
-          <div class="antibot-title" data-i18n="antibotTitle">Перевірка на бота galpAntiBot 3.0</div>
-          <button id="btn-square-check" class="square-check-btn" type="button" aria-label="Перевірка на бота galpAntiBot 3.0"></button>
-        </div>
-        <div id="antibot-wait-row" class="antibot-wait-row">
-          <div class="circle-spinner"></div>
-          <span data-i18n="antibotWait">Очікування відповіді від сервера...</span>
+        <div id="antibot-part1-wrap" class="antibot-part1-wrap">
+          <div class="antibot-top-row">
+            <div class="antibot-title" data-i18n="antibotTitle">Перевірка на бота galpAntiBot 4.0</div>
+            <button id="btn-square-check" class="square-check-btn" type="button" aria-label="Перевірка на бота galpAntiBot 4.0"></button>
+          </div>
         </div>
         <div id="extra-check-box" class="extra-check-box">
-          <div class="extra-check-heading" data-i18n="extraCheckTitle">Додаткова перевірка galpAntiBot 3.0</div>
+          <div class="extra-check-heading" data-i18n="extraCheckTitle">Додаткова перевірка galpAntiBot 4.0</div>
           <div class="dial-wrapper">
             <svg class="dial-svg" viewBox="0 0 140 140" aria-hidden="true">
               <circle class="dial-seg" cx="70" cy="70" r="54" fill="none" stroke="#1f2937" stroke-width="12" stroke-dasharray="54 13.86" stroke-dashoffset="0" />
@@ -2027,7 +2025,33 @@
           </div>
           <button id="btn-hold-5s" class="hold-trigger-btn" type="button" data-i18n="hold5s">Утримуйте 5 сек</button>
         </div>
+        <div id="antibot-wait-row" class="antibot-wait-row">
+          <div class="circle-spinner"></div>
+          <span data-i18n="antibotWait">Очікування відповіді від сервера...</span>
+        </div>
         <div id="antibot-error-msg" class="antibot-error-msg"></div>
+      </div>
+
+      <div id="connector-card" class="antibot-card connector-card is-dimmed">
+        <div class="ny-window-decor">
+          <div class="ny-garland-strip">
+            <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+          </div>
+          <span class="ny-corner-tree">🎄</span>
+        </div>
+        <div class="gm-window-decor">
+          <svg class="gm-corner-mask" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#gasmask-icon-shape"></use>
+          </svg>
+        </div>
+        <div class="connector-header-row">
+          <div class="connector-title" data-i18n="connectorTitle">Перевірка з'єднання з сервером galpConnectorSystem 1.5</div>
+          <div id="connector-spinner" class="circle-spinner" aria-hidden="true"></div>
+        </div>
+        <div id="connector-probe-status" class="connector-probe-status" data-i18n="antibotWait">Очікування відповіді від сервера...</div>
+        <div class="connector-actions">
+          <button id="btn-connector-next" class="connector-next-btn" type="button" aria-label="Перейти далі" disabled>→</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2690,13 +2714,13 @@
         unpackStage: 'Розпакування файлів galpOS',
         verifyStage: 'Перевірка файлів galpOS',
         bootStage: 'Запуск galpOS 0.8.6',
-        connectorTitle: "Перевірка з'єднання з сервером galpConnectorSystem 1.0",
+        connectorTitle: "Перевірка з'єднання з сервером galpConnectorSystem 1.5",
         statusNoReply: 'Статус: сервер не відповів',
         statusReply: 'Статус: сервер відповів',
         connectorInfo: 'Сервер знаходиться в розробці, натисніть на стрілочку нище щоб перейти далі',
-        antibotTitle: 'Перевірка на бота galpAntiBot 3.0',
+        antibotTitle: 'Перевірка на бота galpAntiBot 4.0',
         antibotWait: 'Очікування відповіді від сервера...',
-        extraCheckTitle: 'Додаткова перевірка galpAntiBot 3.0',
+        extraCheckTitle: 'Додаткова перевірка galpAntiBot 4.0',
         dialSec: '5.0 с',
         hold5s: 'Утримуйте 5 сек',
         holdErr: 'Утримуйте кнопку безперервно 5 секунд, щоб заповнилися всі 5 поділок.',
@@ -2788,13 +2812,13 @@
         unpackStage: 'Unpacking galpOS files',
         verifyStage: 'Verifying galpOS files',
         bootStage: 'Booting galpOS 0.8.6',
-        connectorTitle: 'Checking connection to galpConnectorSystem 1.0 server',
+        connectorTitle: 'Checking connection to galpConnectorSystem 1.5 server',
         statusNoReply: 'Status: server did not respond',
         statusReply: 'Status: server responded',
         connectorInfo: 'The server is under development, click the arrow below to continue',
-        antibotTitle: 'Bot check galpAntiBot 3.0',
+        antibotTitle: 'Bot check galpAntiBot 4.0',
         antibotWait: 'Waiting for server response...',
-        extraCheckTitle: 'Additional check galpAntiBot 3.0',
+        extraCheckTitle: 'Additional check galpAntiBot 4.0',
         dialSec: '5.0 s',
         hold5s: 'Hold for 5 sec',
         holdErr: 'Hold the button continuously for 5 seconds until all 5 segments fill.',
@@ -2886,13 +2910,13 @@
         unpackStage: 'Entpacke galpOS-Dateien',
         verifyStage: 'Überprüfe galpOS-Dateien',
         bootStage: 'Starte galpOS 0.8.6',
-        connectorTitle: 'Verbindung zum galpConnectorSystem 1.0 Server wird geprüft',
+        connectorTitle: 'Verbindung zum galpConnectorSystem 1.5 Server wird geprüft',
         statusNoReply: 'Status: Server hat nicht geantwortet',
         statusReply: 'Status: Server hat geantwortet',
         connectorInfo: 'Der Server befindet sich in Entwicklung, klicke unten auf den Pfeil, um fortzufahren',
-        antibotTitle: 'Bot-Prüfung galpAntiBot 3.0',
+        antibotTitle: 'Bot-Prüfung galpAntiBot 4.0',
         antibotWait: 'Warte auf Serverantwort...',
-        extraCheckTitle: 'Zusätzliche Prüfung galpAntiBot 3.0',
+        extraCheckTitle: 'Zusätzliche Prüfung galpAntiBot 4.0',
         dialSec: '5.0 s',
         hold5s: '5 Sek. gedrückt halten',
         holdErr: 'Halte die Taste 5 Sekunden lang ununterbrochen gedrückt, bis alle 5 Segmente gefüllt sind.',
@@ -2984,13 +3008,13 @@
         unpackStage: 'Extraction des fichiers galpOS',
         verifyStage: 'Vérification des fichiers galpOS',
         bootStage: 'Démarrage de galpOS 0.8.6',
-        connectorTitle: 'Vérification de la connexion au serveur galpConnectorSystem 1.0',
+        connectorTitle: 'Vérification de la connexion au serveur galpConnectorSystem 1.5',
         statusNoReply: 'Statut : le serveur n’a pas répondu',
         statusReply: 'Statut : le serveur a répondu',
         connectorInfo: 'Le serveur est en cours de développement, cliquez sur la flèche ci-dessous pour continuer',
-        antibotTitle: 'Vérification anti-bot galpAntiBot 3.0',
+        antibotTitle: 'Vérification anti-bot galpAntiBot 4.0',
         antibotWait: 'En attente de la réponse du serveur...',
-        extraCheckTitle: 'Vérification supplémentaire galpAntiBot 3.0',
+        extraCheckTitle: 'Vérification supplémentaire galpAntiBot 4.0',
         dialSec: '5.0 s',
         hold5s: 'Maintenir 5 sec',
         holdErr: 'Maintenez le bouton enfoncé pendant 5 secondes pour remplir les 5 segments.',
@@ -3082,13 +3106,13 @@
         unpackStage: 'Rozpakowywanie plików galpOS',
         verifyStage: 'Weryfikacja plików galpOS',
         bootStage: 'Uruchamianie galpOS 0.8.6',
-        connectorTitle: 'Sprawdzanie połączenia z serwerem galpConnectorSystem 1.0',
+        connectorTitle: 'Sprawdzanie połączenia z serwerem galpConnectorSystem 1.5',
         statusNoReply: 'Status: serwer nie odpowiedział',
         statusReply: 'Status: serwer odpowiedział',
         connectorInfo: 'Serwer jest w trakcie tworzenia, kliknij strzałkę poniżej, aby przejść dalej',
-        antibotTitle: 'Weryfikacja antybotowa galpAntiBot 3.0',
+        antibotTitle: 'Weryfikacja antybotowa galpAntiBot 4.0',
         antibotWait: 'Oczekiwanie na odpowiedź serwera...',
-        extraCheckTitle: 'Dodatkowa weryfikacja galpAntiBot 3.0',
+        extraCheckTitle: 'Dodatkowa weryfikacja galpAntiBot 4.0',
         dialSec: '5.0 s',
         hold5s: 'Przytrzymaj 5 sek.',
         holdErr: 'Przytrzymaj przycisk nieprzerwanie przez 5 sekund, aby zapełnić wszystkie 5 pól.',
@@ -3180,13 +3204,13 @@
         unpackStage: 'galpOS ファイルを展開中',
         verifyStage: 'galpOS ファイルを検証中',
         bootStage: 'galpOS 0.8.6 を起動中',
-        connectorTitle: 'galpConnectorSystem 1.0 サーバーへの接続を確認中',
+        connectorTitle: 'galpConnectorSystem 1.5 サーバーへの接続を確認中',
         statusNoReply: 'ステータス: サーバーからの応答がありません',
         statusReply: 'ステータス: サーバーが応答しました',
         connectorInfo: 'サーバーは開発中です。下の矢印をクリックして次へ進んでください',
-        antibotTitle: 'ボット検証 galpAntiBot 3.0',
+        antibotTitle: 'ボット検証 galpAntiBot 4.0',
         antibotWait: 'サーバーの応答を待機中...',
-        extraCheckTitle: '追加検証 galpAntiBot 3.0',
+        extraCheckTitle: '追加検証 galpAntiBot 4.0',
         dialSec: '5.0 秒',
         hold5s: '5秒間長押し',
         holdErr: '5つの目盛りがすべて埋まるまで、ボタンを5秒間押し続けてください。',
@@ -3278,13 +3302,13 @@
         unpackStage: '正在解压 galpOS 文件',
         verifyStage: '正在校验 galpOS 文件',
         bootStage: '正在启动 galpOS 0.8.6',
-        connectorTitle: '正在检查与 galpConnectorSystem 1.0 服务器的连接',
+        connectorTitle: '正在检查与 galpConnectorSystem 1.5 服务器的连接',
         statusNoReply: '状态：服务器未响应',
         statusReply: '状态：服务器已响应',
         connectorInfo: '服务器正在开发中，请点击下方箭头继续',
-        antibotTitle: 'galpAntiBot 3.0 人机验证',
+        antibotTitle: 'galpAntiBot 4.0 人机验证',
         antibotWait: '正在等待服务器响应...',
-        extraCheckTitle: 'galpAntiBot 3.0 额外验证',
+        extraCheckTitle: 'galpAntiBot 4.0 额外验证',
         dialSec: '5.0 秒',
         hold5s: '按住 5 秒',
         holdErr: '请持续按住按钮 5 秒，直到 5 个刻度全部填满。',
@@ -3376,13 +3400,13 @@
         unpackStage: 'Desempaquetando archivos de galpOS',
         verifyStage: 'Verificando archivos de galpOS',
         bootStage: 'Iniciando galpOS 0.8.6',
-        connectorTitle: 'Comprobando conexión con el servidor galpConnectorSystem 1.0',
+        connectorTitle: 'Comprobando conexión con el servidor galpConnectorSystem 1.5',
         statusNoReply: 'Estado: el servidor no respondió',
         statusReply: 'Estado: el servidor respondió',
         connectorInfo: 'El servidor está en desarrollo, haz clic en la flecha de abajo para continuar',
-        antibotTitle: 'Verificación anti-bot galpAntiBot 3.0',
+        antibotTitle: 'Verificación anti-bot galpAntiBot 4.0',
         antibotWait: 'Esperando respuesta del servidor...',
-        extraCheckTitle: 'Verificación adicional galpAntiBot 3.0',
+        extraCheckTitle: 'Verificación adicional galpAntiBot 4.0',
         dialSec: '5.0 s',
         hold5s: 'Mantén 5 seg',
         holdErr: 'Mantén pulsado el botón durante 5 segundos sin soltar hasta completar los 5 segmentos.',
@@ -3474,13 +3498,13 @@
         unpackStage: 'Extraindo arquivos do galpOS',
         verifyStage: 'Verificando arquivos do galpOS',
         bootStage: 'Iniciando galpOS 0.8.6',
-        connectorTitle: 'Verificando conexão com o servidor galpConnectorSystem 1.0',
+        connectorTitle: 'Verificando conexão com o servidor galpConnectorSystem 1.5',
         statusNoReply: 'Status: o servidor não respondeu',
         statusReply: 'Status: o servidor respondeu',
         connectorInfo: 'O servidor está em desenvolvimento, clique na seta abaixo para continuar',
-        antibotTitle: 'Verificação anti-bot galpAntiBot 3.0',
+        antibotTitle: 'Verificação anti-bot galpAntiBot 4.0',
         antibotWait: 'Aguardando resposta do servidor...',
-        extraCheckTitle: 'Verificação adicional galpAntiBot 3.0',
+        extraCheckTitle: 'Verificação adicional galpAntiBot 4.0',
         dialSec: '5.0 s',
         hold5s: 'Segure por 5 seg',
         holdErr: 'Mantenha o botão pressionado por 5 segundos sem soltar até preencher todos os 5 segmentos.',
@@ -3572,13 +3596,13 @@
         unpackStage: 'galpOS 파일 압축 해제 중',
         verifyStage: 'galpOS 파일 확인 중',
         bootStage: 'galpOS 0.8.6 시작 중',
-        connectorTitle: 'galpConnectorSystem 1.0 서버 연결 확인 중',
+        connectorTitle: 'galpConnectorSystem 1.5 서버 연결 확인 중',
         statusNoReply: '상태: 서버가 응답하지 않음',
         statusReply: '상태: 서버 응답 완료',
         connectorInfo: '서버가 개발 중입니다. 계속하려면 아래 화살표를 클릭하세요',
-        antibotTitle: '봇 방지 확인 galpAntiBot 3.0',
+        antibotTitle: '봇 방지 확인 galpAntiBot 4.0',
         antibotWait: '서버 응답 대기 중...',
-        extraCheckTitle: '추가 확인 galpAntiBot 3.0',
+        extraCheckTitle: '추가 확인 galpAntiBot 4.0',
         dialSec: '5.0 초',
         hold5s: '5초간 길게 누르기',
         holdErr: '5개의 눈금이 모두 채워질 때까지 버튼을 5초 동안 계속 누르고 계세요.',
@@ -3670,13 +3694,13 @@
         unpackStage: 'Estrazione dei file di galpOS',
         verifyStage: 'Verifica dei file di galpOS',
         bootStage: 'Avvio di galpOS 0.8.6',
-        connectorTitle: 'Verifica connessione al server galpConnectorSystem 1.0',
+        connectorTitle: 'Verifica connessione al server galpConnectorSystem 1.5',
         statusNoReply: 'Stato: il server non ha risposto',
         statusReply: 'Stato: il server ha risposto',
         connectorInfo: 'Il server è in fase di sviluppo, clicca sulla freccia qui sotto per continuare',
-        antibotTitle: 'Controllo anti-bot galpAntiBot 3.0',
+        antibotTitle: 'Controllo anti-bot galpAntiBot 4.0',
         antibotWait: 'In attesa di risposta dal server...',
-        extraCheckTitle: 'Verifica aggiuntiva galpAntiBot 3.0',
+        extraCheckTitle: 'Verifica aggiuntiva galpAntiBot 4.0',
         dialSec: '5.0 s',
         hold5s: 'Tieni premuto 5 sec',
         holdErr: 'Tieni premuto il pulsante per 5 secondi continui fino al riempimento di tutti i 5 segmenti.',
@@ -3768,13 +3792,13 @@
         unpackStage: 'galpOS dosyaları çıkarılıyor',
         verifyStage: 'galpOS dosyaları doğrulanıyor',
         bootStage: 'galpOS 0.8.6 başlatılıyor',
-        connectorTitle: 'galpConnectorSystem 1.0 sunucu bağlantısı kontrol ediliyor',
+        connectorTitle: 'galpConnectorSystem 1.5 sunucu bağlantısı kontrol ediliyor',
         statusNoReply: 'Durum: sunucu yanıt vermedi',
         statusReply: 'Durum: sunucu yanıt verdi',
         connectorInfo: 'Sunucu geliştirme aşamasında, devam etmek için aşağıdaki oka tıklayın',
-        antibotTitle: 'Bot doğrulaması galpAntiBot 3.0',
+        antibotTitle: 'Bot doğrulaması galpAntiBot 4.0',
         antibotWait: 'Sunucu yanıtı bekleniyor...',
-        extraCheckTitle: 'Ek doğrulama galpAntiBot 3.0',
+        extraCheckTitle: 'Ek doğrulama galpAntiBot 4.0',
         dialSec: '5.0 sn',
         hold5s: '5 sn basılı tut',
         holdErr: '5 bölmenin tamamı dolana kadar düğmeyi kesintisiz 5 saniye basılı tutun.',
@@ -3864,7 +3888,6 @@
     let snowInitialized = false;
     let gasmaskAirInitialized = false;
     let currentLang = 'uk';
-    let lastProgressStageKey = null;
 
     function t(key) {
       const dict = I18N[currentLang] || I18N.uk;
@@ -4020,11 +4043,6 @@
       document.querySelectorAll('.lang-check').forEach((el) => {
         el.textContent = el.dataset.langCheck === currentLang ? '✓' : '';
       });
-
-      if (lastProgressStageKey) {
-        const titleEl = document.getElementById('progress-title');
-        if (titleEl) titleEl.innerHTML = formatStageTitle(t(lastProgressStageKey));
-      }
 
       applyAllFilters();
 
@@ -4225,9 +4243,7 @@
       ? ''
       : 'https://galp-app-1.vercel.app';
     const DATACENTER_STATUS_URL = '';
-    const CONNECTOR_FALLBACK_CODE = 'GALP-CONN-10-FB';
-    const skipBtnWrap = document.getElementById('skip-btn-wrap');
-    const skipOsBtn = document.getElementById('btn-skip-galpos');
+    const CONNECTOR_FALLBACK_CODE = 'GALP-CONN-15-FB';
     const cmdMonitorBtn = document.getElementById('btn-cmd-monitor');
     const cmdMonitorPanel = document.getElementById('cmd-monitor-panel');
     const cmdCloseBtn = document.getElementById('btn-close-monitor');
@@ -4236,8 +4252,6 @@
     const modePart1Btn = document.getElementById('btn-mode-part-1');
     const modePart2Btn = document.getElementById('btn-mode-part-2');
 
-    let skipGalpOsRequested = false;
-    let activeSkipResolver = null;
     let serverChallengeId = null;
     let serverToken = null;
     let accessBlocked = false;
@@ -4250,8 +4264,8 @@
       selectedForceMode = mode;
       modePart1Btn.classList.toggle('active', mode === 'allow');
       modePart2Btn.classList.toggle('active', mode === '0.5');
-      if (mode === '0.5') pushCommand('galpAntiBot 3.0 --mode=0.5 (2-га частина)', 'warn');
-      else pushCommand('galpAntiBot 3.0 --mode=1.0 (1-ша частина)', 'done');
+      if (mode === '0.5') pushCommand('galpAntiBot 4.0 --mode=0.5 (2-га частина)', 'warn');
+      else pushCommand('galpAntiBot 4.0 --mode=1.0 (1-ша частина)', 'done');
     }
 
     modePart1Btn.addEventListener('click', () => applyForceMode('allow'));
@@ -4295,21 +4309,6 @@
       cmdMonitorBtn.setAttribute('aria-expanded', 'false');
     });
 
-    function setSkipButtonVisible(visible) {
-      if (skipBtnWrap) skipBtnWrap.classList.toggle('visible', visible);
-    }
-
-    skipOsBtn.addEventListener('click', () => {
-      skipGalpOsRequested = true;
-      setSkipButtonVisible(false);
-      pushCommand('skip_galpos_beta --force -> пропущено цикл galpOS 0.8.6', 'warn');
-      if (typeof activeSkipResolver === 'function') {
-        const fn = activeSkipResolver;
-        activeSkipResolver = null;
-        fn();
-      }
-    });
-
     function showScreen(id) {
       document.querySelectorAll('.boot-screen, #screen-main').forEach((el) => el.classList.remove('active'));
       document.getElementById(id).classList.add('active');
@@ -4318,85 +4317,11 @@
       if (isMain) {
         cmdMonitorPanel.classList.remove('open');
         cmdMonitorBtn.setAttribute('aria-expanded', 'false');
-        setSkipButtonVisible(false);
         setAntiBotModeBarVisible(false);
       }
     }
 
     function wait(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
-
-    function formatStageTitle(title) {
-      return title.replace(/galpOS/g, '<span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span>');
-    }
-
-    function runProgress(stageKey, speedMode, cmdLabel) {
-      return new Promise((resolve) => {
-        if (skipGalpOsRequested) { resolve(); return; }
-        lastProgressStageKey = stageKey;
-        const titleEl = document.getElementById('progress-title');
-        const barEl = document.getElementById('progress-bar');
-        const percentEl = document.getElementById('progress-percent');
-        titleEl.innerHTML = formatStageTitle(t(stageKey));
-        let current = 0;
-        barEl.style.width = '0%';
-        percentEl.textContent = '0%';
-        showScreen('screen-progress');
-        pushCommand(`${cmdLabel} [0%]`, 'active');
-
-        let finished = false, stepTimer = null, pauseTimer = null;
-        const finishStage = () => {
-          if (finished) return;
-          finished = true;
-          clearTimeout(stepTimer);
-          clearTimeout(pauseTimer);
-          if (activeSkipResolver === finishStage) activeSkipResolver = null;
-          updateLastCommand(`${cmdLabel} [100% — завершено]`, 'done');
-          resolve();
-        };
-        activeSkipResolver = finishStage;
-        const pauseAt99 = speedMode === 'install-slow' || speedMode === 'verify-slow';
-
-        function nextStep() {
-          if (finished || skipGalpOsRequested) { finishStage(); return; }
-          if (speedMode === 'very-fast') {
-            current = Math.min(100, current + Math.floor(Math.random() * 16) + 10);
-            barEl.style.width = current + '%';
-            percentEl.textContent = current + '%';
-            updateLastCommand(`${cmdLabel} [${current}%]`, 'active');
-            if (current < 100) stepTimer = setTimeout(nextStep, 35);
-            else pauseTimer = setTimeout(finishStage, 300);
-          } else if (pauseAt99) {
-            if (current < 99) {
-              current = Math.min(99, current + (Math.random() > 0.75 ? 2 : 1));
-              barEl.style.width = current + '%';
-              percentEl.textContent = current + '%';
-              updateLastCommand(`${cmdLabel} [${current}%]`, 'active');
-              stepTimer = setTimeout(nextStep, Math.floor(Math.random() * 220) + 180);
-            } else {
-              barEl.style.width = '99%';
-              percentEl.textContent = '99%';
-              updateLastCommand(`${cmdLabel} [99% — очікування 4s]`, 'active');
-              pauseTimer = setTimeout(() => {
-                if (finished || skipGalpOsRequested) { finishStage(); return; }
-                current = 100;
-                barEl.style.width = '100%';
-                percentEl.textContent = '100%';
-                updateLastCommand(`${cmdLabel} [100%]`, 'active');
-                pauseTimer = setTimeout(finishStage, 450);
-              }, 4000);
-            }
-          } else {
-            current = Math.min(100, current + Math.floor(Math.random() * 4) + 2);
-            barEl.style.width = current + '%';
-            percentEl.textContent = current + '%';
-            updateLastCommand(`${cmdLabel} [${current}%]`, 'active');
-            if (current < 100) stepTimer = setTimeout(nextStep, Math.floor(Math.random() * 75) + 65);
-            else pauseTimer = setTimeout(finishStage, 350);
-          }
-        }
-        stepTimer = setTimeout(nextStep, 200);
-      });
-    }
 
     async function pingUrl(url, timeoutMs = 2000) {
       if (!url || typeof url !== 'string' || !url.trim()) return false;
@@ -4419,20 +4344,36 @@
 
     function runConnectorCheck() {
       return new Promise(async (resolve) => {
-        showScreen('screen-connector');
+        const antibotCard = document.getElementById('antibot-card');
+        const connectorCard = document.getElementById('connector-card');
         const probeEl = document.getElementById('connector-probe-status');
-        probeEl.textContent = t('statusNoReply');
-        pushCommand('galpConnectorSystem 1.0 --ping-datacenter', 'active');
-        const result = await probeDataCenterWithFallback();
-        if (result.responded) {
-          probeEl.textContent = t('statusReply');
-          updateLastCommand('galpConnectorSystem 1.0 -> сервер відповів', 'done');
-        } else {
-          probeEl.textContent = t('statusNoReply');
-          updateLastCommand(`galpConnectorSystem 1.0 -> сервер не відповів (${result.fallbackCode || CONNECTOR_FALLBACK_CODE})`, 'done');
-        }
         const nextBtn = document.getElementById('btn-connector-next');
-        nextBtn.onclick = () => { nextBtn.onclick = null; resolve(); };
+
+        antibotCard.classList.add('is-dimmed');
+        connectorCard.classList.remove('is-dimmed');
+        nextBtn.disabled = true;
+        probeEl.dataset.i18n = 'antibotWait';
+        probeEl.textContent = t('antibotWait');
+
+        pushCommand('galpConnectorSystem 1.5 --ping-datacenter', 'active');
+        const [result] = await Promise.all([probeDataCenterWithFallback(), wait(4000)]);
+
+        if (result.responded) {
+          probeEl.dataset.i18n = 'statusReply';
+          probeEl.textContent = t('statusReply');
+          updateLastCommand('galpConnectorSystem 1.5 -> сервер відповів', 'done');
+        } else {
+          probeEl.dataset.i18n = 'statusNoReply';
+          probeEl.textContent = t('statusNoReply');
+          updateLastCommand(`galpConnectorSystem 1.5 -> сервер не відповів (${result.fallbackCode || CONNECTOR_FALLBACK_CODE})`, 'done');
+        }
+
+        nextBtn.disabled = false;
+        nextBtn.onclick = () => {
+          nextBtn.onclick = null;
+          nextBtn.disabled = true;
+          resolve();
+        };
       });
     }
 
@@ -4499,7 +4440,7 @@
       } catch { return { ok: false }; }
     }
 
-    function runAntiBot3() {
+    function runAntiBot4() {
       return new Promise(async (resolve) => {
         showScreen('screen-human');
         setAntiBotModeBarVisible(true);
@@ -4507,6 +4448,11 @@
         serverToken = null;
         accessBlocked = false;
 
+        const antibotCard = document.getElementById('antibot-card');
+        const part1Wrap = document.getElementById('antibot-part1-wrap');
+        const connectorCard = document.getElementById('connector-card');
+        const probeEl = document.getElementById('connector-probe-status');
+        const nextBtn = document.getElementById('btn-connector-next');
         const squareBtn = document.getElementById('btn-square-check');
         const waitRow = document.getElementById('antibot-wait-row');
         const extraBox = document.getElementById('extra-check-box');
@@ -4516,11 +4462,18 @@
         const dialSegments = Array.from(document.querySelectorAll('.dial-seg'));
         const errorMsg = document.getElementById('antibot-error-msg');
 
+        antibotCard.classList.remove('is-dimmed');
+        part1Wrap.classList.remove('is-dimmed');
+        connectorCard.classList.add('is-dimmed');
+        probeEl.dataset.i18n = 'antibotWait';
+        probeEl.textContent = t('antibotWait');
+        nextBtn.disabled = true;
+
         squareBtn.classList.remove('checked');
         squareBtn.textContent = '';
         squareBtn.disabled = true;
         waitRow.classList.remove('active');
-        extraBox.classList.remove('active');
+        extraBox.classList.remove('active', 'is-dimmed');
         errorMsg.classList.remove('active');
         errorMsg.textContent = '';
 
@@ -4544,19 +4497,19 @@
         resetDial();
 
         async function initChallenge() {
-          pushCommand('galpAntiBot 3.0 --challenge', 'active');
+          pushCommand('galpAntiBot 4.0 --challenge', 'active');
           const res = await fetchServerChallenge();
           if (!res.ok) {
             serverChallengeId = null;
             squareBtn.disabled = false;
             errorMsg.textContent = res.reason;
             errorMsg.classList.add('active');
-            updateLastCommand(`galpAntiBot 3.0 -> ${res.reason}`, 'warn');
+            updateLastCommand(`galpAntiBot 4.0 -> ${res.reason}`, 'warn');
             return false;
           }
           serverChallengeId = res.challengeId;
           squareBtn.disabled = false;
-          updateLastCommand('galpAntiBot 3.0 --ready', 'done');
+          updateLastCommand('galpAntiBot 4.0 --ready', 'done');
           return true;
         }
 
@@ -4566,17 +4519,20 @@
           if (!pendingHoldChallengeId || holdSubmitting) return;
           holdSubmitting = true;
           holdBtn.disabled = true;
-          extraBox.classList.remove('active');
+          extraBox.classList.add('is-dimmed');
           errorMsg.classList.remove('active');
           errorMsg.textContent = '';
           waitRow.classList.add('active');
-          pushCommand('galpAntiBot 3.0 --verify-hold-5s', 'active');
+          pushCommand('galpAntiBot 4.0 --verify-hold-5s', 'active');
 
-          const result = await verifyWithServer({
-            challengeId: pendingHoldChallengeId,
-            holdCompleted: true,
-            holdDurationMs: Math.round(durationMs),
-          });
+          const [result] = await Promise.all([
+            verifyWithServer({
+              challengeId: pendingHoldChallengeId,
+              holdCompleted: true,
+              holdDurationMs: Math.round(durationMs),
+            }),
+            wait(4000),
+          ]);
 
           waitRow.classList.remove('active');
           holdSubmitting = false;
@@ -4584,25 +4540,28 @@
 
           if (!result.ok) {
             resetDial();
+            extraBox.classList.remove('is-dimmed');
             extraBox.classList.add('active');
             errorMsg.textContent = result.reason;
             errorMsg.classList.add('active');
-            updateLastCommand(`galpAntiBot 3.0 -> ${result.reason}`, 'warn');
+            updateLastCommand(`galpAntiBot 4.0 -> ${result.reason}`, 'warn');
             return;
           }
           if (result.status === 'blocked') {
             accessBlocked = true;
             setAntiBotModeBarVisible(false);
+            extraBox.classList.remove('is-dimmed');
+            part1Wrap.classList.remove('is-dimmed');
             squareBtn.classList.remove('checked');
             squareBtn.textContent = '';
             errorMsg.textContent = result.reason || 'Помилка перевірки: доступ заблоковано.';
             errorMsg.classList.add('active');
-            updateLastCommand('galpAntiBot 3.0 -> BLOCKED', 'warn');
+            updateLastCommand('galpAntiBot 4.0 -> BLOCKED', 'warn');
             return;
           }
           serverToken = result.token || null;
           setAntiBotModeBarVisible(false);
-          updateLastCommand(`galpAntiBot 3.0 -> CONFIRMED (score ${result.score})`, 'done');
+          updateLastCommand(`galpAntiBot 4.0 -> CONFIRMED (score ${result.score})`, 'done');
           resolve();
         }
 
@@ -4654,17 +4613,20 @@
           errorMsg.classList.remove('active');
           errorMsg.textContent = '';
           waitRow.classList.add('active');
-          pushCommand('galpAntiBot 3.0 --check-score', 'active');
+          pushCommand('galpAntiBot 4.0 --check-score', 'active');
 
           checkTrapFields();
-          const result = await verifyWithServer({
-            challengeId: serverChallengeId,
-            trapName: trapNameInput.value,
-            trapCode: trapCodeInput.value,
-            trapExtra: trapExtraInput.value,
-            trapTriggered,
-            forceMode: selectedForceMode,
-          });
+          const [result] = await Promise.all([
+            verifyWithServer({
+              challengeId: serverChallengeId,
+              trapName: trapNameInput.value,
+              trapCode: trapCodeInput.value,
+              trapExtra: trapExtraInput.value,
+              trapTriggered,
+              forceMode: selectedForceMode,
+            }),
+            wait(4000),
+          ]);
 
           waitRow.classList.remove('active');
           serverChallengeId = null;
@@ -4675,7 +4637,7 @@
             squareBtn.disabled = false;
             errorMsg.textContent = result.reason;
             errorMsg.classList.add('active');
-            updateLastCommand(`galpAntiBot 3.0 -> ${result.reason}`, 'warn');
+            updateLastCommand(`galpAntiBot 4.0 -> ${result.reason}`, 'warn');
             return;
           }
           if (result.status === 'blocked') {
@@ -4685,19 +4647,21 @@
             squareBtn.textContent = '';
             errorMsg.textContent = result.reason || 'Помилка перевірки: доступ заблоковано.';
             errorMsg.classList.add('active');
-            updateLastCommand(`galpAntiBot 3.0 -> BLOCKED (score ${result.score})`, 'warn');
+            updateLastCommand(`galpAntiBot 4.0 -> BLOCKED (score ${result.score})`, 'warn');
             return;
           }
           if (result.status === 'extra_check') {
             pendingHoldChallengeId = result.nextChallengeId;
             resetDial();
+            part1Wrap.classList.add('is-dimmed');
+            extraBox.classList.remove('is-dimmed');
             extraBox.classList.add('active');
-            updateLastCommand('galpAntiBot 3.0 -> EXTRA_CHECK (5 поділок / 5 сек)', 'warn');
+            updateLastCommand('galpAntiBot 4.0 -> EXTRA_CHECK (5 поділок / 5 сек)', 'warn');
             return;
           }
           serverToken = result.token || null;
           setAntiBotModeBarVisible(false);
-          updateLastCommand(`galpAntiBot 3.0 -> CONFIRMED (score ${result.score})`, 'done');
+          updateLastCommand(`galpAntiBot 4.0 -> CONFIRMED (score ${result.score})`, 'done');
           resolve();
         };
       });
@@ -4763,23 +4727,10 @@
       await wait(2800);
       updateLastCommand('boot_splash --studio="ГАЛП STUDIO" [завершено]', 'done');
 
-      skipGalpOsRequested = false;
-      setSkipButtonVisible(true);
-
-      await runProgress('installStage', 'install-slow', 'galpos_install --version=0.8.6');
-      await runProgress('unpackStage', 'very-fast', 'galpos_unpack --archive=base.pkg');
-      await runProgress('verifyStage', 'verify-slow', 'galpos_verify --integrity-check');
-      await runProgress('bootStage', 'medium', 'galpos_boot --service=kernel-0.8.6');
-
-      lastProgressStageKey = null;
-      setSkipButtonVisible(false);
-      skipGalpOsRequested = false;
-      activeSkipResolver = null;
+      await runAntiBot4();
+      if (accessBlocked) return;
 
       await runConnectorCheck();
-      await runAntiBot3();
-
-      if (accessBlocked) return;
 
       showScreen('screen-galp-app');
       pushCommand('app_launch --target=GALP --version=0.6.6 (5000ms)', 'active');
@@ -4800,4 +4751,4 @@
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
-</html> 
+</html>
