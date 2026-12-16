@@ -6,6 +6,11 @@
   <meta name="theme-color" content="#090d16" />
   <meta name="google" content="notranslate" />
   <title>GALP v0.6.6 — galpOS 0.8.6</title>
+  <meta name="description" content="Глобальний Архів Лімінальних Просторів (GALP) на базі galpOS 0.8.6." />
+  <meta property="og:title" content="GALP v0.6.6 — galpOS 0.8.6" />
+  <meta property="og:description" content="Глобальний Архів Лімінальних Просторів (GALP) на базі galpOS 0.8.6." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <style>
@@ -605,6 +610,7 @@
     .top-lang-bar {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 5px;
       padding: 4px 8px;
       border-radius: 12px;
@@ -627,6 +633,16 @@
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .lang-flag {
+      width: 18px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      display: inline-block;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.38);
     }
 
     .lang-btn:hover {
@@ -1447,20 +1463,6 @@
     .home-theme-title { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
     .home-theme-btns { display: flex; flex-direction: column; gap: 8px; }
 
-    .home-lang-selector {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px solid var(--border-main);
-    }
-
-    .home-lang-btns {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
     .home-blocks-stack { margin-top: 22px; display: flex; flex-direction: column; gap: 18px; width: 100%; }
 
     .home-info-block {
@@ -1634,6 +1636,7 @@
     .article-view-body h3 { font-size: 1.25rem; font-weight: 700; color: var(--text-strong); margin: 18px 0 10px; }
 
     .article-view-body ul {
+      list-style: disc;
       padding-left: 22px;
       margin-bottom: 16px;
       display: flex;
@@ -1722,6 +1725,43 @@
         <circle cx="12" cy="15.3" r="2.4" fill="#14532d" stroke="#86efac" stroke-width="1.4"/>
         <circle cx="12" cy="15.3" r="0.95" fill="#dcfce7"/>
       </g>
+      <g id="flag-uk">
+        <rect width="24" height="8" y="0" fill="#0057B7"/>
+        <rect width="24" height="8" y="8" fill="#FFD700"/>
+      </g>
+      <g id="flag-en">
+        <rect width="24" height="16" fill="#012169"/>
+        <path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" stroke-width="3.2"/>
+        <path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.6"/>
+        <path d="M12,0 V16 M0,8 H24" stroke="#FFFFFF" stroke-width="5"/>
+        <path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="3"/>
+      </g>
+      <g id="flag-de">
+        <rect width="24" height="5.34" y="0" fill="#000000"/>
+        <rect width="24" height="5.34" y="5.33" fill="#DD0000"/>
+        <rect width="24" height="5.34" y="10.66" fill="#FFCE00"/>
+      </g>
+      <g id="flag-fr">
+        <rect width="8" height="16" x="0" fill="#0055A4"/>
+        <rect width="8" height="16" x="8" fill="#FFFFFF"/>
+        <rect width="8" height="16" x="16" fill="#EF4135"/>
+      </g>
+      <g id="flag-pl">
+        <rect width="24" height="8" y="0" fill="#FFFFFF"/>
+        <rect width="24" height="8" y="8" fill="#DC143C"/>
+      </g>
+      <g id="flag-ja">
+        <rect width="24" height="16" fill="#FFFFFF"/>
+        <circle cx="12" cy="8" r="4.6" fill="#BC002D"/>
+      </g>
+      <g id="flag-zh">
+        <rect width="24" height="16" fill="#DE2910"/>
+        <polygon points="5,2 5.7,4.1 7.9,4.1 6.1,5.4 6.8,7.5 5,6.2 3.2,7.5 3.9,5.4 2.1,4.1 4.3,4.1" fill="#FFDE00"/>
+        <circle cx="9.8" cy="2.3" r="0.8" fill="#FFDE00"/>
+        <circle cx="11.2" cy="4.0" r="0.8" fill="#FFDE00"/>
+        <circle cx="11.2" cy="6.1" r="0.8" fill="#FFDE00"/>
+        <circle cx="9.8" cy="7.8" r="0.8" fill="#FFDE00"/>
+      </g>
     </defs>
   </svg>
 
@@ -1777,20 +1817,39 @@
 
     <div class="top-lang-bar" aria-label="Мова інтерфейсу">
       <button type="button" class="lang-btn active" data-lang="uk">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-uk"></use></svg>
         <span>UA</span>
         <span class="lang-check" data-lang-check="uk">✓</span>
       </button>
       <button type="button" class="lang-btn" data-lang="en">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-en"></use></svg>
         <span>EN</span>
         <span class="lang-check" data-lang-check="en"></span>
       </button>
       <button type="button" class="lang-btn" data-lang="de">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-de"></use></svg>
         <span>DE</span>
         <span class="lang-check" data-lang-check="de"></span>
       </button>
       <button type="button" class="lang-btn" data-lang="fr">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-fr"></use></svg>
         <span>FR</span>
         <span class="lang-check" data-lang-check="fr"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="pl">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-pl"></use></svg>
+        <span>PL</span>
+        <span class="lang-check" data-lang-check="pl"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="ja">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-ja"></use></svg>
+        <span>JA</span>
+        <span class="lang-check" data-lang-check="ja"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="zh">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-zh"></use></svg>
+        <span>ZH</span>
+        <span class="lang-check" data-lang-check="zh"></span>
       </button>
     </div>
   </div>
@@ -2053,20 +2112,39 @@
       <div class="top-right">
         <div class="top-lang-bar" aria-label="Мова інтерфейсу">
           <button type="button" class="lang-btn active" data-lang="uk">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-uk"></use></svg>
             <span>UA</span>
             <span class="lang-check" data-lang-check="uk">✓</span>
           </button>
           <button type="button" class="lang-btn" data-lang="en">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-en"></use></svg>
             <span>EN</span>
             <span class="lang-check" data-lang-check="en"></span>
           </button>
           <button type="button" class="lang-btn" data-lang="de">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-de"></use></svg>
             <span>DE</span>
             <span class="lang-check" data-lang-check="de"></span>
           </button>
           <button type="button" class="lang-btn" data-lang="fr">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-fr"></use></svg>
             <span>FR</span>
             <span class="lang-check" data-lang-check="fr"></span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="pl">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-pl"></use></svg>
+            <span>PL</span>
+            <span class="lang-check" data-lang-check="pl"></span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="ja">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-ja"></use></svg>
+            <span>JA</span>
+            <span class="lang-check" data-lang-check="ja"></span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="zh">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-zh"></use></svg>
+            <span>ZH</span>
+            <span class="lang-check" data-lang-check="zh"></span>
           </button>
         </div>
 
@@ -2149,28 +2227,6 @@
                   <span class="theme-new-badge">NEW</span>
                   <span class="theme-check" data-theme-check="gasmask"></span>
                 </button>
-              </div>
-
-              <div class="home-lang-selector" aria-label="Мова">
-                <div class="home-theme-title" data-i18n="langLabel">Мова / Language:</div>
-                <div class="home-lang-btns">
-                  <button type="button" class="lang-btn active" data-lang="uk">
-                    <span>UA</span>
-                    <span class="lang-check" data-lang-check="uk">✓</span>
-                  </button>
-                  <button type="button" class="lang-btn" data-lang="en">
-                    <span>EN</span>
-                    <span class="lang-check" data-lang-check="en"></span>
-                  </button>
-                  <button type="button" class="lang-btn" data-lang="de">
-                    <span>DE</span>
-                    <span class="lang-check" data-lang-check="de"></span>
-                  </button>
-                  <button type="button" class="lang-btn" data-lang="fr">
-                    <span>FR</span>
-                    <span class="lang-check" data-lang-check="fr"></span>
-                  </button>
-                </div>
               </div>
             </div>
           </div>
@@ -2874,6 +2930,300 @@
         privacyDesc: 'Section en préparation • GALP / galpOS',
         privacyBody: '<p>Statut : <span class="c-yellow">EN DÉVELOPPEMENT</span></p><p>La politique de confidentialité complète pour <strong>GALP</strong> et <strong>galpOS</strong> est en cours de rédaction.</p>',
       },
+      pl: {
+        htmlLang: 'pl',
+        cmdMonitor: 'Monitor poleceń',
+        skipBeta: 'Pomiń instalację galpOS (tylko Beta)',
+        themeLabel: 'Motyw kolorystyczny:',
+        themeDark: 'Czarny',
+        themeLight: 'Biały',
+        themeYellow: 'Żółty',
+        themeNewYear: 'Noworoczny',
+        themeGasmask: 'Przeciwgazowy',
+        langLabel: 'Język / Мова:',
+        part1: 'Część 1',
+        part2: 'Część 2 (0.5)',
+        cmdWaiting: 'Oczekiwanie na uruchomienie poleceń...',
+        installStage: 'Instalacja galpOS 0.8.6',
+        unpackStage: 'Rozpakowywanie plików galpOS',
+        verifyStage: 'Weryfikacja plików galpOS',
+        bootStage: 'Uruchamianie galpOS 0.8.6',
+        connectorTitle: 'Sprawdzanie połączenia z serwerem galpConnectorSystem 1.0',
+        statusNoReply: 'Status: serwer nie odpowiedział',
+        statusReply: 'Status: serwer odpowiedział',
+        connectorInfo: 'Serwer jest w trakcie tworzenia, kliknij strzałkę poniżej, aby przejść dalej',
+        antibotTitle: 'Weryfikacja antybotowa galpAntiBot 3.0',
+        antibotWait: 'Oczekiwanie na odpowiedź serwera...',
+        extraCheckTitle: 'Dodatkowa weryfikacja galpAntiBot 3.0',
+        dialSec: '5.0 s',
+        hold5s: 'Przytrzymaj 5 sek.',
+        holdErr: 'Przytrzymaj przycisk nieprzerwanie przez 5 sekund, aby zapełnić wszystkie 5 pól.',
+        launchingApp: 'Uruchamianie aplikacji GALP',
+        betaWord: 'Beta',
+        betaRunningTail: 'jest uruchomiona. To nie jest pełna ani stabilna wersja aplikacji — mogą wystąpić błędy.',
+        navTitle: 'Nawigacja GALP',
+        levelFilters: 'Filtry poziomów',
+        all: 'Wszystkie',
+        yes: 'Tak',
+        no: 'Nie',
+        dangerMulti: 'Klasa zagrożenia (można kilka):',
+        almondLabel: 'Woda migdałowa:',
+        suppliesLabel: 'Zapasy:',
+        filtersOff: 'Filtry wyłączone — pokazano wszystkie poziomy.',
+        reset: 'Resetuj',
+        resetFiltersBtn: '✕ Resetuj filtry',
+        filterEmpty: 'Nie znaleziono poziomów spełniających wybrane kryteria. Zmień lub zresetuj filtry.',
+        homePage: 'Strona główna',
+        pillArchive: 'ARCHIWUM 2026',
+        pillReal: 'PRAWDZIWE PRZESTRZENIE',
+        heroTitle: 'Globalne Archiwum Przestrzeni Liminalnych',
+        pillQuickJump: 'SZYBKIE PRZEJŚCIE',
+        jumpPrefix: 'Aby przejść do głównej części informacji kliknij',
+        jumpHere: 'TUTAJ',
+        pillCores: 'BACKROOMS • DREAMCORE • WEIRDCORE • TRAUMACORE',
+        welcomeHeading: 'Witamy w Archiwum!',
+        welcomeCopy1: 'Witamy! Jesteśmy pierwszą aplikacją i stroną opowiadającą o Backrooms, Dreamcore, Weirdcore i Traumacore.',
+        welcomeInfo: 'Opisujemy przestrzenie liminalne jako prawdziwe, fizyczne miejsca — nie używamy tego jako marketingu ani wprowadzania w błąd',
+        welcomeCopyright: 'Niektóre informacje lub obrazy są chronione prawem autorskim (©) i nie można ich kopiować bez podania linku do naszej strony (',
+        pillOwnOs: 'WŁASNY SYSTEM',
+        pillDev: 'AKTYWNY ROZWÓJ',
+        osHeading: 'Nasze oprogramowanie',
+        osCopyPrefix: 'Teraz mamy własny system operacyjny dla naszej aplikacji:',
+        osCopySuffix: 'Znajduje się on w aktywnym rozwoju i fazie ulepszeń.',
+        articlesHeading: 'Sekcje i artykuły archiwum',
+        backHome: '← Na stronę główną',
+        footerCopyright: '© 2026 GALP (Globalne Archiwum Przestrzeni Liminalnych) Wszelkie prawa zastrzeżone.',
+        eggPopover: 'Zalecamy uruchamianie easter egga z jajkiem w motywie Czarnym, Noworocznym lub Przeciwgazowym',
+        eggErrSub: 'Tymczasowy błąd serwera podczas ładowania modułu easter egga.',
+        lvl01Title: 'Poziom 0.1',
+        lvl01Tag: 'Klasa zagrożenia: 4',
+        lvl01Desc: 'Klasa zagrożenia: 4 • Woda migdałowa: Tak',
+        lvl01Body: '<p>Poziom <span class="c-yellow">0.1</span> to niebezpieczny podpoziom między Poziomem 0 a 1. Cała przestrzeń ma żółto-pomarańczowy odcień, podarte tapety i brudny dywan. Im dalej idziesz, tym bardziej zniszczony wydaje się poziom.</p><p>Co 4 godziny gasną wszystkie światła i w ciemności pojawiają się byty. Aby opuścić poziom, znajdź szklane drzwi prowadzące na Poziom <span class="c-yellow">1.1</span>.</p><p>Klasa zagrożenia: <span class="c-red">4</span><br />Woda migdałowa: <span class="c-green">Tak</span></p><h3>Wyjścia:</h3><ul><li>Aby dostać się na Poziom <span class="c-yellow">1</span>, szukaj „niewłaściwych” ścian lub podłogi.</li><li>Aby wrócić na Poziom <span class="c-yellow">0</span>, idź tam, gdzie lampy i ściany stają się żółte.</li><li>Rzadko można trafić do <span class="c-yellow">Hubu</span> przez szarą tapetę lub podwójne metalowe drzwi.</li><li>Nie wchodź w drzwi z napisem EXIT — to pułapka prowadząca na Poziom <span class="c-red">Koniec</span>.</li><li>Aby trafić na Poziom <span class="c-yellow">2</span>, znajdź mokry dywan z kapiącą gorącą wodą i kieruj się za dźwiękiem pary.</li></ul>',
+        lvl37Title: 'Poziom 37',
+        lvl37Tag: 'Klasa zagrożenia: 1',
+        lvl37Desc: 'Klasa zagrożenia: 1 • Woda migdałowa: Tak (bardzo rzadko) • Zapasy: Tak (bardzo rzadko)',
+        lvl37Body: '<p>Poziom 37 to ogromny kompleks połączonych pomieszczeń, korytarzy i hal wypełnionych ciepłą wodą oraz białymi płytkami ceramicznymi. Picie tej wody jest bardzo niewskazane ze względu na wysoką zawartość chloru oraz możliwy Płynny Ból. Bytów prawie nie ma (czasem bezpieczne Hydrolity i pomocni Przewodnicy).</p><p>Klasa zagrożenia: <span class="c-green">1</span><br />Woda migdałowa: <span class="c-green">Tak</span> <span class="c-red">(bardzo rzadko)</span><br />Inne zapasy: <span class="c-green">Tak</span> <span class="c-red">(bardzo rzadko)</span></p><h3>Wyjścia:</h3><ul><li>Zanurkowanie w najciemniejsze miejsce na dnie głębokiego basenu może przenieść na Poziom <span class="c-yellow">7</span> (znacznie niebezpieczniejszy!).</li><li>Zwykłe metalowe drzwi prowadzą czasem na Poziom <span class="c-yellow">34</span> lub z powrotem na Poziom <span class="c-yellow">0</span>.</li></ul>',
+        lvlHubTitle: 'Poziom Hub',
+        lvlHubTag: 'Klasa zagrożenia: -1',
+        lvlHubDesc: 'Klasa zagrożenia: -1 • Woda migdałowa: Tak • Zapasy: Tak',
+        lvlHubBody: '<p>Hub wygląda jak nieskończony podziemny tunel lub betonowy parking z ogromną liczbą drzwi prowadzących na różne poziomy.</p><p>Zawsze panuje tu chłód. Niektóre drzwi są zamknięte, a klucze rozrzucone są po innych poziomach. Często stacjonują tu grupy badaczy, a wszelka agresja jest karana przez sam poziom.</p><p>Klasa zagrożenia: <span class="c-green">-1</span><br />Woda migdałowa: <span class="c-green">Tak</span><br />Inne zapasy: <span class="c-green">Tak</span></p><p>Moim zdaniem to najważniejszy i najbezpieczniejszy poziom.</p><p>Wędrowcy spotykają się tu, by wymieniać zapasy, leki i Wodę Migdałową. Jeśli tu trafisz, zostań choć na kilka tygodni.</p>',
+        lvlEndTitle: 'Poziom 9223372036854775999',
+        lvlEndTag: 'Klasa zagrożenia: 4',
+        lvlEndDesc: 'Klasa zagrożenia: 4 • Woda migdałowa: Nie • Zapasy: Nie',
+        lvlEndBody: '<p>Poziom 9223372036854775999 to jeden z najbardziej tajemniczych poziomów Backrooms, który teoretycznie może być ostatni, choć wiadomo o nim bardzo mało.</p><p>Składa się z krętych betonowych schodów wokół centralnego betonowego filaru.</p><p>Klasa zagrożenia: <span class="c-red">4</span><br />Woda migdałowa: <span class="c-red">Nie</span><br />Inne zapasy: <span class="c-red">Nie</span></p><p>Nie ma tu bytów, lecz krąży legenda o Strażniku Granicy na ostatnim stopniu, który może odesłać do rzeczywistości albo wymazać. Zachowaj opanowanie i człowieczeństwo.</p><p>Więcej informacji nie jest jeszcze znanych...</p>',
+        lvlRunTitle: 'Poziom !',
+        lvlRunTag: 'Klasa zagrożenia: +5',
+        lvlRunDesc: 'Klasa zagrożenia: +5 • Woda migdałowa: Tak • Zapasy: Tak',
+        lvlRunBody: '<p>Jeden z najbardziej znanych i najniebezpieczniejszych poziomów Backrooms. Natychmiast po wejściu rozlega się syrena, a około 100 metrów za tobą pojawia się horda bytów w oświetlonym na czerwono korytarzu szpitalnym pełnym łóżek i noszy.</p><p>Korytarz ma około 10 kilometrów długości. Przebiegnij całość i zamknij za sobą drzwi wyjściowe na końcu (zwykle Poziom 4 lub Hub).</p><p>Klasa zagrożenia: <span class="c-red">+5</span><br />Woda migdałowa: <span class="c-green">Tak</span><br />Inne zapasy: <span class="c-green">Tak</span></p><p>Nie wolno zatrzymać się ani na sekundę.</p>',
+        lvlFunTitle: 'Poziom Zabawa',
+        lvlFunTag: 'Klasa zagrożenia: 5',
+        lvlFunDesc: 'Klasa zagrożenia: 5 • Woda migdałowa: Tak • Zapasy: Tak',
+        lvlFunBody: '<p>Na pierwszy rzut oka wygląda jak idealna sala urodzinowa z kolorowymi obrusami, tortami, słodyczami, balonami, konfetti i zapętloną, niepokojącą muzyką dziecięcą.</p><p>Nic jednak nie jest takie, jak się wydaje — Imprezowicze natychmiast ruszają w pościg za każdym przybyszem.</p><p>Klasa zagrożenia: <span class="c-red">5</span><br />Woda migdałowa: <span class="c-green">Tak</span> <span class="c-yellow">(Uwaga: woda w szklankach na stołach nie jest bezpieczna!)</span><br />Inne zapasy: <span class="c-green">Tak</span> <span class="c-yellow">(Bezpieczne zapasy tylko w porzuconych plecakach)</span></p><h3>Wyjścia:</h3><p>Osobista rada: spróbuj od razu przeniknąć przez tekstury na bezpieczniejszy poziom.</p>',
+        lvlFunPlusTitle: 'Poziom Zabawa+',
+        lvlFunPlusTag: 'Klasa zagrożenia: +5',
+        lvlFunPlusDesc: 'Klasa zagrożenia: +5 • Woda migdałowa: Tak • Zapasy: Tak',
+        lvlFunPlusBody: '<p>Z zewnątrz przypomina nieskończony labirynt sal imprezowych o przesyconych kolorach wywołujących ból głowy, duszącym zapachu zepsutego cukru i starego plastiku oraz zwisających kablach. Szansa ucieczki wynosi poniżej 1%.</p><p>Poziom Zabawa+ działa jak pułapka wykorzystująca halucynacje dźwiękowe i wzrokowe — śmiech za ścianami, pękające balony i znajome melodie — aby zwabić wędrowców.</p><p>Klasa zagrożenia: <span class="c-red">+5</span><br />Woda migdałowa: <span class="c-green">Tak</span> <span class="c-yellow">(Uwaga: woda w szklankach na stołach nie jest bezpieczna!)</span><br />Inne zapasy: <span class="c-green">Tak</span> <span class="c-yellow">(Bezpieczne zapasy tylko w porzuconych plecakach)</span></p>',
+        privacyTitle: 'Polityka prywatności (W TRAKCIE PRAC)',
+        privacyTag: 'Dokument archiwum',
+        privacyDesc: 'Sekcja w przygotowaniu do publikacji • GALP / galpOS',
+        privacyBody: '<p>Status: <span class="c-yellow">W TRAKCIE PRAC</span></p><p>Pełna polityka prywatności dla aplikacji <strong>GALP</strong> i systemu <strong>galpOS</strong> jest obecnie przygotowywana.</p><h3>Planowane punkty:</h3><ul><li>Dane wykorzystywane do weryfikacji dostępu i działania archiwum.</li><li>Przechowywanie lokalnych ustawień (np. motywu, języka i pamięci podręcznej).</li><li>Zasady korzystania z linków zewnętrznych i materiałów projektu.</li></ul>',
+      },
+      ja: {
+        htmlLang: 'ja',
+        cmdMonitor: 'コマンドモニター',
+        skipBeta: 'galpOS のインストールをスキップ (ベータ版のみ)',
+        themeLabel: 'カラーテーマ:',
+        themeDark: 'ダーク',
+        themeLight: 'ライト',
+        themeYellow: 'イエロー',
+        themeNewYear: 'ニューイヤー',
+        themeGasmask: 'ガスマスク',
+        langLabel: '言語 / Language:',
+        part1: 'パート 1',
+        part2: 'パート 2 (0.5)',
+        cmdWaiting: 'コマンドの実行を待機中...',
+        installStage: 'galpOS 0.8.6 をインストール中',
+        unpackStage: 'galpOS ファイルを展開中',
+        verifyStage: 'galpOS ファイルを検証中',
+        bootStage: 'galpOS 0.8.6 を起動中',
+        connectorTitle: 'galpConnectorSystem 1.0 サーバーへの接続を確認中',
+        statusNoReply: 'ステータス: サーバーからの応答がありません',
+        statusReply: 'ステータス: サーバーが応答しました',
+        connectorInfo: 'サーバーは開発中です。下の矢印をクリックして次へ進んでください',
+        antibotTitle: 'ボット検証 galpAntiBot 3.0',
+        antibotWait: 'サーバーの応答を待機中...',
+        extraCheckTitle: '追加検証 galpAntiBot 3.0',
+        dialSec: '5.0 秒',
+        hold5s: '5秒間長押し',
+        holdErr: '5つの目盛りがすべて埋まるまで、ボタンを5秒間押し続けてください。',
+        launchingApp: 'GALP アプリを起動中',
+        betaWord: 'ベータ',
+        betaRunningTail: 'が起動しています。これは完全版・安定版ではないため、バグが発生する可能性があります。',
+        navTitle: 'GALP ナビゲーション',
+        levelFilters: 'レベルフィルター',
+        all: 'すべて',
+        yes: 'あり',
+        no: 'なし',
+        dangerMulti: '危険度クラス（複数選択可）:',
+        almondLabel: 'アーモンドウォーター:',
+        suppliesLabel: '物資:',
+        filtersOff: 'フィルターオフ — すべてのレベルを表示中。',
+        reset: 'リセット',
+        resetFiltersBtn: '✕ フィルターをリセット',
+        filterEmpty: '選択した条件に一致するレベルが見つかりません。フィルターを変更またはリセットしてください。',
+        homePage: 'ホームページ',
+        pillArchive: 'アーカイブ 2026',
+        pillReal: '実在する空間',
+        heroTitle: 'リミナルスペース・グローバルアーカイブ',
+        pillQuickJump: 'クイックジャンプ',
+        jumpPrefix: 'メインの情報セクションへ移動するにはクリック:',
+        jumpHere: 'こちら',
+        pillCores: 'BACKROOMS • DREAMCORE • WEIRDCORE • TRAUMACORE',
+        welcomeHeading: 'アーカイブへようこそ！',
+        welcomeCopy1: 'ようこそ！私たちは Backrooms、Dreamcore、Weirdcore、Traumacore を扱う最初のアプリ兼ウェブサイトです。',
+        welcomeInfo: '私たちはリミナルスペースを実在する物理的な場所として紹介しており、マーケティングや誤解を招く演出としては使用していません',
+        welcomeCopyright: '一部の情報や画像は著作権（©）で保護されており、当サイトへのリンクなしで転載することはできません（',
+        pillOwnOs: '独自システム',
+        pillDev: '積極開発中',
+        osHeading: '私たちのソフトウェア',
+        osCopyPrefix: 'アプリ専用の独自オペレーティングシステムを搭載しました:',
+        osCopySuffix: '現在も活発に開発および改善が進められています。',
+        articlesHeading: 'アーカイブのセクションと記事',
+        backHome: '← ホームページへ戻る',
+        footerCopyright: '© 2026 GALP（リミナルスペース・グローバルアーカイブ）All rights reserved.',
+        eggPopover: 'エッグのイースターエッグはダーク、ニューイヤー、またはガスマスクテーマでの実行をおすすめします',
+        eggErrSub: 'イースターエッグモジュールの読み込み中に一時的なサーバーエラーが発生しました。',
+        lvl01Title: 'レベル 0.1',
+        lvl01Tag: '危険度クラス: 4',
+        lvl01Desc: '危険度クラス: 4 • アーモンドウォーター: あり',
+        lvl01Body: '<p>レベル <span class="c-yellow">0.1</span> はレベル0と1の間にある危険なサブレベルです。空間全体が黄橙色を帯び、破れた壁紙と汚れたカーペットが広がっています。奥へ進むほど崩壊が激しくなります。</p><p>4時間ごとにすべての照明が消え、暗闇にエンティティが現れます。脱出するにはレベル <span class="c-yellow">1.1</span> へ続くガラスのドアを見つけてください。</p><p>危険度クラス: <span class="c-red">4</span><br />アーモンドウォーター: <span class="c-green">あり</span></p><h3>出口:</h3><ul><li>レベル <span class="c-yellow">1</span> へ行くには「違和感」のある壁や床を探してください。</li><li>レベル <span class="c-yellow">0</span> に戻るには照明と壁が黄色に変わる方向へ進んでください。</li><li>まれに灰色の壁紙や金属の両開きドアから <span class="c-yellow">ハブ</span> へ到達できます。</li><li>EXITと書かれたドアには入らないでください。レベル <span class="c-red">ジ・エンド</span> への罠です。</li><li>レベル <span class="c-yellow">2</span> へ行くには濡れたカーペットと天井から落ちる熱い水を見つけ、蒸気の音の方へ進んでください。</li></ul>',
+        lvl37Title: 'レベル 37',
+        lvl37Tag: '危険度クラス: 1',
+        lvl37Desc: '危険度クラス: 1 • アーモンドウォーター: あり（極めて稀） • 物資: あり（極めて稀）',
+        lvl37Body: '<p>レベル 37 は温水で満たされた白いセラミックタイルの部屋、廊下、ホールが連なる巨大な複合空間です。高い塩素濃度やリキッドペインの危険があるため、水を飲むことは推奨されません。エンティティは少なく、安全なハイドロライトや親切なガイドが稀に現れます。</p><p>危険度クラス: <span class="c-green">1</span><br />アーモンドウォーター: <span class="c-green">あり</span> <span class="c-red">（極めて稀）</span><br />その他の物資: <span class="c-green">あり</span> <span class="c-red">（極めて稀）</span></p><h3>出口:</h3><ul><li>深いプールの底の最も暗い場所に潜るとレベル <span class="c-yellow">7</span> に到達できます（はるかに危険なので注意！）。</li><li>通常の金属製ドアからレベル <span class="c-yellow">34</span> やレベル <span class="c-yellow">0</span> に戻れることがあります。</li></ul>',
+        lvlHubTitle: 'レベル ハブ',
+        lvlHubTag: '危険度クラス: -1',
+        lvlHubDesc: '危険度クラス: -1 • アーモンドウォーター: あり • 物資: あり',
+        lvlHubBody: '<p>ハブはコンクリートの壁と床を持つ無限の地下トンネルまたは駐車場のように見え、各レベルへ続く無数のドアがあります。</p><p>常に涼しく、一部のドアは施錠されており鍵は他のレベルに散らばっています。探索者グループが常駐しており、あらゆる攻撃行為はレベル自体によって罰せられます。</p><p>危険度クラス: <span class="c-green">-1</span><br />アーモンドウォーター: <span class="c-green">あり</span><br />その他の物資: <span class="c-green">あり</span></p><p>最も重要で安全なレベルです。</p><p>多くの放浪者が物資や医薬品、アーモンドウォーターを交換するために集まります。到達したら数週間は滞在することをおすすめします。</p>',
+        lvlEndTitle: 'レベル 9223372036854775999',
+        lvlEndTag: '危険度クラス: 4',
+        lvlEndDesc: '危険度クラス: 4 • アーモンドウォーター: なし • 物資: なし',
+        lvlEndBody: '<p>レベル 9223372036854775999 はBackroomsで最も謎めいたレベルの1つで、理論上最後のレベルとされていますが詳細はほとんど不明です。</p><p>中央のコンクリートの柱を囲む螺旋状のコンクリート階段で構成されています。</p><p>危険度クラス: <span class="c-red">4</span><br />アーモンドウォーター: <span class="c-red">なし</span><br />その他の物資: <span class="c-red">なし</span></p><p>エンティティはいませんが、最上段に境界の番人が立ち、現実へ戻すか存在を消去するという伝説があります。冷静さと人間性を保って到達することが重要です。</p><p>現在、これ以上の情報は判明していません...</p>',
+        lvlRunTitle: 'レベル !',
+        lvlRunTag: '危険度クラス: +5',
+        lvlRunDesc: '危険度クラス: +5 • アーモンドウォーター: あり • 物資: あり',
+        lvlRunBody: '<p>Backroomsで最も有名かつ危険なレベルの1つです。入った瞬間にサイレンが鳴り響き、赤いライトに照らされた病院の廊下の約100メートル後方から大量のエンティティが追ってきます。</p><p>廊下の長さは約10キロメートルあります。最後まで走り抜けて出口のドアを閉めれば、より安全なレベル（通常レベル4またはハブ）へ移動できます。</p><p>危険度クラス: <span class="c-red">+5</span><br />アーモンドウォーター: <span class="c-green">あり</span><br />その他の物資: <span class="c-green">あり</span></p><p>1秒たりとも立ち止まってはいけません。</p>',
+        lvlFunTitle: 'レベル ファン',
+        lvlFunTag: '危険度クラス: 5',
+        lvlFunDesc: '危険度クラス: 5 • アーモンドウォーター: あり • 物資: あり',
+        lvlFunBody: '<p>一見すると風船や紙吹雪、ケーキやキャンディに彩られた理想的な誕生日パーティー会場に見え、不気味な子ども向け音楽がループ再生されています。</p><p>しかし見た目に反し、パーティーゴーアーたちが新参者を即座に追いかけ回します。</p><p>危険度クラス: <span class="c-red">5</span><br />アーモンドウォーター: <span class="c-green">あり</span> <span class="c-yellow">（注意：テーブルのコップに入った水は安全なアーモンドウォーターではありません！）</span><br />その他の物資: <span class="c-green">あり</span> <span class="c-yellow">（安全な物資は放置されたバックパックの中にのみあります）</span></p><h3>出口:</h3><p>助言：入ったらすぐに壁や床をすり抜けて安全なレベルへ移動するよう試みてください。</p>',
+        lvlFunPlusTitle: 'レベル ファン+',
+        lvlFunPlusTag: '危険度クラス: +5',
+        lvlFunPlusDesc: '危険度クラス: +5 • アーモンドウォーター: あり • 物資: あり',
+        lvlFunPlusBody: '<p>見た目はパーティー部屋の無限迷宮ですが、頭痛を引き起こすほど過剰な色彩と腐った砂糖や古いプラスチックの甘い悪臭に満ちています。脱出確率は1%未満です。</p><p>レベル ファン+ は壁の向こうの笑い声や風船の破裂音、懐かしい音楽などの幻覚で放浪者を誘い込む罠として機能します。</p><p>危険度クラス: <span class="c-red">+5</span><br />アーモンドウォーター: <span class="c-green">あり</span> <span class="c-yellow">（注意：テーブルのコップに入った水は安全なアーモンドウォーターではありません！）</span><br />その他の物資: <span class="c-green">あり</span> <span class="c-yellow">（安全な物資は放置されたバックパックの中にのみあります）</span></p>',
+        privacyTitle: 'プライバシーポリシー（準備中）',
+        privacyTag: 'アーカイブ文書',
+        privacyDesc: '公開準備中のセクション • GALP / galpOS',
+        privacyBody: '<p>ステータス: <span class="c-yellow">開発中</span></p><p><strong>GALP</strong> および <strong>galpOS</strong> の完全版プライバシーポリシーは現在作成中です。</p><h3>記載予定の内容:</h3><ul><li>アクセス検証およびアーカイブサービスに使用されるデータ。</li><li>ローカル設定（テーマ、言語、キャッシュなど）の保存方法。</li><li>外部リンクおよびプロジェクト資料に関する規定。</li></ul>',
+      },
+      zh: {
+        htmlLang: 'zh-CN',
+        cmdMonitor: '命令监视器',
+        skipBeta: '跳过 galpOS 安装（仅限测试版）',
+        themeLabel: '界面主题：',
+        themeDark: '深色',
+        themeLight: '浅色',
+        themeYellow: '暖黄',
+        themeNewYear: '新年',
+        themeGasmask: '防毒面具',
+        langLabel: '语言 / Language：',
+        part1: '第 1 部分',
+        part2: '第 2 部分 (0.5)',
+        cmdWaiting: '等待命令启动...',
+        installStage: '正在安装 galpOS 0.8.6',
+        unpackStage: '正在解压 galpOS 文件',
+        verifyStage: '正在校验 galpOS 文件',
+        bootStage: '正在启动 galpOS 0.8.6',
+        connectorTitle: '正在检查与 galpConnectorSystem 1.0 服务器的连接',
+        statusNoReply: '状态：服务器未响应',
+        statusReply: '状态：服务器已响应',
+        connectorInfo: '服务器正在开发中，请点击下方箭头继续',
+        antibotTitle: 'galpAntiBot 3.0 人机验证',
+        antibotWait: '正在等待服务器响应...',
+        extraCheckTitle: 'galpAntiBot 3.0 额外验证',
+        dialSec: '5.0 秒',
+        hold5s: '按住 5 秒',
+        holdErr: '请持续按住按钮 5 秒，直到 5 个刻度全部填满。',
+        launchingApp: '正在启动 GALP 应用',
+        betaWord: '测试版',
+        betaRunningTail: '已启动。此版本尚不完整且不稳定，可能会出现错误。',
+        navTitle: 'GALP 导航',
+        levelFilters: '层级筛选',
+        all: '全部',
+        yes: '有',
+        no: '无',
+        dangerMulti: '危险等级（可多选）：',
+        almondLabel: '杏仁水：',
+        suppliesLabel: '物资：',
+        filtersOff: '筛选已关闭 — 显示全部层级。',
+        reset: '重置',
+        resetFiltersBtn: '✕ 重置筛选',
+        filterEmpty: '未找到符合所选条件的层级，请更改或重置筛选条件。',
+        homePage: '首页',
+        pillArchive: '档案库 2026',
+        pillReal: '真实空间',
+        heroTitle: '全球阈限空间档案馆',
+        pillQuickJump: '快速跳转',
+        jumpPrefix: '如需跳转到主要信息部分，请点击',
+        jumpHere: '这里',
+        pillCores: '后室 • 梦核 • 怪核 • 创伤核',
+        welcomeHeading: '欢迎来到档案馆！',
+        welcomeCopy1: '欢迎！我们是首个介绍 Backrooms（后室）、Dreamcore（梦核）、Weirdcore（怪核）与 Traumacore（创伤核）的应用与网站。',
+        welcomeInfo: '我们将阈限空间作为真实存在的物理场所进行记录与介绍，绝非营销噱头或误导宣传',
+        welcomeCopyright: '部分信息或图像受版权保护（©），未经标注本站链接不得转载（',
+        pillOwnOs: '自研系统',
+        pillDev: '积极开发中',
+        osHeading: '我们的软件系统',
+        osCopyPrefix: '现在我们的应用拥有了专属操作系统：',
+        osCopySuffix: '目前正处于积极开发与持续优化阶段。',
+        articlesHeading: '档案分类与文章',
+        backHome: '← 返回首页',
+        footerCopyright: '© 2026 GALP（全球阈限空间档案馆）保留所有权利。',
+        eggPopover: '建议在深色、新年或防毒面具主题下触发彩蛋',
+        eggErrSub: '加载彩蛋模块时发生临时服务器错误。',
+        lvl01Title: '层级 0.1',
+        lvl01Tag: '危险等级：4',
+        lvl01Desc: '危险等级：4 • 杏仁水：有',
+        lvl01Body: '<p>层级 <span class="c-yellow">0.1</span> 是位于 Level 0 和 Level 1 之间的危险子层级。整个空间呈黄橙色调，墙壁贴纸破损，地毯肮脏。越往深处走，破败感越强。</p><p>每 4 小时所有灯光会熄灭，实体将在黑暗中出现。要离开这里，需要找到通往层级 <span class="c-yellow">1.1</span> 的玻璃门。</p><p>危险等级：<span class="c-red">4</span><br />杏仁水：<span class="c-green">有</span></p><h3>出口：</h3><ul><li>前往层级 <span class="c-yellow">1</span> 需寻找“异常”的墙壁或地面。</li><li>返回层级 <span class="c-yellow">0</span> 需朝灯光和墙壁变黄的方向前进。</li><li>极少数情况下可通过灰色墙纸或双扇金属门进入 <span class="c-yellow">枢纽（Hub）</span>。</li><li>切勿进入标有 EXIT 的门，那是通往层级 <span class="c-red">终点</span> 的陷阱。</li><li>前往层级 <span class="c-yellow">2</span> 需寻找湿润地毯和天花板滴落热水的地方，并循着蒸汽声前进。</li></ul>',
+        lvl37Title: '层级 37',
+        lvl37Tag: '危险等级：1',
+        lvl37Desc: '危险等级：1 • 杏仁水：有（极少见） • 物资：有（极少见）',
+        lvl37Body: '<p>层级 37 是由装满温水的房间、走廊与大厅组成的庞大白瓷砖建筑群。因氯含量极高且可能潜藏“液态痛苦”，强烈不建议饮用其中的水。这里几乎没有危险实体，偶尔可见无害的氢灵与友善的向导。</p><p>危险等级：<span class="c-green">1</span><br />杏仁水：<span class="c-green">有</span> <span class="c-red">（极少见）</span><br />其他物资：<span class="c-green">有</span> <span class="c-red">（极少见）</span></p><h3>出口：</h3><ul><li>潜入深水池底部最黑暗的区域可到达层级 <span class="c-yellow">7</span>（注意，那里危险得多！）。</li><li>普通金属门有时会通往层级 <span class="c-yellow">34</span> 或返回层级 <span class="c-yellow">0</span>。</li></ul>',
+        lvlHubTitle: '层级 枢纽（Hub）',
+        lvlHubTag: '危险等级：-1',
+        lvlHubDesc: '危险等级：-1 • 杏仁水：有 • 物资：有',
+        lvlHubBody: '<p>枢纽外观如同无尽的混凝土地下隧道或停车场，两侧分布着通往各层级的无数扇门。</p><p>这里终年凉爽。部分门已上锁，钥匙散落在其他层级。常有探险队在此驻守，任何暴力行为都会遭到层级本身的惩罚。</p><p>危险等级：<span class="c-green">-1</span><br />杏仁水：<span class="c-green">有</span><br />其他物资：<span class="c-green">有</span></p><p>这是最重要也最安全的层级。</p><p>许多流浪者会聚集于此交换物资、药品与杏仁水。如果到达这里，建议至少停留几周。</p>',
+        lvlEndTitle: '层级 9223372036854775999',
+        lvlEndTag: '危险等级：4',
+        lvlEndDesc: '危险等级：4 • 杏仁水：无 • 物资：无',
+        lvlEndBody: '<p>层级 9223372036854775999 是后室中最神秘的层级之一，理论上可能是最终层级，但目前所知甚少。</p><p>该层级由围绕中心混凝土支柱的螺旋混凝土楼梯组成，没有任何组织驻扎。</p><p>危险等级：<span class="c-red">4</span><br />杏仁水：<span class="c-red">无</span><br />其他物资：<span class="c-red">无</span></p><p>这里没有实体，但传说在最后一级台阶上站着“边界守卫”，它会送你回到现实或将你抹除。最重要的是保持冷静与人性。</p><p>目前尚无更多公开信息...</p>',
+        lvlRunTitle: '层级 !',
+        lvlRunTag: '危险等级：+5',
+        lvlRunDesc: '危险等级：+5 • 杏仁水：有 • 物资：有',
+        lvlRunBody: '<p>后室中最著名也最危险的层级之一。进入瞬间警报便会响起，约 100 米外会出现大批实体，在红灯闪烁、摆满病床与医疗推车的医院走廊中追逐你。</p><p>走廊全长约 10 公里，必须全力奔跑至尽头并进入出口门后迅速关门（通常通往层级 4 或枢纽）。</p><p>危险等级：<span class="c-red">+5</span><br />杏仁水：<span class="c-green">有</span><br />其他物资：<span class="c-green">有</span></p><p>一秒钟都不能停下。</p>',
+        lvlFunTitle: '层级 享乐',
+        lvlFunTag: '危险等级：5',
+        lvlFunDesc: '危险等级：5 • 杏仁水：有 • 物资：有',
+        lvlFunBody: '<p>初看宛如完美的儿童生日派对大厅，摆满彩色桌布、蛋糕、糖果、气球与彩带，循环播放着诡异的儿童音乐。</p><p>但一切皆为假象——派对客会立刻追捕所有进入者。</p><p>危险等级：<span class="c-red">5</span><br />杏仁水：<span class="c-green">有</span> <span class="c-yellow">（注意：桌上杯子里的水并非安全杏仁水！）</span><br />其他物资：<span class="c-green">有</span> <span class="c-yellow">（安全物资仅存于遗落的背包中）</span></p><h3>出口：</h3><p>个人建议：进入后立刻尝试切出（No-clip）至更安全的层级。</p>',
+        lvlFunPlusTitle: '层级 享乐+',
+        lvlFunPlusTag: '危险等级：+5',
+        lvlFunPlusDesc: '危险等级：+5 • 杏仁水：有 • 物资：有',
+        lvlFunPlusBody: '<p>外观是无尽的派对游乐迷宫，高饱和度色彩令人头痛欲裂，空气中弥漫着变质糖精和旧塑料的甜腻臭味。逃生概率不足 1%。</p><p>层级 享乐+ 会利用墙后的笑声、气球爆裂声及熟悉儿歌等视听幻觉诱骗流浪者放松警惕。</p><p>危险等级：<span class="c-red">+5</span><br />杏仁水：<span class="c-green">有</span> <span class="c-yellow">（注意：桌上杯子里的水并非安全杏仁水！）</span><br />其他物资：<span class="c-green">有</span> <span class="c-yellow">（安全物资仅存于遗落的背包中）</span></p>',
+        privacyTitle: '隐私政策（制定中）',
+        privacyTag: '档案文档',
+        privacyDesc: '本节正在准备发布 • GALP / galpOS',
+        privacyBody: '<p>状态：<span class="c-yellow">制定中</span></p><p><strong>GALP</strong> 与 <strong>galpOS</strong> 的完整版隐私政策正在编写与完善中。</p><h3>正式版将包含：</h3><ul><li>用于访问验证和档案服务的数据说明。</li><li>本地设置（如主题、语言和缓存）的保存方式。</li><li>外部链接及项目资料的使用规范。</li></ul>',
+      },
     };
 
     const THEME_META_COLORS = {
@@ -2926,9 +3276,27 @@
       drawerFilterBtn.classList.toggle('has-filter', hasAnyFilter);
       resetDangerFilterBtn.classList.toggle('visible', hasAnyFilter);
 
-      const waterShort = currentLang === 'en' ? 'Water' : currentLang === 'de' ? 'Wasser' : currentLang === 'fr' ? 'Eau' : 'Вода';
-      const supShort = currentLang === 'en' ? 'Supplies' : currentLang === 'de' ? 'Vorräte' : currentLang === 'fr' ? 'Provisions' : 'Припаси';
-      const clsShort = currentLang === 'en' ? 'Class' : currentLang === 'de' ? 'Klasse' : currentLang === 'fr' ? 'Classe' : 'Клас';
+      const waterShort =
+        currentLang === 'en' ? 'Water' :
+        currentLang === 'de' ? 'Wasser' :
+        currentLang === 'fr' ? 'Eau' :
+        currentLang === 'pl' ? 'Woda' :
+        currentLang === 'ja' ? '水' :
+        currentLang === 'zh' ? '水' : 'Вода';
+      const supShort =
+        currentLang === 'en' ? 'Supplies' :
+        currentLang === 'de' ? 'Vorräte' :
+        currentLang === 'fr' ? 'Provisions' :
+        currentLang === 'pl' ? 'Zapasy' :
+        currentLang === 'ja' ? '物資' :
+        currentLang === 'zh' ? '物资' : 'Припаси';
+      const clsShort =
+        currentLang === 'en' ? 'Class' :
+        currentLang === 'de' ? 'Klasse' :
+        currentLang === 'fr' ? 'Classe' :
+        currentLang === 'pl' ? 'Klasa' :
+        currentLang === 'ja' ? 'クラス' :
+        currentLang === 'zh' ? '等级' : 'Клас';
 
       const badgeParts = [];
       if (selectedDangers.size > 0) badgeParts.push(`${clsShort}: ${Array.from(selectedDangers).join(', ')}`);
@@ -2960,6 +3328,15 @@
         } else if (currentLang === 'fr') {
           drawerFilterStatus.textContent = `Actif (${summary}) : niveaux trouvés — ${matchedCards}.`;
           articlesSectionHeading.textContent = matchedCards > 0 ? `Niveaux filtrés : ${matchedCards} (${summary})` : `Niveaux filtrés (${summary})`;
+        } else if (currentLang === 'pl') {
+          drawerFilterStatus.textContent = `Aktywne (${summary}): znalezione poziomy — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Odfiltrowane poziomy: ${matchedCards} (${summary})` : `Odfiltrowane poziomy (${summary})`;
+        } else if (currentLang === 'ja') {
+          drawerFilterStatus.textContent = `有効 (${summary}): 見つかったレベル — ${matchedCards}件。`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `フィルター済みレベル: ${matchedCards} (${summary})` : `フィルター済みレベル (${summary})`;
+        } else if (currentLang === 'zh') {
+          drawerFilterStatus.textContent = `已启用 (${summary})：找到层级 — ${matchedCards} 个。`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `已筛选层级：${matchedCards} (${summary})` : `已筛选层级 (${summary})`;
         } else {
           drawerFilterStatus.textContent = `Активно (${summary}): знайдено рівнів — ${matchedCards}.`;
           articlesSectionHeading.textContent = matchedCards > 0 ? `Відфільтровані рівні: ${matchedCards} (${summary})` : `Відфільтровані рівні (${summary})`;
@@ -2969,7 +3346,7 @@
     }
 
     function applyLanguage(lang) {
-      currentLang = ['uk', 'en', 'de', 'fr'].includes(lang) ? lang : 'uk';
+      currentLang = ['uk', 'en', 'de', 'fr', 'pl', 'ja', 'zh'].includes(lang) ? lang : 'uk';
       document.documentElement.lang = t('htmlLang');
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -3498,7 +3875,8 @@
         function updateDialVisual(filledCount, remainingSec) {
           dialSegments.forEach((seg, idx) => seg.setAttribute('stroke', idx < filledCount ? '#4ade80' : '#1f2937'));
           segmentsText.textContent = `${filledCount} / 5`;
-          timerText.textContent = `${Math.max(0, remainingSec).toFixed(1)} ${currentLang === 'en' ? 's' : currentLang === 'de' ? 's' : 'с'}`;
+          const secUnit = (currentLang === 'ja' || currentLang === 'zh') ? '秒' : currentLang === 'uk' ? 'с' : 's';
+          timerText.textContent = `${Math.max(0, remainingSec).toFixed(1)} ${secUnit}`;
         }
 
         function resetDial() {
@@ -3765,5 +4143,7 @@
 
     bootSequence();
   </script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
