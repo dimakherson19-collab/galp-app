@@ -1,4 +1,4 @@
-const CACHE_NAME = 'galp-v0.6.3-galpos-0.8.3';
+const CACHE_NAME = 'galp-v0.6.6-galpos-0.8.6';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
