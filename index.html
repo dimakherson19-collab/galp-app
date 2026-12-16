@@ -552,6 +552,7 @@
 
       .boot-screen {
         padding-top: 140px;
+        padding-bottom: 168px;
       }
     }
 
@@ -637,7 +638,9 @@
     .top-lang-bar {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       flex-wrap: wrap;
+      max-width: 100%;
       gap: 5px;
       padding: 4px 8px;
       border-radius: 12px;
@@ -916,7 +919,7 @@
       text-align: center;
       min-height: 100vh;
       width: 100%;
-      padding: 96px 16px 132px;
+      padding: 96px 16px 148px;
       animation: fadeIn 0.25s ease;
     }
 
@@ -1802,6 +1805,47 @@
         <circle cx="11.2" cy="6.1" r="0.8" fill="#FFDE00"/>
         <circle cx="9.8" cy="7.8" r="0.8" fill="#FFDE00"/>
       </g>
+      <g id="flag-es">
+        <rect width="24" height="4" y="0" fill="#AA151B"/>
+        <rect width="24" height="8" y="4" fill="#F1BF00"/>
+        <rect width="24" height="4" y="12" fill="#AA151B"/>
+        <rect x="5.5" y="6" width="3" height="4" rx="0.8" fill="#AA151B"/>
+        <rect x="6" y="5.1" width="2" height="1" rx="0.3" fill="#C88A00"/>
+      </g>
+      <g id="flag-pt">
+        <rect width="9.6" height="16" x="0" fill="#006600"/>
+        <rect width="14.4" height="16" x="9.6" fill="#FF0000"/>
+        <circle cx="9.6" cy="8" r="3" fill="#FFCC00"/>
+        <rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.8" fill="#FFFFFF" stroke="#003399" stroke-width="0.6"/>
+      </g>
+      <g id="flag-ko">
+        <rect width="24" height="16" fill="#FFFFFF"/>
+        <circle cx="12" cy="8" r="3.6" fill="#CD2E3A"/>
+        <path d="M8.4,8 A3.6,3.6 0 0,0 15.6,8 Z" fill="#0047A0"/>
+        <circle cx="13.8" cy="8" r="1.8" fill="#0047A0"/>
+        <circle cx="10.2" cy="8" r="1.8" fill="#CD2E3A"/>
+        <g stroke="#111827" stroke-width="0.9" stroke-linecap="butt">
+          <line x1="3.4" y1="4.4" x2="6.2" y2="2.0"/>
+          <line x1="4.3" y1="5.4" x2="7.1" y2="3.0"/>
+          <line x1="17.8" y1="2.0" x2="20.6" y2="4.4"/>
+          <line x1="16.9" y1="3.0" x2="19.7" y2="5.4"/>
+          <line x1="3.4" y1="11.6" x2="6.2" y2="14.0"/>
+          <line x1="4.3" y1="10.6" x2="7.1" y2="13.0"/>
+          <line x1="17.8" y1="14.0" x2="20.6" y2="11.6"/>
+          <line x1="16.9" y1="13.0" x2="19.7" y2="10.6"/>
+        </g>
+      </g>
+      <g id="flag-it">
+        <rect width="8" height="16" x="0" fill="#009246"/>
+        <rect width="8" height="16" x="8" fill="#FFFFFF"/>
+        <rect width="8" height="16" x="16" fill="#CE2B37"/>
+      </g>
+      <g id="flag-tr">
+        <rect width="24" height="16" fill="#E30A17"/>
+        <circle cx="9.2" cy="8" r="4" fill="#FFFFFF"/>
+        <circle cx="10.4" cy="8" r="3.2" fill="#E30A17"/>
+        <polygon points="14.3,6.1 14.8,7.4 16.2,7.4 15.1,8.2 15.5,9.5 14.3,8.7 13.1,9.5 13.5,8.2 12.4,7.4 13.8,7.4" fill="#FFFFFF"/>
+      </g>
     </defs>
   </svg>
 
@@ -2149,6 +2193,31 @@
             <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-zh"></use></svg>
             <span>ZH</span>
             <span class="lang-check" data-lang-check="zh"></span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="es">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-es"></use></svg>
+            <span>ES</span>
+            <span class="lang-check" data-lang-check="es"></span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="pt">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-pt"></use></svg>
+            <span>PT</span>
+            <span class="lang-check" data-lang-check="pt"></span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="ko">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-ko"></use></svg>
+            <span>KO</span>
+            <span class="lang-check" data-lang-check="ko"></span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="it">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-it"></use></svg>
+            <span>IT</span>
+            <span class="lang-check" data-lang-check="it"></span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="tr">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-tr"></use></svg>
+            <span>TR</span>
+            <span class="lang-check" data-lang-check="tr"></span>
           </button>
         </div>
 
@@ -2542,6 +2611,31 @@
         <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-zh"></use></svg>
         <span>ZH</span>
         <span class="lang-check" data-lang-check="zh"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="es">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-es"></use></svg>
+        <span>ES</span>
+        <span class="lang-check" data-lang-check="es"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="pt">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-pt"></use></svg>
+        <span>PT</span>
+        <span class="lang-check" data-lang-check="pt"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="ko">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-ko"></use></svg>
+        <span>KO</span>
+        <span class="lang-check" data-lang-check="ko"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="it">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-it"></use></svg>
+        <span>IT</span>
+        <span class="lang-check" data-lang-check="it"></span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="tr">
+        <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-tr"></use></svg>
+        <span>TR</span>
+        <span class="lang-check" data-lang-check="tr"></span>
       </button>
     </div>
   </div>
@@ -3264,6 +3358,496 @@
         privacyDesc: '本节正在准备发布 • GALP / galpOS',
         privacyBody: '<p>状态：<span class="c-yellow">制定中</span></p><p><strong>GALP</strong> 与 <strong>galpOS</strong> 的完整版隐私政策正在编写与完善中。</p><h3>正式版将包含：</h3><ul><li>用于访问验证和档案服务的数据说明。</li><li>本地设置（如主题、语言和缓存）的保存方式。</li><li>外部链接及项目资料的使用规范。</li></ul>',
       },
+      es: {
+        htmlLang: 'es',
+        cmdMonitor: 'Monitor de comandos',
+        skipBeta: 'Omitir instalación de galpOS (solo Beta)',
+        themeLabel: 'Tema visual:',
+        themeDark: 'Oscuro',
+        themeLight: 'Claro',
+        themeYellow: 'Amarillo',
+        themeNewYear: 'Año Nuevo',
+        themeGasmask: 'Máscara de gas',
+        langLabel: 'Idioma / Мова:',
+        part1: 'Parte 1',
+        part2: 'Parte 2 (0.5)',
+        cmdWaiting: 'Esperando comandos...',
+        installStage: 'Instalando galpOS 0.8.6',
+        unpackStage: 'Desempaquetando archivos de galpOS',
+        verifyStage: 'Verificando archivos de galpOS',
+        bootStage: 'Iniciando galpOS 0.8.6',
+        connectorTitle: 'Comprobando conexión con el servidor galpConnectorSystem 1.0',
+        statusNoReply: 'Estado: el servidor no respondió',
+        statusReply: 'Estado: el servidor respondió',
+        connectorInfo: 'El servidor está en desarrollo, haz clic en la flecha de abajo para continuar',
+        antibotTitle: 'Verificación anti-bot galpAntiBot 3.0',
+        antibotWait: 'Esperando respuesta del servidor...',
+        extraCheckTitle: 'Verificación adicional galpAntiBot 3.0',
+        dialSec: '5.0 s',
+        hold5s: 'Mantén 5 seg',
+        holdErr: 'Mantén pulsado el botón durante 5 segundos sin soltar hasta completar los 5 segmentos.',
+        launchingApp: 'Iniciando aplicación GALP',
+        systemWord: 'Sistema',
+        betaWord: 'Beta',
+        betaRunningTail: 'está en ejecución. Esta no es una versión completa ni estable — pueden ocurrir errores.',
+        navTitle: 'Navegación GALP',
+        levelFilters: 'Filtros de niveles',
+        all: 'Todos',
+        yes: 'Sí',
+        no: 'No',
+        dangerMulti: 'Clase de peligro (varias permitidas):',
+        almondLabel: 'Agua de almendras:',
+        suppliesLabel: 'Suministros:',
+        filtersOff: 'Filtros desactivados — mostrando todos los niveles.',
+        reset: 'Restablecer',
+        resetFiltersBtn: '✕ Restablecer filtros',
+        filterEmpty: 'No se encontraron niveles con los criterios seleccionados. Cambia o restablece los filtros.',
+        homePage: 'Inicio',
+        pillArchive: 'Archivo 2026 - 2027',
+        pillReal: 'Sobre espacios liminales reales',
+        pillPoweredBy: 'Basado en galpOS',
+        heroTitle: 'Archivo Global de Espacios Liminales',
+        pillQuickJump: 'Acceso rápido',
+        jumpPrefix: 'Para ir a la sección principal de información haz clic',
+        jumpHere: 'AQUÍ',
+        welcomeHeading: '¡Bienvenido al Archivo!',
+        welcomeCopy1: '¡Bienvenido! Somos la primera aplicación y sitio web sobre Backrooms, Dreamcore, Weirdcore y Traumacore.',
+        welcomeInfo: 'Presentamos los espacios liminales como lugares físicos reales, no como marketing ni engaño',
+        welcomeCopyright: 'Parte de nuestra información o imágenes están protegidas por derechos de autor (©) y no pueden usarse sin enlazar a nuestro sitio (',
+        pillOwnOs: 'Software propio',
+        osHeading: 'Nuestro software',
+        osCopyPrefix: 'Ahora tenemos nuestro propio sistema operativo para nuestra aplicación:',
+        osCopySuffix: 'Se encuentra en desarrollo activo y en fase de mejora continua.',
+        articlesHeading: 'Secciones y artículos del archivo',
+        backHome: '← Volver al inicio',
+        footerCopyright: '© 2026 GALP (Archivo Global de Espacios Liminales) Todos los derechos reservados.',
+        eggPopover: 'Recomendamos activar el easter egg del huevo con el tema Oscuro, Año Nuevo o Máscara de gas',
+        eggErrSub: 'Error temporal del servidor al cargar el módulo del easter egg.',
+        lvl01Title: 'Nivel 0.1',
+        lvl01Tag: 'Clase de peligro: 4',
+        lvl01Desc: 'Clase de peligro: 4 • Agua de almendras: Sí',
+        lvl01Body: '<p>El Nivel <span class="c-yellow">0.1</span> es un subnivel peligroso entre los Niveles 0 y 1. Todo el espacio tiene un tono amarillo anaranjado, papel pintado rasgado y alfombra sucia. Cuanto más avanzas, más deteriorado parece el nivel.</p><p>Cada 4 horas todas las luces se apagan y aparecen entidades en la oscuridad. Para salir, busca una puerta de cristal que lleva al Nivel <span class="c-yellow">1.1</span>.</p><p>Clase de peligro: <span class="c-red">4</span><br />Agua de almendras: <span class="c-green">Sí</span></p><h3>Salidas:</h3><ul><li>Para llegar al Nivel <span class="c-yellow">1</span>, busca paredes o suelos “anómalos”.</li><li>Para volver al Nivel <span class="c-yellow">0</span>, ve hacia donde las lámparas y paredes se vuelven amarillas.</li><li>Raras veces puedes llegar al <span class="c-yellow">Hub</span> a través de papel pintado gris o puertas metálicas dobles.</li><li>No entres por puertas marcadas EXIT — es una trampa hacia el Nivel <span class="c-red">El Fin</span>.</li><li>Para llegar al Nivel <span class="c-yellow">2</span>, busca alfombra húmeda con gotas de agua caliente y sigue el sonido del vapor.</li></ul>',
+        lvl37Title: 'Nivel 37',
+        lvl37Tag: 'Clase de peligro: 1',
+        lvl37Desc: 'Clase de peligro: 1 • Agua de almendras: Sí (muy rara) • Suministros: Sí (muy raros)',
+        lvl37Body: '<p>El Nivel 37 es un enorme complejo de salas, pasillos y vestíbulos llenos de agua tibia y cubiertos de azulejos blancos de cerámica. No se recomienda beber esta agua por su alto contenido de cloro y la posible presencia de Dolor Líquido. Casi no hay entidades (a veces Hidrolitos seguros y Guías amables).</p><p>Clase de peligro: <span class="c-green">1</span><br />Agua de almendras: <span class="c-green">Sí</span> <span class="c-red">(muy rara)</span><br />Otros suministros: <span class="c-green">Sí</span> <span class="c-red">(muy raros)</span></p><h3>Salidas:</h3><ul><li>Sumergirse en el punto más oscuro del fondo de una piscina profunda puede llevarte al Nivel <span class="c-yellow">7</span> (¡mucho más peligroso!).</li><li>Las puertas metálicas comunes a veces llevan al Nivel <span class="c-yellow">34</span> o de vuelta al Nivel <span class="c-yellow">0</span>.</li></ul>',
+        lvlHubTitle: 'El Hub',
+        lvlHubTag: 'Clase de peligro: -1',
+        lvlHubDesc: 'Clase de peligro: -1 • Agua de almendras: Sí • Suministros: Sí',
+        lvlHubBody: '<p>El Hub parece un túnel subterráneo o aparcamiento de hormigón interminable con incontables puertas hacia distintos niveles.</p><p>Aquí siempre hace fresco. Algunas puertas están cerradas con llave y las llaves se encuentran en otros niveles. Grupos de exploradores suelen mantener puestos aquí, y cualquier agresión es castigada por el propio nivel.</p><p>Clase de peligro: <span class="c-green">-1</span><br />Agua de almendras: <span class="c-green">Sí</span><br />Otros suministros: <span class="c-green">Sí</span></p><p>En nuestra opinión, es el nivel más importante y seguro.</p><p>Los viajeros se reúnen aquí para intercambiar provisiones, medicinas y Agua de Almendras. Si llegas, quédate al menos unas semanas.</p>',
+        lvlEndTitle: 'Nivel 9223372036854775999',
+        lvlEndTag: 'Clase de peligro: 4',
+        lvlEndDesc: 'Clase de peligro: 4 • Agua de almendras: No • Suministros: No',
+        lvlEndBody: '<p>El Nivel 9223372036854775999 es uno de los niveles más misteriosos de los Backrooms y teóricamente podría ser el último, aunque se sabe muy poco.</p><p>Consiste en escaleras circulares de hormigón alrededor de un pilar central de hormigón, sin facciones importantes.</p><p>Clase de peligro: <span class="c-red">4</span><br />Agua de almendras: <span class="c-red">No</span><br />Otros suministros: <span class="c-red">No</span></p><p>No hay entidades registradas, aunque la leyenda habla de un Guardián del Límite en el último escalón que puede devolverte a la realidad o borrarte. Mantén la calma y tu humanidad.</p><p>No hay más información disponible por ahora...</p>',
+        lvlRunTitle: 'Nivel !',
+        lvlRunTag: 'Clase de peligro: +5',
+        lvlRunDesc: 'Clase de peligro: +5 • Agua de almendras: Sí • Suministros: Sí',
+        lvlRunBody: '<p>Uno de los niveles más famosos y peligrosos de los Backrooms. Al entrar suena una sirena de inmediato y una horda de entidades aparece unos 100 metros detrás de ti en un pasillo de hospital iluminado en rojo con camas y camillas.</p><p>El pasillo mide unos 10 kilómetros. Corre todo el trayecto hasta las puertas de salida al final y ciérralas detrás de ti (normalmente llevan al Nivel 4 o al Hub).</p><p>Clase de peligro: <span class="c-red">+5</span><br />Agua de almendras: <span class="c-green">Sí</span><br />Otros suministros: <span class="c-green">Sí</span></p><p>No te detengas ni un segundo.</p>',
+        lvlFunTitle: 'Nivel Diversión',
+        lvlFunTag: 'Clase de peligro: 5',
+        lvlFunDesc: 'Clase de peligro: 5 • Agua de almendras: Sí • Suministros: Sí',
+        lvlFunBody: '<p>A primera vista parece una sala de fiestas infinita con manteles coloridos, pasteles, dulces, globos, confeti y música infantil repetitiva e inquietante.</p><p>Nada es lo que parece — los Partygoers persiguen de inmediato a cualquier recién llegado.</p><p>Clase de peligro: <span class="c-red">5</span><br />Agua de almendras: <span class="c-green">Sí</span> <span class="c-yellow">(¡Cuidado: los vasos en las mesas no contienen agua segura!)</span><br />Otros suministros: <span class="c-green">Sí</span> <span class="c-yellow">(Solo hay suministros seguros en mochilas abandonadas)</span></p><h3>Salidas:</h3><p>Consejo personal: intenta hacer no-clip enseguida a través de las texturas hacia un nivel más seguro.</p>',
+        lvlFunPlusTitle: 'Nivel Diversión+',
+        lvlFunPlusTag: 'Clase de peligro: +5',
+        lvlFunPlusDesc: 'Clase de peligro: +5 • Agua de almendras: Sí • Suministros: Sí',
+        lvlFunPlusBody: '<p>Por fuera parece un laberinto interminable de salones de fiesta con colores sobresaturados que causan dolor de cabeza, olor dulzón a azúcar rancio y plástico viejo. La probabilidad de escape es menor al 1%.</p><p>El Nivel Diversión+ funciona como una trampa con alucinaciones auditivas y visuales — risas lejanas, globos explotando y melodías infantiles — para confundir a los viajeros.</p><p>Clase de peligro: <span class="c-red">+5</span><br />Agua de almendras: <span class="c-green">Sí</span> <span class="c-yellow">(¡Cuidado: los vasos en las mesas no contienen agua segura!)</span><br />Otros suministros: <span class="c-green">Sí</span> <span class="c-yellow">(Solo hay suministros seguros en mochilas abandonadas)</span></p>',
+        privacyTitle: 'Política de privacidad (EN DESARROLLO)',
+        privacyTag: 'Documento del archivo',
+        privacyDesc: 'Sección en preparación para su publicación • GALP / galpOS',
+        privacyBody: '<p>Estado: <span class="c-yellow">EN DESARROLLO</span></p><p>La política de privacidad completa para <strong>GALP</strong> y <strong>galpOS</strong> se está redactando y ampliando actualmente.</p><h3>Secciones previstas:</h3><ul><li>Qué datos se utilizan para la verificación de acceso y los servicios del archivo.</li><li>Cómo se almacenan los ajustes locales (como el tema, el idioma y la caché).</li><li>Normas sobre enlaces externos y materiales del proyecto.</li></ul>',
+      },
+      pt: {
+        htmlLang: 'pt',
+        cmdMonitor: 'Monitor de comandos',
+        skipBeta: 'Pular instalação do galpOS (somente Beta)',
+        themeLabel: 'Tema visual:',
+        themeDark: 'Escuro',
+        themeLight: 'Claro',
+        themeYellow: 'Amarelo',
+        themeNewYear: 'Ano Novo',
+        themeGasmask: 'Máscara de gás',
+        langLabel: 'Idioma / Мова:',
+        part1: 'Parte 1',
+        part2: 'Parte 2 (0.5)',
+        cmdWaiting: 'Aguardando comandos...',
+        installStage: 'Instalando galpOS 0.8.6',
+        unpackStage: 'Extraindo arquivos do galpOS',
+        verifyStage: 'Verificando arquivos do galpOS',
+        bootStage: 'Iniciando galpOS 0.8.6',
+        connectorTitle: 'Verificando conexão com o servidor galpConnectorSystem 1.0',
+        statusNoReply: 'Status: o servidor não respondeu',
+        statusReply: 'Status: o servidor respondeu',
+        connectorInfo: 'O servidor está em desenvolvimento, clique na seta abaixo para continuar',
+        antibotTitle: 'Verificação anti-bot galpAntiBot 3.0',
+        antibotWait: 'Aguardando resposta do servidor...',
+        extraCheckTitle: 'Verificação adicional galpAntiBot 3.0',
+        dialSec: '5.0 s',
+        hold5s: 'Segure por 5 seg',
+        holdErr: 'Mantenha o botão pressionado por 5 segundos sem soltar até preencher todos os 5 segmentos.',
+        launchingApp: 'Iniciando aplicativo GALP',
+        systemWord: 'Sistema',
+        betaWord: 'Beta',
+        betaRunningTail: 'está em execução. Esta não é uma versão completa ou estável — podem ocorrer erros.',
+        navTitle: 'Navegação GALP',
+        levelFilters: 'Filtros de níveis',
+        all: 'Todos',
+        yes: 'Sim',
+        no: 'Não',
+        dangerMulti: 'Classe de perigo (várias permitidas):',
+        almondLabel: 'Água de amêndoas:',
+        suppliesLabel: 'Suprimentos:',
+        filtersOff: 'Filtros desativados — mostrando todos os níveis.',
+        reset: 'Redefinir',
+        resetFiltersBtn: '✕ Redefinir filtros',
+        filterEmpty: 'Nenhum nível corresponde aos critérios selecionados. Altere ou redefina os filtros.',
+        homePage: 'Página inicial',
+        pillArchive: 'Arquivo 2026 - 2027',
+        pillReal: 'Sobre espaços liminares reais',
+        pillPoweredBy: 'Baseado em galpOS',
+        heroTitle: 'Arquivo Global de Espaços Liminares',
+        pillQuickJump: 'Acesso rápido',
+        jumpPrefix: 'Para ir para a seção principal de informações clique',
+        jumpHere: 'AQUI',
+        welcomeHeading: 'Bem-vindo ao Arquivo!',
+        welcomeCopy1: 'Bem-vindo! Somos o primeiro aplicativo e site a falar sobre Backrooms, Dreamcore, Weirdcore e Traumacore.',
+        welcomeInfo: 'Apresentamos os espaços liminares como lugares físicos reais, não como marketing ou engano',
+        welcomeCopyright: 'Algumas informações ou imagens são protegidas por direitos autorais (©) e não podem ser usadas sem indicar o link do nosso site (',
+        pillOwnOs: 'Software próprio',
+        osHeading: 'Nosso software',
+        osCopyPrefix: 'Agora temos nosso próprio sistema operacional para o aplicativo:',
+        osCopySuffix: 'Ele está em desenvolvimento ativo e em fase contínua de melhoria.',
+        articlesHeading: 'Seções e artigos do arquivo',
+        backHome: '← Voltar à página inicial',
+        footerCopyright: '© 2026 GALP (Arquivo Global de Espaços Liminares) Todos os direitos reservados.',
+        eggPopover: 'Recomendamos ativar o easter egg do ovo com o tema Escuro, Ano Novo ou Máscara de gás',
+        eggErrSub: 'Erro temporário do servidor ao carregar o módulo do easter egg.',
+        lvl01Title: 'Nível 0.1',
+        lvl01Tag: 'Classe de perigo: 4',
+        lvl01Desc: 'Classe de perigo: 4 • Água de amêndoas: Sim',
+        lvl01Body: '<p>O Nível <span class="c-yellow">0.1</span> é um subnível perigoso entre os Níveis 0 e 1. Todo o espaço tem tom amarelo-alaranjado, papel de parede rasgado e carpete sujo. Quanto mais você avança, mais destruído o nível parece.</p><p>A cada 4 horas todas as luzes se apagam e entidades surgem no escuro. Para sair, encontre uma porta de vidro que leva ao Nível <span class="c-yellow">1.1</span>.</p><p>Classe de perigo: <span class="c-red">4</span><br />Água de amêndoas: <span class="c-green">Sim</span></p><h3>Saídas:</h3><ul><li>Para chegar ao Nível <span class="c-yellow">1</span>, procure paredes ou pisos “incomuns”.</li><li>Para voltar ao Nível <span class="c-yellow">0</span>, siga na direção em que lâmpadas e paredes ficam amarelas.</li><li>Raramente é possível acessar o <span class="c-yellow">Hub</span> por papel de parede cinza ou portas metálicas duplas.</li><li>Não entre em portas marcadas EXIT — é uma armadilha para o Nível <span class="c-red">O Fim</span>.</li><li>Para ir ao Nível <span class="c-yellow">2</span>, procure carpete molhado com água quente pingando e siga o som do vapor.</li></ul>',
+        lvl37Title: 'Nível 37',
+        lvl37Tag: 'Classe de perigo: 1',
+        lvl37Desc: 'Classe de perigo: 1 • Água de amêndoas: Sim (muito rara) • Suprimentos: Sim (muito raros)',
+        lvl37Body: '<p>O Nível 37 é uma vasta rede de salas, corredores e salões cheios de água morna e revestidos de azulejos brancos. Não é recomendável beber essa água pelo alto teor de cloro e possível presença de Dor Líquida. Entidades são raras (na maioria Hidrólitos seguros e Guias prestativos).</p><p>Classe de perigo: <span class="c-green">1</span><br />Água de amêndoas: <span class="c-green">Sim</span> <span class="c-red">(muito rara)</span><br />Outros suprimentos: <span class="c-green">Sim</span> <span class="c-red">(muito raros)</span></p><h3>Saídas:</h3><ul><li>Mergulhar no ponto mais escuro do fundo de uma piscina funda pode levar ao Nível <span class="c-yellow">7</span> (muito mais perigoso!).</li><li>Portas metálicas comuns às vezes levam ao Nível <span class="c-yellow">34</span> ou de volta ao Nível <span class="c-yellow">0</span>.</li></ul>',
+        lvlHubTitle: 'O Hub',
+        lvlHubTag: 'Classe de perigo: -1',
+        lvlHubDesc: 'Classe de perigo: -1 • Água de amêndoas: Sim • Suprimentos: Sim',
+        lvlHubBody: '<p>O Hub parece um túnel subterrâneo ou estacionamento de concreto sem fim com inúmeras portas levando a vários níveis.</p><p>O clima aqui é sempre fresco. Algumas portas ficam trancadas e suas chaves estão espalhadas por outros níveis. Grupos de pesquisadores mantêm postos aqui, e qualquer agressão é punida pelo próprio nível.</p><p>Classe de perigo: <span class="c-green">-1</span><br />Água de amêndoas: <span class="c-green">Sim</span><br />Outros suprimentos: <span class="c-green">Sim</span></p><p>Na nossa visão, este é o nível mais importante e seguro.</p><p>Viajantes se reúnem aqui para trocar suprimentos, remédios e Água de Amêndoas. Se chegar aqui, fique ao menos algumas semanas.</p>',
+        lvlEndTitle: 'Nível 9223372036854775999',
+        lvlEndTag: 'Classe de perigo: 4',
+        lvlEndDesc: 'Classe de perigo: 4 • Água de amêndoas: Não • Suprimentos: Não',
+        lvlEndBody: '<p>O Nível 9223372036854775999 é um dos níveis mais misteriosos das Backrooms e teoricamente pode ser o último, embora pouco se saiba sobre ele.</p><p>É formado por escadas circulares de concreto ao redor de um pilar central de concreto, sem grandes grupos presentes.</p><p>Classe de perigo: <span class="c-red">4</span><br />Água de amêndoas: <span class="c-red">Não</span><br />Outros suprimentos: <span class="c-red">Não</span></p><p>Não há entidades conhecidas, mas diz a lenda que no último degrau existe um Guardião da Fronteira que pode levá-lo de volta à realidade ou apagá-lo. Mantenha a calma e a humanidade.</p><p>Ainda não há mais informações disponíveis...</p>',
+        lvlRunTitle: 'Nível !',
+        lvlRunTag: 'Classe de perigo: +5',
+        lvlRunDesc: 'Classe de perigo: +5 • Água de amêndoas: Sim • Suprimentos: Sim',
+        lvlRunBody: '<p>Um dos níveis mais famosos e perigosos das Backrooms. Uma sirene toca imediatamente ao entrar e uma horda de entidades aparece cerca de 100 metros atrás de você em um corredor hospitalar iluminado de vermelho com camas e macas.</p><p>O corredor tem cerca de 10 quilômetros. Corra até o final e feche as portas de saída atrás de você (geralmente levam ao Nível 4 ou ao Hub).</p><p>Classe de perigo: <span class="c-red">+5</span><br />Água de amêndoas: <span class="c-green">Sim</span><br />Outros suprimentos: <span class="c-green">Sim</span></p><p>Não pare nem por um segundo.</p>',
+        lvlFunTitle: 'Nível Diversão',
+        lvlFunTag: 'Classe de perigo: 5',
+        lvlFunDesc: 'Classe de perigo: 5 • Água de amêndoas: Sim • Suprimentos: Sim',
+        lvlFunBody: '<p>À primeira vista parece um salão de festas infinito com toalhas coloridas, bolos, doces, balões, confetes e música infantil repetitiva e perturbadora.</p><p>Nada é o que parece — os Partygoers perseguem imediatamente qualquer recém-chegado.</p><p>Classe de perigo: <span class="c-red">5</span><br />Água de amêndoas: <span class="c-green">Sim</span> <span class="c-yellow">(Atenção: copos sobre as mesas não têm água segura!)</span><br />Outros suprimentos: <span class="c-green">Sim</span> <span class="c-yellow">(Suprimentos seguros ficam apenas em mochilas abandonadas)</span></p><h3>Saídas:</h3><p>Dica pessoal: tente fazer no-clip imediatamente pelas texturas para um nível mais seguro.</p>',
+        lvlFunPlusTitle: 'Nível Diversão+',
+        lvlFunPlusTag: 'Classe de perigo: +5',
+        lvlFunPlusDesc: 'Classe de perigo: +5 • Água de amêndoas: Sim • Suprimentos: Sim',
+        lvlFunPlusBody: '<p>Por fora parece um labirinto infinito de salões de festa com cores supersaturadas que causam dor de cabeça e cheiro enjoativo de açúcar velho e plástico. A chance de fuga é menor que 1%.</p><p>O Nível Diversão+ age como uma armadilha com alucinações visuais e sonoras — risadas distantes, balões estourando e músicas infantis familiares — para enganar viajantes.</p><p>Classe de perigo: <span class="c-red">+5</span><br />Água de amêndoas: <span class="c-green">Sim</span> <span class="c-yellow">(Atenção: copos sobre as mesas não têm água segura!)</span><br />Outros suprimentos: <span class="c-green">Sim</span> <span class="c-yellow">(Suprimentos seguros ficam apenas em mochilas abandonadas)</span></p>',
+        privacyTitle: 'Política de Privacidade (EM DESENVOLVIMENTO)',
+        privacyTag: 'Documento do arquivo',
+        privacyDesc: 'Seção em preparação para publicação • GALP / galpOS',
+        privacyBody: '<p>Status: <span class="c-yellow">EM DESENVOLVIMENTO</span></p><p>A política de privacidade completa do <strong>GALP</strong> e do sistema <strong>galpOS</strong> está sendo preparada e ampliada.</p><h3>O que será descrito na versão final:</h3><ul><li>Quais dados são usados para verificação de acesso e serviços do arquivo.</li><li>Como as configurações locais (como tema, idioma e cache) são armazenadas.</li><li>Regras para links externos e materiais do projeto.</li></ul>',
+      },
+      ko: {
+        htmlLang: 'ko',
+        cmdMonitor: '명령 모니터',
+        skipBeta: 'galpOS 설치 건너뛰기 (베타 전용)',
+        themeLabel: '화면 테마:',
+        themeDark: '다크',
+        themeLight: '라이트',
+        themeYellow: '옐로우',
+        themeNewYear: '새해',
+        themeGasmask: '방독면',
+        langLabel: '언어 / Language:',
+        part1: '1부',
+        part2: '2부 (0.5)',
+        cmdWaiting: '명령 실행 대기 중...',
+        installStage: 'galpOS 0.8.6 설치 중',
+        unpackStage: 'galpOS 파일 압축 해제 중',
+        verifyStage: 'galpOS 파일 확인 중',
+        bootStage: 'galpOS 0.8.6 시작 중',
+        connectorTitle: 'galpConnectorSystem 1.0 서버 연결 확인 중',
+        statusNoReply: '상태: 서버가 응답하지 않음',
+        statusReply: '상태: 서버 응답 완료',
+        connectorInfo: '서버가 개발 중입니다. 계속하려면 아래 화살표를 클릭하세요',
+        antibotTitle: '봇 방지 확인 galpAntiBot 3.0',
+        antibotWait: '서버 응답 대기 중...',
+        extraCheckTitle: '추가 확인 galpAntiBot 3.0',
+        dialSec: '5.0 초',
+        hold5s: '5초간 길게 누르기',
+        holdErr: '5개의 눈금이 모두 채워질 때까지 버튼을 5초 동안 계속 누르고 계세요.',
+        launchingApp: 'GALP 앱 실행 중',
+        systemWord: '시스템',
+        betaWord: '베타',
+        betaRunningTail: '이(가) 실행 중입니다. 아직 완전하거나 안정적인 버전이 아니므로 오류가 발생할 수 있습니다.',
+        navTitle: 'GALP 탐색',
+        levelFilters: '레벨 필터',
+        all: '전체',
+        yes: '있음',
+        no: '없음',
+        dangerMulti: '위험 등급 (복수 선택 가능):',
+        almondLabel: '아몬드 워터:',
+        suppliesLabel: '물자:',
+        filtersOff: '필터 꺼짐 — 모든 레벨이 표시됩니다.',
+        reset: '초기화',
+        resetFiltersBtn: '✕ 필터 초기화',
+        filterEmpty: '선택한 조건에 맞는 레벨이 없습니다. 필터를 변경하거나 초기화하세요.',
+        homePage: '홈 페이지',
+        pillArchive: '아카이브 2026 - 2027',
+        pillReal: '실제 리미널 스페이스에 관하여',
+        pillPoweredBy: 'galpOS 기반',
+        heroTitle: '글로벌 리미널 스페이스 아카이브',
+        pillQuickJump: '빠른 이동',
+        jumpPrefix: '주요 정보 섹션으로 바로 이동하려면 클릭:',
+        jumpHere: '여기',
+        welcomeHeading: '아카이브에 오신 것을 환영합니다!',
+        welcomeCopy1: '환영합니다! 저희는 Backrooms, Dreamcore, Weirdcore, Traumacore를 다루는 최초의 앱이자 웹사이트입니다.',
+        welcomeInfo: '저희는 리미널 스페이스를 마케팅이나 과장이 아닌 실제 물리적 공간으로 기록하고 소개합니다',
+        welcomeCopyright: '일부 정보와 이미지는 저작권(©)의 보호를 받으며, 당사 사이트 링크 표기 없이 무단 사용할 수 없습니다 (',
+        pillOwnOs: '자체 소프트웨어',
+        osHeading: '자체 소프트웨어',
+        osCopyPrefix: '이제 앱 전용 자체 운영체제를 탑재했습니다:',
+        osCopySuffix: '현재 활발히 개발 및 개선 단계에 있습니다.',
+        articlesHeading: '아카이브 섹션 및 문서',
+        backHome: '← 홈으로 돌아가기',
+        footerCopyright: '© 2026 GALP (글로벌 리미널 스페이스 아카이브) All rights reserved.',
+        eggPopover: '달걀 이스터에그는 다크, 새해 또는 방독면 테마에서 실행하는 것을 권장합니다',
+        eggErrSub: '이스터에그 모듈을 불러오는 중 일시적인 서버 오류가 발생했습니다.',
+        lvl01Title: '레벨 0.1',
+        lvl01Tag: '위험 등급: 4',
+        lvl01Desc: '위험 등급: 4 • 아몬드 워터: 있음',
+        lvl01Body: '<p>레벨 <span class="c-yellow">0.1</span>은 레벨 0과 1 사이에 위치한 위험한 하위 레벨입니다. 공간 전체가 노란빛이 도는 주황색이며 찢어진 벽지와 더러운 카펫이 펼쳐져 있습니다. 안쪽으로 갈수록 훼손이 심해집니다.</p><p>4시간마다 모든 조명이 꺼지고 어둠 속에서 엔티티들이 나타납니다. 탈출하려면 레벨 <span class="c-yellow">1.1</span>로 이어지는 유리문을 찾아야 합니다.</p><p>위험 등급: <span class="c-red">4</span><br />아몬드 워터: <span class="c-green">있음</span></p><h3>출구:</h3><ul><li>레벨 <span class="c-yellow">1</span>로 가려면 “비정상적인” 벽이나 바닥을 찾으세요.</li><li>레벨 <span class="c-yellow">0</span>으로 돌아가려면 조명과 벽이 노랗게 변하는 방향으로 이동하세요.</li><li>드물게 회색 벽지나 이중 철문을 통해 <span class="c-yellow">허브(Hub)</span>에 도달할 수 있습니다.</li><li>EXIT 표시가 된 문은 레벨 <span class="c-red">디 엔드</span>로 가는 함정이므로 들어가지 마세요.</li><li>레벨 <span class="c-yellow">2</span>로 가려면 천장에서 뜨거운 물이 떨어지는 젖은 카펫을 찾아 증기 소리를 따라가세요.</li></ul>',
+        lvl37Title: '레벨 37',
+        lvl37Tag: '위험 등급: 1',
+        lvl37Desc: '위험 등급: 1 • 아몬드 워터: 있음 (매우 드묾) • 물자: 있음 (매우 드묾)',
+        lvl37Body: '<p>레벨 37은 따뜻한 물이 차 있고 하얀 세라믹 타일로 덮인 방, 복도, 홀이 끝없이 연결된 거대한 공간입니다. 높은 염소 농도와 액체 고통이 섞여 있을 위험 때문에 물을 마시는 것은 금물입니다. 엔티티는 드물며 대부분 안전한 하이드로라이트와 친절한 가이드가 나타납니다.</p><p>위험 등급: <span class="c-green">1</span><br />아몬드 워터: <span class="c-green">있음</span> <span class="c-red">(매우 드묾)</span><br />기타 물자: <span class="c-green">있음</span> <span class="c-red">(매우 드묾)</span></p><h3>출구:</h3><ul><li>깊은 수영장 바닥의 가장 어두운 지점으로 잠수하면 레벨 <span class="c-yellow">7</span>로 이동할 수 있습니다 (훨씬 위험합니다!).</li><li>일반 금속 문은 때때로 레벨 <span class="c-yellow">34</span>나 레벨 <span class="c-yellow">0</span>으로 이어집니다.</li></ul>',
+        lvlHubTitle: '레벨 허브',
+        lvlHubTag: '위험 등급: -1',
+        lvlHubDesc: '위험 등급: -1 • 아몬드 워터: 있음 • 물자: 있음',
+        lvlHubBody: '<p>허브는 여러 레벨로 통하는 수많은 문이 늘어선 끝없는 지하 터널 또는 콘크리트 주차장처럼 보입니다.</p><p>이곳은 항상 서늘합니다. 일부 문은 잠겨 있으며 열쇠는 다른 레벨에 흩어져 있습니다. 탐사대들이 자주 주둔하며, 모든 폭력 행위는 레벨 자체에 의해 제재됩니다.</p><p>위험 등급: <span class="c-green">-1</span><br />아몬드 워터: <span class="c-green">있음</span><br />기타 물자: <span class="c-green">있음</span></p><p>가장 중요하고 안전한 레벨로 꼽힙니다.</p><p>많은 방랑자들이 이곳에 모여 물자, 의약품, 아몬드 워터를 교환합니다. 이곳에 도착했다면 최소 몇 주간 머무는 것을 권합니다.</p>',
+        lvlEndTitle: '레벨 9223372036854775999',
+        lvlEndTag: '위험 등급: 4',
+        lvlEndDesc: '위험 등급: 4 • 아몬드 워터: 없음 • 물자: 없음',
+        lvlEndBody: '<p>레벨 9223372036854775999는 백룸에서 가장 신비로운 레벨 중 하나로 이론상 마지막 레벨일 수 있으나 알려진 바가 거의 없습니다.</p><p>중앙 콘크리트 기둥을 둘러싼 나선형 콘크리트 계단으로만 이루어져 있습니다.</p><p>위험 등급: <span class="c-red">4</span><br />아몬드 워터: <span class="c-red">없음</span><br />기타 물자: <span class="c-red">없음</span></p><p>엔티티는 보고되지 않았으나 마지막 계단에 경계 수호자가 서 있어 현실로 돌려보내거나 존재를 지운다는 전설이 있습니다. 침착함과 인간성을 잃지 마세요.</p><p>현재까지 추가 정보는 알려져 있지 않습니다...</p>',
+        lvlRunTitle: '레벨 !',
+        lvlRunTag: '위험 등급: +5',
+        lvlRunDesc: '위험 등급: +5 • 아몬드 워터: 있음 • 물자: 있음',
+        lvlRunBody: '<p>백룸에서 가장 악명 높고 위험한 레벨 중 하나입니다. 진입 즉시 사이렌이 울리며, 붉은 조명이 비추는 병원 복도 뒤편 약 100미터 거리에서 수많은 엔티티 무리가 추격해 옵니다.</p><p>복도의 길이는 약 10km입니다. 끝까지 전력으로 달려 출구 문을 통과한 뒤 즉시 문을 닫아야 합니다 (보통 레벨 4 또는 허브로 이어집니다).</p><p>위험 등급: <span class="c-red">+5</span><br />아몬드 워터: <span class="c-green">있음</span><br />기타 물자: <span class="c-green">있음</span></p><p>단 1초도 멈추지 마세요.</p>',
+        lvlFunTitle: '레벨 펀',
+        lvlFunTag: '위험 등급: 5',
+        lvlFunDesc: '위험 등급: 5 • 아몬드 워터: 있음 • 물자: 있음',
+        lvlFunBody: '<p>겉보기에는 화려한 식탁보, 케이크, 사탕, 풍선, 색종이 조각, 그리고 기괴하게 반복되는 동요가 흐르는 끝없는 생일 파티 홀처럼 보입니다.</p><p>하지만 모든 것은 속임수이며 파티고어들이 침입자를 즉시 추격합니다.</p><p>위험 등급: <span class="c-red">5</span><br />아몬드 워터: <span class="c-green">있음</span> <span class="c-yellow">(주의: 테이블 위 컵에 담긴 물은 안전하지 않습니다!)</span><br />기타 물자: <span class="c-green">있음</span> <span class="c-yellow">(안전한 물자는 버려진 배낭 속에만 있습니다)</span></p><h3>출구:</h3><p>개인적인 조언: 진입 직후 텍스처를 통과하는 노클립으로 더 안전한 레벨로 탈출을 시도하세요.</p>',
+        lvlFunPlusTitle: '레벨 펀+',
+        lvlFunPlusTag: '위험 등급: +5',
+        lvlFunPlusDesc: '위험 등급: +5 • 아몬드 워터: 있음 • 물자: 있음',
+        lvlFunPlusBody: '<p>두통을 유발할 정도로 과포화된 원색과 상한 설탕·오래된 플라스틱 냄새가 가득한 끝없는 파티 미로입니다. 탈출 확률은 1% 미만입니다.</p><p>레벨 펀+은 벽 너머의 웃음소리, 풍선 터지는 소리, 익숙한 동요 같은 시청각 환각으로 방랑자를 유인하는 덫처럼 작동합니다.</p><p>위험 등급: <span class="c-red">+5</span><br />아몬드 워터: <span class="c-green">있음</span> <span class="c-yellow">(주의: 테이블 위 컵에 담긴 물은 안전하지 않습니다!)</span><br />기타 물자: <span class="c-green">있음</span> <span class="c-yellow">(안전한 물자는 버려진 배낭 속에만 있습니다)</span></p>',
+        privacyTitle: '개인정보 처리방침 (개발 중)',
+        privacyTag: '아카이브 문서',
+        privacyDesc: '공개 준비 중인 섹션 • GALP / galpOS',
+        privacyBody: '<p>상태: <span class="c-yellow">개발 중</span></p><p><strong>GALP</strong> 앱과 <strong>galpOS</strong> 운영체제의 전체 개인정보 처리방침을 현재 작성 및 보완 중입니다.</p><h3>최종 버전에 포함될 내용:</h3><ul><li>접근 확인 및 아카이브 서비스 운영에 사용되는 데이터.</li><li>로컬 설정(예: 화면 테마, 언어 및 캐시)의 저장 방식.</li><li>외부 링크 및 프로젝트 자료 이용 규칙.</li></ul>',
+      },
+      it: {
+        htmlLang: 'it',
+        cmdMonitor: 'Monitor comandi',
+        skipBeta: 'Salta installazione galpOS (solo Beta)',
+        themeLabel: 'Tema grafico:',
+        themeDark: 'Scuro',
+        themeLight: 'Chiaro',
+        themeYellow: 'Giallo',
+        themeNewYear: 'Capodanno',
+        themeGasmask: 'Maschera antigas',
+        langLabel: 'Lingua / Мова:',
+        part1: 'Parte 1',
+        part2: 'Parte 2 (0.5)',
+        cmdWaiting: 'In attesa dei comandi...',
+        installStage: 'Installazione di galpOS 0.8.6',
+        unpackStage: 'Estrazione dei file di galpOS',
+        verifyStage: 'Verifica dei file di galpOS',
+        bootStage: 'Avvio di galpOS 0.8.6',
+        connectorTitle: 'Verifica connessione al server galpConnectorSystem 1.0',
+        statusNoReply: 'Stato: il server non ha risposto',
+        statusReply: 'Stato: il server ha risposto',
+        connectorInfo: 'Il server è in fase di sviluppo, clicca sulla freccia qui sotto per continuare',
+        antibotTitle: 'Controllo anti-bot galpAntiBot 3.0',
+        antibotWait: 'In attesa di risposta dal server...',
+        extraCheckTitle: 'Verifica aggiuntiva galpAntiBot 3.0',
+        dialSec: '5.0 s',
+        hold5s: 'Tieni premuto 5 sec',
+        holdErr: 'Tieni premuto il pulsante per 5 secondi continui fino al riempimento di tutti i 5 segmenti.',
+        launchingApp: 'Avvio app GALP',
+        systemWord: 'Sistema',
+        betaWord: 'Beta',
+        betaRunningTail: 'è avviato. Questa non è una versione completa né stabile — potrebbero verificarsi errori.',
+        navTitle: 'Navigazione GALP',
+        levelFilters: 'Filtri livelli',
+        all: 'Tutti',
+        yes: 'Sì',
+        no: 'No',
+        dangerMulti: 'Classe di pericolo (scelta multipla):',
+        almondLabel: 'Acqua di mandorle:',
+        suppliesLabel: 'Provviste:',
+        filtersOff: 'Filtri disattivati — mostrati tutti i livelli.',
+        reset: 'Ripristina',
+        resetFiltersBtn: '✕ Ripristina filtri',
+        filterEmpty: 'Nessun livello trovato con i criteri selezionati. Modifica o ripristina i filtri.',
+        homePage: 'Pagina iniziale',
+        pillArchive: 'Archivio 2026 - 2027',
+        pillReal: 'Sugli spazi liminali reali',
+        pillPoweredBy: 'Basato su galpOS',
+        heroTitle: 'Archivio Globale degli Spazi Liminali',
+        pillQuickJump: 'Accesso rapido',
+        jumpPrefix: 'Per passare alla sezione principale delle informazioni clicca',
+        jumpHere: 'QUI',
+        welcomeHeading: 'Benvenuti nell’Archivio!',
+        welcomeCopy1: 'Benvenuti! Siamo la prima app e sito web dedicato a Backrooms, Dreamcore, Weirdcore e Traumacore.',
+        welcomeInfo: 'Descriviamo gli spazi liminali come luoghi fisici reali, non come marketing o inganno',
+        welcomeCopyright: 'Alcune informazioni o immagini sono protette da copyright (©) e non possono essere riutilizzate senza citare il link al nostro sito (',
+        pillOwnOs: 'Software proprietario',
+        osHeading: 'Il nostro software',
+        osCopyPrefix: 'Ora disponiamo del nostro sistema operativo per l’app:',
+        osCopySuffix: 'È in sviluppo attivo e in continuo miglioramento.',
+        articlesHeading: 'Sezioni e articoli dell’archivio',
+        backHome: '← Torna alla pagina iniziale',
+        footerCopyright: '© 2026 GALP (Archivio Globale degli Spazi Liminali) Tutti i diritti riservati.',
+        eggPopover: 'Consigliamo di avviare l’easter egg dell’uovo con il tema Scuro, Capodanno o Maschera antigas',
+        eggErrSub: 'Errore temporaneo del server durante il caricamento del modulo easter egg.',
+        lvl01Title: 'Livello 0.1',
+        lvl01Tag: 'Classe di pericolo: 4',
+        lvl01Desc: 'Classe di pericolo: 4 • Acqua di mandorle: Sì',
+        lvl01Body: '<p>Il Livello <span class="c-yellow">0.1</span> è un sottolivello pericoloso tra i Livelli 0 e 1. L’intero ambiente ha una tinta giallo-arancio, carta da parati strappata e moquette sporca. Più si avanza, più il livello appare deteriorato.</p><p>Ogni 4 ore tutte le luci si spengono e nel buio compaiono entità. Per uscire, trova una porta a vetri verso il Livello <span class="c-yellow">1.1</span>.</p><p>Classe di pericolo: <span class="c-red">4</span><br />Acqua di mandorle: <span class="c-green">Sì</span></p><h3>Uscite:</h3><ul><li>Per raggiungere il Livello <span class="c-yellow">1</span>, cerca pareti o pavimenti “anomali”.</li><li>Per tornare al Livello <span class="c-yellow">0</span>, segui la direzione in cui lampade e pareti diventano gialle.</li><li>Raramente puoi accedere all’<span class="c-yellow">Hub</span> tramite carta da parati grigia o doppie porte metalliche.</li><li>Non entrare nelle porte con scritto EXIT — è una trappola verso il Livello <span class="c-red">La Fine</span>.</li><li>Per il Livello <span class="c-yellow">2</span>, cerca moquette bagnata da acqua calda e segui il suono del vapore.</li></ul>',
+        lvl37Title: 'Livello 37',
+        lvl37Tag: 'Classe di pericolo: 1',
+        lvl37Desc: 'Classe di pericolo: 1 • Acqua di mandorle: Sì (molto rara) • Provviste: Sì (molto rare)',
+        lvl37Body: '<p>Il Livello 37 è una vasta rete di stanze, corridoi e sale piene di acqua tiepida e rivestite di piastrelle bianche in ceramica. Bere quest’acqua è fortemente sconsigliato per l’alto contenuto di cloro e la possibile presenza di Dolore Liquido. Le entità sono rare (soprattutto Idroliti innocui e Guide amichevoli).</p><p>Classe di pericolo: <span class="c-green">1</span><br />Acqua di mandorle: <span class="c-green">Sì</span> <span class="c-red">(molto rara)</span><br />Altre provviste: <span class="c-green">Sì</span> <span class="c-red">(molto rare)</span></p><h3>Uscite:</h3><ul><li>Immergersi nel punto più scuro sul fondo di una piscina profonda può condurre al Livello <span class="c-yellow">7</span> (molto più pericoloso!).</li><li>Comuni porte metalliche portano talvolta al Livello <span class="c-yellow">34</span> o indietro al Livello <span class="c-yellow">0</span>.</li></ul>',
+        lvlHubTitle: 'L’Hub',
+        lvlHubTag: 'Classe di pericolo: -1',
+        lvlHubDesc: 'Classe di pericolo: -1 • Acqua di mandorle: Sì • Provviste: Sì',
+        lvlHubBody: '<p>L’Hub appare come un infinito tunnel sotterraneo o parcheggio in cemento con innumerevoli porte verso diversi livelli.</p><p>Qui fa sempre fresco. Alcune porte sono chiuse a chiave e le chiavi si trovano in altri livelli. Gruppi di esploratori mantengono spesso un presidio e ogni aggressione è punita dal livello stesso.</p><p>Classe di pericolo: <span class="c-green">-1</span><br />Acqua di mandorle: <span class="c-green">Sì</span><br />Altre provviste: <span class="c-green">Sì</span></p><p>È uno dei livelli più importanti e sicuri.</p><p>Qui i viaggiatori si incontrano per scambiare provviste, medicinali e Acqua di Mandorle. Se ci arrivi, fermati almeno qualche settimana.</p>',
+        lvlEndTitle: 'Livello 9223372036854775999',
+        lvlEndTag: 'Classe di pericolo: 4',
+        lvlEndDesc: 'Classe di pericolo: 4 • Acqua di mandorle: No • Provviste: No',
+        lvlEndBody: '<p>Il Livello 9223372036854775999 è uno dei livelli più misteriosi delle Backrooms e in teoria potrebbe essere l’ultimo, anche se se ne sa ancora pochissimo.</p><p>È composto da scale circolari in cemento attorno a un pilastro centrale senza fazioni presenti.</p><p>Classe di pericolo: <span class="c-red">4</span><br />Acqua di mandorle: <span class="c-red">No</span><br />Altre provviste: <span class="c-red">No</span></p><p>Non risultano entità, ma la leggenda parla di un Guardiano del Confine sull’ultimo gradino che può riportarti alla realtà o cancellarti. Mantieni lucidità e umanità.</p><p>Al momento non sono note altre informazioni...</p>',
+        lvlRunTitle: 'Livello !',
+        lvlRunTag: 'Classe di pericolo: +5',
+        lvlRunDesc: 'Classe di pericolo: +5 • Acqua di mandorle: Sì • Provviste: Sì',
+        lvlRunBody: '<p>Uno dei livelli più celebri e pericolosi delle Backrooms. Appena entrati parte una sirena e un’orda di entità appare a circa 100 metri dietro di te lungo un corridoio ospedaliero illuminato di rosso con letti e barelle.</p><p>Il corridoio è lungo circa 10 chilometri. Corri fino alle porte d’uscita in fondo e chiudile dietro di te (di solito conducono al Livello 4 o all’Hub).</p><p>Classe di pericolo: <span class="c-red">+5</span><br />Acqua di mandorle: <span class="c-green">Sì</span><br />Altre provviste: <span class="c-green">Sì</span></p><p>Non fermarti nemmeno per un secondo.</p>',
+        lvlFunTitle: 'Livello Divertimento',
+        lvlFunTag: 'Classe di pericolo: 5',
+        lvlFunDesc: 'Classe di pericolo: 5 • Acqua di mandorle: Sì • Provviste: Sì',
+        lvlFunBody: '<p>A prima vista sembra un’infinita sala per feste di compleanno con tovaglie colorate, torte, dolci, palloncini, coriandoli e inquietante musica per bambini in loop.</p><p>Ma nulla è ciò che sembra — i Partygoer inseguono immediatamente ogni nuovo arrivato.</p><p>Classe di pericolo: <span class="c-red">5</span><br />Acqua di mandorle: <span class="c-green">Sì</span> <span class="c-yellow">(Attenzione: i bicchieri sui tavoli non contengono acqua sicura!)</span><br />Altre provviste: <span class="c-green">Sì</span> <span class="c-yellow">(Provviste sicure solo negli zaini abbandonati)</span></p><h3>Uscite:</h3><p>Consiglio personale: prova subito a fare no-clip attraverso le pareti verso un livello più sicuro.</p>',
+        lvlFunPlusTitle: 'Livello Divertimento+',
+        lvlFunPlusTag: 'Classe di pericolo: +5',
+        lvlFunPlusDesc: 'Classe di pericolo: +5 • Acqua di mandorle: Sì • Provviste: Sì',
+        lvlFunPlusBody: '<p>Un labirinto infinito di sale per feste dai colori ipersaturi che provocano forti emicranie, odore dolciastro di zucchero avariato e plastica vecchia. La probabilità di fuga è inferiore all’1%.</p><p>Il Livello Divertimento+ agisce come una trappola con allucinazioni uditive e visive — risate lontane, palloncini che scoppiano e motivetti familiari — per ingannare i viaggiatori.</p><p>Classe di pericolo: <span class="c-red">+5</span><br />Acqua di mandorle: <span class="c-green">Sì</span> <span class="c-yellow">(Attenzione: i bicchieri sui tavoli non contengono acqua sicura!)</span><br />Altre provviste: <span class="c-green">Sì</span> <span class="c-yellow">(Provviste sicure solo negli zaini abbandonati)</span></p>',
+        privacyTitle: 'Informativa sulla privacy (IN SVILUPPO)',
+        privacyTag: 'Documento d’archivio',
+        privacyDesc: 'Sezione in preparazione per la pubblicazione • GALP / galpOS',
+        privacyBody: '<p>Stato: <span class="c-yellow">IN SVILUPPO</span></p><p>L’informativa completa sulla privacy per l’app <strong>GALP</strong> e il sistema <strong>galpOS</strong> è attualmente in fase di stesura.</p><h3>Contenuti previsti nella versione finale:</h3><ul><li>Quali dati vengono usati per la verifica dell’accesso e i servizi dell’archivio.</li><li>Come vengono salvate le impostazioni locali (tema, lingua e cache).</li><li>Regole per link esterni e materiali del progetto.</li></ul>',
+      },
+      tr: {
+        htmlLang: 'tr',
+        cmdMonitor: 'Komut Monitörü',
+        skipBeta: 'galpOS kurulumunu atla (yalnızca Beta)',
+        themeLabel: 'Görünüm teması:',
+        themeDark: 'Koyu',
+        themeLight: 'Açık',
+        themeYellow: 'Sarı',
+        themeNewYear: 'Yılbaşı',
+        themeGasmask: 'Gaz Maskesi',
+        langLabel: 'Dil / Мова:',
+        part1: '1. Bölüm',
+        part2: '2. Bölüm (0.5)',
+        cmdWaiting: 'Komutların başlatılması bekleniyor...',
+        installStage: 'galpOS 0.8.6 kuruluyor',
+        unpackStage: 'galpOS dosyaları çıkarılıyor',
+        verifyStage: 'galpOS dosyaları doğrulanıyor',
+        bootStage: 'galpOS 0.8.6 başlatılıyor',
+        connectorTitle: 'galpConnectorSystem 1.0 sunucu bağlantısı kontrol ediliyor',
+        statusNoReply: 'Durum: sunucu yanıt vermedi',
+        statusReply: 'Durum: sunucu yanıt verdi',
+        connectorInfo: 'Sunucu geliştirme aşamasında, devam etmek için aşağıdaki oka tıklayın',
+        antibotTitle: 'Bot doğrulaması galpAntiBot 3.0',
+        antibotWait: 'Sunucu yanıtı bekleniyor...',
+        extraCheckTitle: 'Ek doğrulama galpAntiBot 3.0',
+        dialSec: '5.0 sn',
+        hold5s: '5 sn basılı tut',
+        holdErr: '5 bölmenin tamamı dolana kadar düğmeyi kesintisiz 5 saniye basılı tutun.',
+        launchingApp: 'GALP uygulaması başlatılıyor',
+        systemWord: 'Sistem',
+        betaWord: 'Beta',
+        betaRunningTail: 'çalıştırılıyor. Bu tam veya kararlı bir sürüm değildir — hatalar oluşabilir.',
+        navTitle: 'GALP Gezintisi',
+        levelFilters: 'Seviye Filtreleri',
+        all: 'Tümü',
+        yes: 'Var',
+        no: 'Yok',
+        dangerMulti: 'Tehlike sınıfı (birden fazla seçilebilir):',
+        almondLabel: 'Badem Suyu:',
+        suppliesLabel: 'Erzak:',
+        filtersOff: 'Filtreler kapalı — tüm seviyeler gösteriliyor.',
+        reset: 'Sıfırla',
+        resetFiltersBtn: '✕ Filtreleri sıfırla',
+        filterEmpty: 'Seçilen ölçütlere uygun seviye bulunamadı. Filtreleri değiştirin veya sıfırlayın.',
+        homePage: 'Ana Sayfa',
+        pillArchive: 'Arşiv 2026 - 2027',
+        pillReal: 'Gerçek liminal mekânlar hakkında',
+        pillPoweredBy: 'galpOS tabanlı',
+        heroTitle: 'Küresel Liminal Mekânlar Arşivi',
+        pillQuickJump: 'Hızlı geçiş',
+        jumpPrefix: 'Ana bilgi bölümüne geçmek için tıklayın:',
+        jumpHere: 'BURAYA',
+        welcomeHeading: 'Arşive Hoş Geldiniz!',
+        welcomeCopy1: 'Hoş geldiniz! Backrooms, Dreamcore, Weirdcore ve Traumacore hakkında bilgi sunan ilk uygulama ve web sitesiyiz.',
+        welcomeInfo: 'Liminal mekânları pazarlama veya yanıltıcı kurgu olarak değil, gerçek fiziksel yerler olarak anlatıyoruz',
+        welcomeCopyright: 'Bazı bilgi ve görseller telif hakkı (©) ile korunmaktadır; sitemize bağlantı vermeden alınamaz (',
+        pillOwnOs: 'Özgün yazılım',
+        osHeading: 'Kendi Yazılımımız',
+        osCopyPrefix: 'Artık uygulamamız için kendi işletim sistemimize sahibiz:',
+        osCopySuffix: 'Sistem aktif geliştirme ve sürekli iyileştirme aşamasındadır.',
+        articlesHeading: 'Arşiv Bölümleri ve Makaleler',
+        backHome: '← Ana sayfaya dön',
+        footerCopyright: '© 2026 GALP (Küresel Liminal Mekânlar Arşivi) Tüm hakları saklıdır.',
+        eggPopover: 'Yumurta sürprizini Koyu, Yılbaşı veya Gaz Maskesi temasında çalıştırmanızı öneririz',
+        eggErrSub: 'Sürpriz yumurta modülü yüklenirken geçici sunucu hatası oluştu.',
+        lvl01Title: 'Seviye 0.1',
+        lvl01Tag: 'Tehlike sınıfı: 4',
+        lvl01Desc: 'Tehlike sınıfı: 4 • Badem Suyu: Var',
+        lvl01Body: '<p>Seviye <span class="c-yellow">0.1</span>, Seviye 0 ile 1 arasında tehlikeli bir alt seviyedir. Tüm mekân sarı-turuncu bir tona, yırtık duvar kâğıtlarına ve kirli bir halıya sahiptir. İlerledikçe ortam daha da harap görünür.</p><p>Her 4 saatte bir tüm ışıklar söner ve karanlıkta varlıklar ortaya çıkar. Çıkmak için Seviye <span class="c-yellow">1.1</span>’e açılan cam bir kapı bulun.</p><p>Tehlike sınıfı: <span class="c-red">4</span><br />Badem suyu: <span class="c-green">Var</span></p><h3>Çıkışlar:</h3><ul><li>Seviye <span class="c-yellow">1</span> için “olağandışı” duvar veya zeminleri arayın.</li><li>Seviye <span class="c-yellow">0</span>’a dönmek için lambaların ve duvarların sarardığı yöne gidin.</li><li>Nadiren gri duvar kâğıdı veya çift metal kapılardan <span class="c-yellow">Hub</span>’a geçilebilir.</li><li>EXIT yazan kapılara girmeyin — bu Seviye <span class="c-red">Son</span>’a götüren bir tuzaktır.</li><li>Seviye <span class="c-yellow">2</span> için tavandan sıcak su damlayan ıslak halıyı bulup buhar sesini takip edin.</li></ul>',
+        lvl37Title: 'Seviye 37',
+        lvl37Tag: 'Tehlike sınıfı: 1',
+        lvl37Desc: 'Tehlike sınıfı: 1 • Badem Suyu: Var (çok nadir) • Erzak: Var (çok nadir)',
+        lvl37Body: '<p>Seviye 37, ılık suyla dolu ve tamamen beyaz seramik fayanslarla kaplı uçsuz bucaksız oda, koridor ve salonlardan oluşan bir komplekstir. Yüksek klor ve olası Sıvı Acı nedeniyle bu suyu içmek kesinlikle önerilmez. Varlıklar nadirdir (çoğunlukla zararsız Hidrolitler ve yardımcı Rehberler).</p><p>Tehlike sınıfı: <span class="c-green">1</span><br />Badem suyu: <span class="c-green">Var</span> <span class="c-red">(çok nadir)</span><br />Diğer erzaklar: <span class="c-green">Var</span> <span class="c-red">(çok nadir)</span></p><h3>Çıkışlar:</h3><ul><li>Derin bir havuzun dibindeki en karanlık noktaya dalmak sizi Seviye <span class="c-yellow">7</span>’ye götürebilir (çok daha tehlikelidir!).</li><li>Sıradan metal kapılar bazen Seviye <span class="c-yellow">34</span>’e veya Seviye <span class="c-yellow">0</span>’a geri açılır.</li></ul>',
+        lvlHubTitle: 'Hub Seviyesi',
+        lvlHubTag: 'Tehlike sınıfı: -1',
+        lvlHubDesc: 'Tehlike sınıfı: -1 • Badem Suyu: Var • Erzak: Var',
+        lvlHubBody: '<p>Hub, farklı seviyelere açılan sayısız kapıya sahip sonsuz bir yeraltı tüneli veya beton otoparkı andırır.</p><p>Burası her zaman serindir. Bazı kapılar kilitlidir ve anahtarları diğer seviyelerde bulunur. Araştırmacı gruplar burada nöbet tutar ve her türlü saldırganlık seviyenin kendisi tarafından cezalandırılır.</p><p>Tehlike sınıfı: <span class="c-green">-1</span><br />Badem suyu: <span class="c-green">Var</span><br />Diğer erzaklar: <span class="c-green">Var</span></p><p>En önemli ve en güvenli seviyelerden biridir.</p><p>Gezginler burada erzak, ilaç ve Badem Suyu takas etmek için toplanır. Buraya ulaşırsanız en az birkaç hafta kalmanız önerilir.</p>',
+        lvlEndTitle: 'Seviye 9223372036854775999',
+        lvlEndTag: 'Tehlike sınıfı: 4',
+        lvlEndDesc: 'Tehlike sınıfı: 4 • Badem Suyu: Yok • Erzak: Yok',
+        lvlEndBody: '<p>Seviye 9223372036854775999, Backrooms’un en gizemli seviyelerinden biridir ve teorik olarak son seviye olabilir, ancak hakkında çok az şey bilinmektedir.</p><p>Ortadaki büyük bir beton sütunun etrafında dönen dairesel beton merdivenlerden oluşur.</p><p>Tehlike sınıfı: <span class="c-red">4</span><br />Badem suyu: <span class="c-red">Yok</span><br />Diğer erzaklar: <span class="c-red">Yok</span></p><p>Kayıtlı bir varlık yoktur; ancak efsaneye göre son basamakta sizi gerçekliğe döndürebilen veya silebilen bir Sınır Bekçisi bulunur. Sakinliğinizi ve insanlığınızı koruyun.</p><p>Şimdilik daha fazla bilgi bulunmamaktadır...</p>',
+        lvlRunTitle: 'Seviye !',
+        lvlRunTag: 'Tehlike sınıfı: +5',
+        lvlRunDesc: 'Tehlike sınıfı: +5 • Badem Suyu: Var • Erzak: Var',
+        lvlRunBody: '<p>Backrooms’un en bilinen ve en tehlikeli seviyelerinden biridir. Girer girmez bir siren çalar ve kırmızı ışıklarla aydınlatılmış, yatak ve sedyelerle dolu hastane koridorunda yaklaşık 100 metre arkanızdan bir varlık sürüsü belirir.</p><p>Koridor yaklaşık 10 kilometre uzunluğundadır. Sonuna kadar koşup çıkış kapılarından geçtikten sonra kapıyı arkanızdan kapatmalısınız (genellikle Seviye 4 veya Hub’a açılır).</p><p>Tehlike sınıfı: <span class="c-red">+5</span><br />Badem suyu: <span class="c-green">Var</span><br />Diğer erzaklar: <span class="c-green">Var</span></p><p>Bir saniye bile durmayın.</p>',
+        lvlFunTitle: 'Seviye Eğlence',
+        lvlFunTag: 'Tehlike sınıfı: 5',
+        lvlFunDesc: 'Tehlike sınıfı: 5 • Badem Suyu: Var • Erzak: Var',
+        lvlFunBody: '<p>İlk bakışta renkli masa örtüleri, pastalar, şekerlemeler, balonlar, konfetiler ve sürekli çalan ürkütücü çocuk müzikleriyle dolu sonsuz bir doğum günü salonuna benzer.</p><p>Ancak hiçbir şey göründüğü gibi değildir — Partygoer’lar gelen herkesi hemen kovalar.</p><p>Tehlike sınıfı: <span class="c-red">5</span><br />Badem suyu: <span class="c-green">Var</span> <span class="c-yellow">(Dikkat: masalardaki bardaklarda güvenli su yoktur!)</span><br />Diğer erzaklar: <span class="c-green">Var</span> <span class="c-yellow">(Güvenli erzak yalnızca terk edilmiş sırt çantalarındadır)</span></p><h3>Çıkışlar:</h3><p>Kişisel tavsiye: daha güvenli bir seviyeye geçmek için hemen dokuların içinden no-clip yapmayı deneyin.</p>',
+        lvlFunPlusTitle: 'Seviye Eğlence+',
+        lvlFunPlusTag: 'Tehlike sınıfı: +5',
+        lvlFunPlusDesc: 'Tehlike sınıfı: +5 • Badem Suyu: Var • Erzak: Var',
+        lvlFunPlusBody: '<p>Baş ağrısına yol açan aşırı doygun renklerle ve bayat şeker ile eski plastik kokusuyla kaplı sonsuz bir parti labirentidir. Kaçış şansı %1’in altındadır.</p><p>Seviye Eğlence+, gezginlerin dikkatini dağıtmak için duvarların ardından gelen kahkahalar, patlayan balonlar ve tanıdık çocuk şarkıları gibi işitsel ve görsel halüsinasyonlar kullanır.</p><p>Tehlike sınıfı: <span class="c-red">+5</span><br />Badem suyu: <span class="c-green">Var</span> <span class="c-yellow">(Dikkat: masalardaki bardaklarda güvenli su yoktur!)</span><br />Diğer erzaklar: <span class="c-green">Var</span> <span class="c-yellow">(Güvenli erzak yalnızca terk edilmiş sırt çantalarındadır)</span></p>',
+        privacyTitle: 'Gizlilik Politikası (GELİŞTİRİLİYOR)',
+        privacyTag: 'Arşiv belgesi',
+        privacyDesc: 'Yayın için hazırlanan bölüm • GALP / galpOS',
+        privacyBody: '<p>Durum: <span class="c-yellow">GELİŞTİRİLİYOR</span></p><p><strong>GALP</strong> uygulaması ve <strong>galpOS</strong> işletim sistemi için tam gizlilik politikası şu anda hazırlanmakta ve genişletilmektedir.</p><h3>Nihai sürümde yer alacak konular:</h3><ul><li>Erişim doğrulaması ve arşiv hizmetleri için kullanılan veriler.</li><li>Yerel ayarların (tema, dil ve önbellek gibi) nasıl saklandığı.</li><li>Dış bağlantılar ve proje materyalleriyle ilgili kurallar.</li></ul>',
+      },
     };
 
     const THEME_META_COLORS = {
@@ -3322,21 +3906,36 @@
         currentLang === 'fr' ? 'Eau' :
         currentLang === 'pl' ? 'Woda' :
         currentLang === 'ja' ? '水' :
-        currentLang === 'zh' ? '水' : 'Вода';
+        currentLang === 'zh' ? '水' :
+        currentLang === 'es' ? 'Agua' :
+        currentLang === 'pt' ? 'Água' :
+        currentLang === 'ko' ? '물' :
+        currentLang === 'it' ? 'Acqua' :
+        currentLang === 'tr' ? 'Su' : 'Вода';
       const supShort =
         currentLang === 'en' ? 'Supplies' :
         currentLang === 'de' ? 'Vorräte' :
         currentLang === 'fr' ? 'Provisions' :
         currentLang === 'pl' ? 'Zapasy' :
         currentLang === 'ja' ? '物資' :
-        currentLang === 'zh' ? '物资' : 'Припаси';
+        currentLang === 'zh' ? '物资' :
+        currentLang === 'es' ? 'Suministros' :
+        currentLang === 'pt' ? 'Suprimentos' :
+        currentLang === 'ko' ? '물자' :
+        currentLang === 'it' ? 'Provviste' :
+        currentLang === 'tr' ? 'Erzak' : 'Припаси';
       const clsShort =
         currentLang === 'en' ? 'Class' :
         currentLang === 'de' ? 'Klasse' :
         currentLang === 'fr' ? 'Classe' :
         currentLang === 'pl' ? 'Klasa' :
         currentLang === 'ja' ? 'クラス' :
-        currentLang === 'zh' ? '等级' : 'Клас';
+        currentLang === 'zh' ? '等级' :
+        currentLang === 'es' ? 'Clase' :
+        currentLang === 'pt' ? 'Classe' :
+        currentLang === 'ko' ? '등급' :
+        currentLang === 'it' ? 'Classe' :
+        currentLang === 'tr' ? 'Sınıf' : 'Клас';
 
       const badgeParts = [];
       if (selectedDangers.size > 0) badgeParts.push(`${clsShort}: ${Array.from(selectedDangers).join(', ')}`);
@@ -3377,6 +3976,21 @@
         } else if (currentLang === 'zh') {
           drawerFilterStatus.textContent = `已启用 (${summary})：找到层级 — ${matchedCards} 个。`;
           articlesSectionHeading.textContent = matchedCards > 0 ? `已筛选层级：${matchedCards} (${summary})` : `已筛选层级 (${summary})`;
+        } else if (currentLang === 'es') {
+          drawerFilterStatus.textContent = `Activo (${summary}): niveles encontrados — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Niveles filtrados: ${matchedCards} (${summary})` : `Niveles filtrados (${summary})`;
+        } else if (currentLang === 'pt') {
+          drawerFilterStatus.textContent = `Ativo (${summary}): níveis encontrados — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Níveis filtrados: ${matchedCards} (${summary})` : `Níveis filtrados (${summary})`;
+        } else if (currentLang === 'ko') {
+          drawerFilterStatus.textContent = `활성 (${summary}): 찾은 레벨 — ${matchedCards}개.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `필터링된 레벨: ${matchedCards} (${summary})` : `필터링된 레벨 (${summary})`;
+        } else if (currentLang === 'it') {
+          drawerFilterStatus.textContent = `Attivo (${summary}): livelli trovati — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Livelli filtrati: ${matchedCards} (${summary})` : `Livelli filtrati (${summary})`;
+        } else if (currentLang === 'tr') {
+          drawerFilterStatus.textContent = `Etkin (${summary}): bulunan seviyeler — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Filtrelenen seviyeler: ${matchedCards} (${summary})` : `Filtrelenen seviyeler (${summary})`;
         } else {
           drawerFilterStatus.textContent = `Активно (${summary}): знайдено рівнів — ${matchedCards}.`;
           articlesSectionHeading.textContent = matchedCards > 0 ? `Відфільтровані рівні: ${matchedCards} (${summary})` : `Відфільтровані рівні (${summary})`;
@@ -3386,7 +4000,7 @@
     }
 
     function applyLanguage(lang) {
-      currentLang = ['uk', 'en', 'de', 'fr', 'pl', 'ja', 'zh'].includes(lang) ? lang : 'uk';
+      currentLang = ['uk', 'en', 'de', 'fr', 'pl', 'ja', 'zh', 'es', 'pt', 'ko', 'it', 'tr'].includes(lang) ? lang : 'uk';
       document.documentElement.lang = t('htmlLang');
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -3915,7 +4529,7 @@
         function updateDialVisual(filledCount, remainingSec) {
           dialSegments.forEach((seg, idx) => seg.setAttribute('stroke', idx < filledCount ? '#4ade80' : '#1f2937'));
           segmentsText.textContent = `${filledCount} / 5`;
-          const secUnit = (currentLang === 'ja' || currentLang === 'zh') ? '秒' : currentLang === 'uk' ? 'с' : 's';
+          const secUnit = (currentLang === 'ja' || currentLang === 'zh') ? '秒' : currentLang === 'ko' ? '초' : currentLang === 'tr' ? 'sn' : currentLang === 'uk' ? 'с' : 's';
           timerText.textContent = `${Math.max(0, remainingSec).toFixed(1)} ${secUnit}`;
         }
 
@@ -4186,4 +4800,4 @@
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
-</html>
+</html> 
