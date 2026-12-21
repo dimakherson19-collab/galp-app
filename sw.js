@@ -1,15 +1,24 @@
-const CACHE_NAME = 'galp-v0.9-galpos-1.0';
+const CACHE_NAME = 'galp-v0.9-galpos-1.0-cmega1';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon.png',
-  './easter-egg/sofia-easter-egg.js',
+];
+const OPTIONAL_ASSETS = [
+  '/CMegaRuntime/manifest.json',
+  '/CMegaRuntime/core.mjs',
+  '/CMegaRuntime/bridge.mjs',
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(PRECACHE_ASSETS);
+      await Promise.allSettled(
+        OPTIONAL_ASSETS.map((asset) => cache.add(asset))
+      );
+    })
   );
   self.skipWaiting();
 });

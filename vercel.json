@@ -1,12 +1,16 @@
 {
-  "rewrites": [
+  "headers": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api/index.js"
-    },
-    {
-      "source": "/",
-      "destination": "/client/index.html"
+      "source": "/CMegaRuntime/(.*)\\.mjs",
+      "headers": [
+        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" }
+      ]
     }
+  ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/CMegaRuntime/(.*)", "destination": "/CMegaRuntime/$1" },
+    { "source": "/(sw\\.js|manifest\\.json|icon\\.png)", "destination": "/client/$1" },
+    { "source": "/", "destination": "/client/index.html" }
   ]
 }

@@ -1,5 +1,5 @@
-const CONNECTOR_VERSION = '1.0';
-const FALLBACK_CODE = 'GALP-CONN-10-FB';
+const CONNECTOR_VERSION = '2.0';
+const FALLBACK_CODE = 'GALP-CONN-20-FB';
 
 const connectorState = {
   system: 'galpConnectorSystem',

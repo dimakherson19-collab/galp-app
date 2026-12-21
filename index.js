@@ -7,7 +7,10 @@ const MAX_ATTEMPTS_PER_WINDOW = 5;
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const MIN_HOLD_DURATION_MS = 4500;
 
-const SERVER_SECRET = process.env.SERVER_SECRET || 'galp-static-secret-key-2026';
+if (!process.env.SERVER_SECRET) {
+  console.warn('[GALP API] Задай змінну середовища SERVER_SECRET у Vercel, інакше ключі не збігатимуться між запусками.');
+}
+const SERVER_SECRET = process.env.SERVER_SECRET || crypto.randomBytes(32).toString('hex');
 
 const challenges = new Map();
 const issuedTokens = new Map();

@@ -9,7 +9,7 @@
   <meta name="description" content="Глобальний Архів Лімінальних Просторів (GALP) на базі galpOS 1.0." />
   <meta property="og:title" content="GALP v0.9 — galpOS 1.0" />
   <meta property="og:description" content="Глобальний Архів Лімінальних Просторів (GALP) на базі galpOS 1.0." />
-  <meta property="og:type" content="website" /X>
+  <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
@@ -666,335 +666,6 @@
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
-    }
-
-    .os-gear-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .os-gear-btn .os-gear-svg {
-      width: 21px;
-      height: 21px;
-      display: block;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .os-gear-btn:hover .os-gear-svg {
-      transform: rotate(45deg);
-    }
-
-    .os-gear-badge {
-      position: absolute;
-      top: -6px;
-      right: -8px;
-      font-size: 0.58rem;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: 0.03em;
-      padding: 2px 4px;
-      border-radius: 5px;
-      background: var(--bg-elevated);
-      color: var(--text-strong);
-      border: 1px solid var(--border-ctrl);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      pointer-events: none;
-      text-transform: lowercase;
-      z-index: 2;
-    }
-
-    .os-gear-wrap:hover .os-gear-tooltip,
-    .os-gear-btn:focus-visible ~ .os-gear-tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .os-gear-wrap.modal-open .os-gear-tooltip {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    .os-info-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1200;
-      background: rgba(5, 9, 18, 0.62);
-      backdrop-filter: blur(6px);
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .os-info-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.18s ease;
-    }
-
-    .os-info-modal {
-      width: 100%;
-      max-width: 440px;
-      max-height: calc(100vh - 36px);
-      overflow-y: auto;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-ctrl);
-      border-radius: 16px;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
-      padding: 20px;
-      color: var(--text-main);
-    }
-
-    .os-modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border-main);
-    }
-
-    .os-modal-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .os-modal-title-icon {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-      color: #22c55e;
-    }
-
-    .os-modal-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text-strong);
-      line-height: 1.3;
-    }
-
-    .os-modal-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border-ctrl);
-      background: var(--bg-btn);
-      color: var(--text-main);
-      font-size: 1rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .os-modal-close:hover {
-      border-color: #3b82f6;
-      background: var(--bg-elevated);
-    }
-
-    .os-info-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .os-info-row {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .os-info-row-inline {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .os-info-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .os-info-value {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--text-strong);
-      text-align: right;
-    }
-
-    .os-status-toggle {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: inherit;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      padding: 0;
-      text-align: left;
-    }
-
-    .os-status-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .os-role-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      background: rgba(59, 130, 246, 0.14);
-      color: #2563eb;
-    }
-
-    body.theme-dark .os-role-pill,
-    body.theme-newyear .os-role-pill,
-    body.theme-gasmask .os-role-pill {
-      color: #93c5fd;
-    }
-
-    .os-role-pill.is-operator {
-      border-color: rgba(34, 197, 94, 0.45);
-      background: rgba(34, 197, 94, 0.15);
-      color: #15803d;
-    }
-
-    body.theme-dark .os-role-pill.is-operator,
-    body.theme-newyear .os-role-pill.is-operator,
-    body.theme-gasmask .os-role-pill.is-operator {
-      color: #4ade80;
-    }
-
-    .os-status-arrow {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      display: inline-block;
-      transition: transform 0.2s ease;
-    }
-
-    .os-status-toggle[aria-expanded="true"] .os-status-arrow {
-      transform: rotate(90deg);
-    }
-
-    .os-status-options {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      padding-top: 8px;
-      margin-top: 6px;
-      border-top: 1px solid var(--border-main);
-    }
-
-    .os-status-options.open {
-      display: flex;
-    }
-
-    .os-role-option {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border-ctrl);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .os-role-option:hover:not(:disabled) {
-      border-color: #3b82f6;
-      background: var(--bg-btn);
-    }
-
-    .os-role-option.active {
-      border-color: #22c55e;
-      background: rgba(34, 197, 94, 0.12);
-      color: var(--text-strong);
-    }
-
-    .os-role-option:disabled,
-    .os-role-option.is-locked {
-      opacity: 0.45;
-      filter: grayscale(0.85);
-      cursor: not-allowed;
-      color: var(--text-muted);
-      border-color: var(--border-soft);
-      background: var(--bg-elevated);
-    }
-
-    .os-denied-note {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #b45309;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-
-    body.theme-dark .os-denied-note,
-    body.theme-newyear .os-denied-note,
-    body.theme-gasmask .os-denied-note {
-      color: #fbbf24;
-    }
-
-    .os-kernel-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-top: 2px;
-    }
-
-    .os-kernel-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.86rem;
-      flex-wrap: wrap;
-    }
-
-    .os-kernel-line span:first-child {
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .os-kernel-line span:last-child {
-      color: var(--text-strong);
-      font-weight: 700;
-      font-family: Consolas, 'Courier New', monospace;
-    }
-
-    .os-info-modal [hidden] {
-      display: none !important;
     }
 
     .theme-buttons-row {
@@ -2305,15 +1976,6 @@
         <button id="btn-cmd-monitor" class="corner-icon-btn" type="button" aria-label="Монітор команд" aria-expanded="false">☰</button>
         <div class="corner-tooltip" data-i18n="cmdMonitor">Монітор команд</div>
       </div>
-      <div class="os-gear-wrap">
-        <button class="corner-icon-btn os-gear-btn" type="button" data-os-open aria-label="Інформація про систему та налаштування" aria-haspopup="dialog" aria-expanded="false">
-          <svg class="os-gear-svg" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.02 7.02 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54a7.02 7.02 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.74 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.05.3-.09.62-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.5.42h3.84c.25 0 .45-.18.5-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.01-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/>
-          </svg>
-        </button>
-        <span class="os-gear-badge" data-i18n="osBadge">ос</span>
-        <div class="corner-tooltip os-gear-tooltip" data-i18n="osTooltip">Інформація про систему та налаштування</div>
-      </div>
     </div>
 
     <div class="top-theme-bar" aria-label="Тема оформлення">
@@ -2594,15 +2256,6 @@
             <div class="brand-lockup-bar" aria-hidden="true"></div>
             <div class="brand-lockup-sub" data-i18n="heroTitle">Глобальний Архів Лімінальних Просторів</div>
           </div>
-        </div>
-        <div class="os-gear-wrap">
-          <button class="corner-icon-btn os-gear-btn" type="button" data-os-open aria-label="Інформація про систему та налаштування" aria-haspopup="dialog" aria-expanded="false">
-            <svg class="os-gear-svg" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.02 7.02 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54a7.02 7.02 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.74 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.05.3-.09.62-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.5.42h3.84c.25 0 .45-.18.5-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.01-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/>
-            </svg>
-          </button>
-          <span class="os-gear-badge" data-i18n="osBadge">ос</span>
-          <div class="corner-tooltip os-gear-tooltip" data-i18n="osTooltip">Інформація про систему та налаштування</div>
         </div>
       </div>
 
@@ -3078,83 +2731,13 @@
     </div>
   </div>
 
-  <div id="os-info-backdrop" class="os-info-backdrop" role="dialog" aria-modal="true" aria-labelledby="os-modal-title">
-    <div id="os-info-modal" class="os-info-modal">
-      <div class="os-modal-header">
-        <div class="os-modal-title-wrap">
-          <svg class="os-modal-title-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.02 7.02 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54a7.02 7.02 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.74 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.05.3-.09.62-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.5.42h3.84c.25 0 .45-.18.5-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.01-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/>
-          </svg>
-          <div id="os-modal-title" class="os-modal-title" data-i18n="osTooltip">Інформація про систему та налаштування</div>
-        </div>
-        <button id="os-modal-close" class="os-modal-close" type="button" aria-label="Закрити">✕</button>
-      </div>
-
-      <div class="os-info-list">
-        <div class="os-info-row">
-          <button id="os-status-toggle" class="os-status-toggle" type="button" aria-expanded="false">
-            <span class="os-info-label" data-i18n="osStatusLabel">Статус</span>
-            <span class="os-status-right">
-              <span id="os-current-role-pill" class="os-role-pill" data-i18n="osRoleUser">Користувач</span>
-              <span class="os-status-arrow" aria-hidden="true">&gt;</span>
-            </span>
-          </button>
-          <div id="os-status-options" class="os-status-options">
-            <button id="os-role-user-btn" class="os-role-option active" type="button" data-os-role="user">
-              <span data-i18n="osRoleUser">Користувач</span>
-              <span id="os-check-user">✓</span>
-            </button>
-            <button id="os-role-operator-btn" class="os-role-option" type="button" data-os-role="operator">
-              <span data-i18n="osRoleOperator">Оператор</span>
-              <span id="os-check-operator"></span>
-            </button>
-          </div>
-        </div>
-
-        <div class="os-info-row os-info-row-inline">
-          <span class="os-info-label" data-i18n="osNameLabel">ОС:</span>
-          <span class="os-info-value"><span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> NEO</span>
-        </div>
-
-        <div class="os-info-row os-info-row-inline">
-          <span class="os-info-label" data-i18n="osRootLabel">Корінь ОС:</span>
-          <span class="os-info-value"><span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span></span>
-        </div>
-
-        <div class="os-info-row">
-          <span class="os-info-label" data-i18n="osInfoLabel">Інформація ОС:</span>
-          <div id="os-info-denied" class="os-denied-note" data-i18n="osInsufficientRights">Не достатньо прав</div>
-          <div id="os-info-operator" class="os-kernel-grid" hidden>
-            <div class="os-kernel-line">
-              <span data-i18n="osStartLabel">Початок ОС:</span>
-              <span>0.1</span>
-            </div>
-            <div class="os-kernel-line">
-              <span data-i18n="osCurrentLabel">Данна версія ОС:</span>
-              <span>1.0</span>
-            </div>
-            <div class="os-kernel-line">
-              <span data-i18n="osLatestLabel">Найновіша версія ОС:</span>
-              <span>1.0</span>
-            </div>
-            <div class="os-kernel-line">
-              <span data-i18n="osKernelLabel">Ядро ОС:</span>
-              <span>Mega2d56f9GH</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="os-info-row os-info-row-inline">
-          <span class="os-info-label" data-i18n="osServerLabel">Сервер:</span>
-          <span class="os-info-value">Vercel, Arduino</span>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script>
     const THEME_STORAGE_KEY = 'galp_theme';
     const LANG_STORAGE_KEY = 'galp_lang';
+
+    let cmegaRuntime = window.CMegaRuntime || null;
+    const cmegaPendingCommands = [];
 
     let selectedDangers = new Set();
     let selectedAlmond = 'all';
@@ -3245,20 +2828,6 @@
         articlesHeading: 'Розділи та статті архіву',
         backHome: '← На головну сторінку',
         footerCopyright: '© 2026 ГАЛП (Глобальний Архів Лімінальних Просторів) Усі права захищено.',
-        osBadge: 'ос',
-        osTooltip: 'Інформація про систему та налаштування',
-        osStatusLabel: 'Статус',
-        osRoleUser: 'Користувач',
-        osRoleOperator: 'Оператор',
-        osNameLabel: 'ОС:',
-        osRootLabel: 'Корінь ОС:',
-        osInfoLabel: 'Інформація ОС:',
-        osInsufficientRights: 'Не достатньо прав',
-        osStartLabel: 'Початок ОС:',
-        osCurrentLabel: 'Данна версія ОС:',
-        osLatestLabel: 'Найновіша версія ОС:',
-        osKernelLabel: 'Ядро ОС:',
-        osServerLabel: 'Сервер:',
         lvl01Title: 'Рівень 0.1',
         lvl01Tag: 'Клас небезпеки: 4',
         lvl01Desc: 'Клас небезпеки: 4 • Мигдальна вода: Є',
@@ -3353,20 +2922,6 @@
         articlesHeading: 'Archive Sections & Articles',
         backHome: '← Back to home page',
         footerCopyright: '© 2026 GALP (Global Archive of Liminal Spaces) All rights reserved.',
-        osBadge: 'os',
-        osTooltip: 'System information and settings',
-        osStatusLabel: 'Status',
-        osRoleUser: 'User',
-        osRoleOperator: 'Operator',
-        osNameLabel: 'OS:',
-        osRootLabel: 'OS Root:',
-        osInfoLabel: 'OS Info:',
-        osInsufficientRights: 'Insufficient permissions',
-        osStartLabel: 'OS Origin:',
-        osCurrentLabel: 'Current OS version:',
-        osLatestLabel: 'Latest OS version:',
-        osKernelLabel: 'OS Kernel:',
-        osServerLabel: 'Server:',
         lvl01Title: 'Level 0.1',
         lvl01Tag: 'Hazard class: 4',
         lvl01Desc: 'Hazard class: 4 • Almond water: Yes',
@@ -3461,20 +3016,6 @@
         articlesHeading: 'Archivbereiche & Artikel',
         backHome: '← Zur Startseite',
         footerCopyright: '© 2026 GALP (Globales Archiv Liminaler Räume) Alle Rechte vorbehalten.',
-        osBadge: 'os',
-        osTooltip: 'Systeminformationen und Einstellungen',
-        osStatusLabel: 'Status',
-        osRoleUser: 'Benutzer',
-        osRoleOperator: 'Operator',
-        osNameLabel: 'BS:',
-        osRootLabel: 'BS-Basis:',
-        osInfoLabel: 'BS-Informationen:',
-        osInsufficientRights: 'Nicht genügend Rechte',
-        osStartLabel: 'BS-Start:',
-        osCurrentLabel: 'Aktuelle BS-Version:',
-        osLatestLabel: 'Neueste BS-Version:',
-        osKernelLabel: 'BS-Kernel:',
-        osServerLabel: 'Server:',
         lvl01Title: 'Ebene 0.1',
         lvl01Tag: 'Gefahrenklasse: 4',
         lvl01Desc: 'Gefahrenklasse: 4 • Mandelwasser: Ja',
@@ -3569,20 +3110,6 @@
         articlesHeading: 'Sections et articles des archives',
         backHome: '← Retour à l’accueil',
         footerCopyright: '© 2026 GALP (Archives Globales des Espaces Liminaux) Tous droits réservés.',
-        osBadge: 'os',
-        osTooltip: 'Informations système et paramètres',
-        osStatusLabel: 'Statut',
-        osRoleUser: 'Utilisateur',
-        osRoleOperator: 'Opérateur',
-        osNameLabel: 'OS :',
-        osRootLabel: 'Racine OS :',
-        osInfoLabel: 'Informations OS :',
-        osInsufficientRights: 'Droits insuffisants',
-        osStartLabel: 'Début OS :',
-        osCurrentLabel: 'Version OS actuelle :',
-        osLatestLabel: 'Dernière version OS :',
-        osKernelLabel: 'Noyau OS :',
-        osServerLabel: 'Serveur :',
         lvl01Title: 'Niveau 0.1',
         lvl01Tag: 'Classe de danger : 4',
         lvl01Desc: 'Classe de danger : 4 • Eau d’amande : Oui',
@@ -3677,20 +3204,6 @@
         articlesHeading: 'Sekcje i artykuły archiwum',
         backHome: '← Na stronę główną',
         footerCopyright: '© 2026 GALP (Globalne Archiwum Przestrzeni Liminalnych) Wszelkie prawa zastrzeżone.',
-        osBadge: 'os',
-        osTooltip: 'Informacje o systemie i ustawienia',
-        osStatusLabel: 'Status',
-        osRoleUser: 'Użytkownik',
-        osRoleOperator: 'Operator',
-        osNameLabel: 'OS:',
-        osRootLabel: 'Rdzeń OS:',
-        osInfoLabel: 'Informacje o OS:',
-        osInsufficientRights: 'Brak wystarczających uprawnień',
-        osStartLabel: 'Początek OS:',
-        osCurrentLabel: 'Obecna wersja OS:',
-        osLatestLabel: 'Najnowsza wersja OS:',
-        osKernelLabel: 'Jądro OS:',
-        osServerLabel: 'Serwer:',
         lvl01Title: 'Poziom 0.1',
         lvl01Tag: 'Klasa zagrożenia: 4',
         lvl01Desc: 'Klasa zagrożenia: 4 • Woda migdałowa: Tak',
@@ -3785,20 +3298,6 @@
         articlesHeading: 'アーカイブのセクションと記事',
         backHome: '← ホームページへ戻る',
         footerCopyright: '© 2026 GALP（リミナルスペース・グローバルアーカイブ）All rights reserved.',
-        osBadge: 'os',
-        osTooltip: 'システム情報と設定',
-        osStatusLabel: 'ステータス',
-        osRoleUser: 'ユーザー',
-        osRoleOperator: 'オペレーター',
-        osNameLabel: 'OS:',
-        osRootLabel: 'OS ルート:',
-        osInfoLabel: 'OS 情報:',
-        osInsufficientRights: '権限が不足しています',
-        osStartLabel: 'OS 初期:',
-        osCurrentLabel: '現在の OS バージョン:',
-        osLatestLabel: '最新の OS バージョン:',
-        osKernelLabel: 'OS カーネル:',
-        osServerLabel: 'サーバー:',
         lvl01Title: 'レベル 0.1',
         lvl01Tag: '危険度クラス: 4',
         lvl01Desc: '危険度クラス: 4 • アーモンドウォーター: あり',
@@ -3893,20 +3392,6 @@
         articlesHeading: '档案分类与文章',
         backHome: '← 返回首页',
         footerCopyright: '© 2026 GALP（全球阈限空间档案馆）保留所有权利。',
-        osBadge: 'os',
-        osTooltip: '系统信息与设置',
-        osStatusLabel: '状态',
-        osRoleUser: '用户',
-        osRoleOperator: '操作员',
-        osNameLabel: '系统：',
-        osRootLabel: '系统核心：',
-        osInfoLabel: '系统信息：',
-        osInsufficientRights: '权限不足',
-        osStartLabel: '初始版本：',
-        osCurrentLabel: '当前系统版本：',
-        osLatestLabel: '最新系统版本：',
-        osKernelLabel: '系统内核：',
-        osServerLabel: '服务器：',
         lvl01Title: '层级 0.1',
         lvl01Tag: '危险等级：4',
         lvl01Desc: '危险等级：4 • 杏仁水：有',
@@ -4001,20 +3486,6 @@
         articlesHeading: 'Secciones y artículos del archivo',
         backHome: '← Volver al inicio',
         footerCopyright: '© 2026 GALP (Archivo Global de Espacios Liminales) Todos los derechos reservados.',
-        osBadge: 'os',
-        osTooltip: 'Información del sistema y configuración',
-        osStatusLabel: 'Estado',
-        osRoleUser: 'Usuario',
-        osRoleOperator: 'Operador',
-        osNameLabel: 'SO:',
-        osRootLabel: 'Raíz del SO:',
-        osInfoLabel: 'Información del SO:',
-        osInsufficientRights: 'Permisos insuficientes',
-        osStartLabel: 'Inicio del SO:',
-        osCurrentLabel: 'Versión actual del SO:',
-        osLatestLabel: 'Última versión del SO:',
-        osKernelLabel: 'Núcleo del SO:',
-        osServerLabel: 'Servidor:',
         lvl01Title: 'Nivel 0.1',
         lvl01Tag: 'Clase de peligro: 4',
         lvl01Desc: 'Clase de peligro: 4 • Agua de almendras: Sí',
@@ -4109,20 +3580,6 @@
         articlesHeading: 'Seções e artigos do arquivo',
         backHome: '← Voltar à página inicial',
         footerCopyright: '© 2026 GALP (Arquivo Global de Espaços Liminares) Todos os direitos reservados.',
-        osBadge: 'os',
-        osTooltip: 'Informações do sistema e configurações',
-        osStatusLabel: 'Status',
-        osRoleUser: 'Usuário',
-        osRoleOperator: 'Operador',
-        osNameLabel: 'SO:',
-        osRootLabel: 'Raiz do SO:',
-        osInfoLabel: 'Informações do SO:',
-        osInsufficientRights: 'Permissões insuficientes',
-        osStartLabel: 'Início do SO:',
-        osCurrentLabel: 'Versão atual do SO:',
-        osLatestLabel: 'Versão mais recente do SO:',
-        osKernelLabel: 'Kernel do SO:',
-        osServerLabel: 'Servidor:',
         lvl01Title: 'Nível 0.1',
         lvl01Tag: 'Classe de perigo: 4',
         lvl01Desc: 'Classe de perigo: 4 • Água de amêndoas: Sim',
@@ -4217,20 +3674,6 @@
         articlesHeading: '아카이브 섹션 및 문서',
         backHome: '← 홈으로 돌아가기',
         footerCopyright: '© 2026 GALP (글로벌 리미널 스페이스 아카이브) All rights reserved.',
-        osBadge: 'os',
-        osTooltip: '시스템 정보 및 설정',
-        osStatusLabel: '상태',
-        osRoleUser: '사용자',
-        osRoleOperator: '운영자',
-        osNameLabel: 'OS:',
-        osRootLabel: 'OS 루트:',
-        osInfoLabel: 'OS 정보:',
-        osInsufficientRights: '권한이 부족합니다',
-        osStartLabel: 'OS 시작:',
-        osCurrentLabel: '현재 OS 버전:',
-        osLatestLabel: '최신 OS 버전:',
-        osKernelLabel: 'OS 커널:',
-        osServerLabel: '서버:',
         lvl01Title: '레벨 0.1',
         lvl01Tag: '위험 등급: 4',
         lvl01Desc: '위험 등급: 4 • 아몬드 워터: 있음',
@@ -4325,20 +3768,6 @@
         articlesHeading: 'Sezioni e articoli dell’archivio',
         backHome: '← Torna alla pagina iniziale',
         footerCopyright: '© 2026 GALP (Archivio Globale degli Spazi Liminali) Tutti i diritti riservati.',
-        osBadge: 'os',
-        osTooltip: 'Informazioni di sistema e impostazioni',
-        osStatusLabel: 'Stato',
-        osRoleUser: 'Utente',
-        osRoleOperator: 'Operatore',
-        osNameLabel: 'SO:',
-        osRootLabel: 'Radice SO:',
-        osInfoLabel: 'Informazioni SO:',
-        osInsufficientRights: 'Permessi insufficienti',
-        osStartLabel: 'Origine SO:',
-        osCurrentLabel: 'Versione SO attuale:',
-        osLatestLabel: 'Ultima versione SO:',
-        osKernelLabel: 'Kernel SO:',
-        osServerLabel: 'Server:',
         lvl01Title: 'Livello 0.1',
         lvl01Tag: 'Classe di pericolo: 4',
         lvl01Desc: 'Classe di pericolo: 4 • Acqua di mandorle: Sì',
@@ -4433,20 +3862,6 @@
         articlesHeading: 'Arşiv Bölümleri ve Makaleler',
         backHome: '← Ana sayfaya dön',
         footerCopyright: '© 2026 GALP (Küresel Liminal Mekânlar Arşivi) Tüm hakları saklıdır.',
-        osBadge: 'os',
-        osTooltip: 'Sistem bilgileri ve ayarlar',
-        osStatusLabel: 'Durum',
-        osRoleUser: 'Kullanıcı',
-        osRoleOperator: 'Operatör',
-        osNameLabel: 'İS:',
-        osRootLabel: 'İS Kökü:',
-        osInfoLabel: 'İS Bilgisi:',
-        osInsufficientRights: 'Yetersiz izin',
-        osStartLabel: 'İS Başlangıcı:',
-        osCurrentLabel: 'Mevcut İS sürümü:',
-        osLatestLabel: 'En son İS sürümü:',
-        osKernelLabel: 'İS Çekirdeği:',
-        osServerLabel: 'Sunucu:',
         lvl01Title: 'Seviye 0.1',
         lvl01Tag: 'Tehlike sınıfı: 4',
         lvl01Desc: 'Tehlike sınıfı: 4 • Badem Suyu: Var',
@@ -4527,6 +3942,13 @@
 
     function applyAllFilters() {
       syncChipsUI();
+      if (cmegaRuntime) {
+        cmegaRuntime.setFilters({
+          dangers: [...selectedDangers],
+          almond: selectedAlmond,
+          supplies: selectedSupplies,
+        });
+      }
       const hasAnyFilter = selectedDangers.size > 0 || selectedAlmond !== 'all' || selectedSupplies !== 'all';
       drawerFilterBtn.classList.toggle('has-filter', hasAnyFilter);
       resetDangerFilterBtn.classList.toggle('visible', hasAnyFilter);
@@ -4665,8 +4087,9 @@
         el.textContent = el.dataset.langCheck === currentLang ? '✓' : '';
       });
 
+      if (cmegaRuntime) cmegaRuntime.setLanguage(currentLang);
+
       applyAllFilters();
-      if (typeof window.__syncOsInfoUi === 'function') window.__syncOsInfoUi();
 
       try {
         localStorage.setItem(LANG_STORAGE_KEY, currentLang);
@@ -4777,6 +4200,8 @@
         el.textContent = el.dataset.themeCheck === validTheme ? '✓' : '';
       });
 
+      if (cmegaRuntime) cmegaRuntime.setTheme(validTheme);
+
       try {
         localStorage.setItem(THEME_STORAGE_KEY, validTheme);
       } catch {}
@@ -4807,10 +4232,10 @@
       });
     }
 
-    const API_BASE = window.location.origin.includes('vercel.app')
-      ? ''
-      : 'https://galp-app-1.vercel.app';
-    const DATACENTER_STATUS_URL = '';
+    const API_BASE = window.location.port === '5500'
+      ? 'http://127.0.0.1:3000'
+      : '';
+    const DATACENTER_STATUS_URL = `${API_BASE}/api/connector/status`;
     const CONNECTOR_FALLBACK_CODE = 'GALP-CONN-20-FB';
     const cmdMonitorBtn = document.getElementById('btn-cmd-monitor');
     const cmdMonitorPanel = document.getElementById('cmd-monitor-panel');
@@ -4832,6 +4257,7 @@
       selectedForceMode = mode;
       modePart1Btn.classList.toggle('active', mode === 'allow');
       modePart2Btn.classList.toggle('active', mode === '0.5');
+      if (cmegaRuntime) cmegaRuntime.setForceMode(mode);
       if (mode === '0.5') pushCommand('galpAntiBot 4.0 --mode=0.5 (2-га частина)', 'warn');
       else pushCommand('galpAntiBot 4.0 --mode=1.0 (1-ша частина)', 'done');
     }
@@ -4840,11 +4266,12 @@
     modePart2Btn.addEventListener('click', () => applyForceMode('0.5'));
 
     function renderCommands() {
-      if (commandEntries.length === 0) {
+      const list = cmegaRuntime ? cmegaRuntime.getCommands() : commandEntries;
+      if (list.length === 0) {
         cmdMonitorBody.innerHTML = `<div class="cmd-line">${t('cmdWaiting')}</div>`;
         return;
       }
-      cmdMonitorBody.innerHTML = commandEntries.map((entry) => {
+      cmdMonitorBody.innerHTML = list.map((entry) => {
         const cls = entry.state === 'active' ? 'cmd-line active-cmd' : entry.state === 'warn' ? 'cmd-line warn-cmd' : 'cmd-line done-cmd';
         const prefix = entry.state === 'active' ? '▶ ' : entry.state === 'warn' ? '! ' : '✓ ';
         return `<div class="${cls}">${prefix}${entry.text}</div>`;
@@ -4853,17 +4280,58 @@
     }
 
     function pushCommand(text, state = 'active') {
+      if (cmegaRuntime) {
+        cmegaRuntime.pushCommand(text, state);
+        return;
+      }
       commandEntries.forEach((item) => { if (item.state === 'active') item.state = 'done'; });
       commandEntries.push({ text, state });
+      cmegaPendingCommands.push({ op: 'push', text, state });
       renderCommands();
     }
 
     function updateLastCommand(text, state = 'active') {
+      if (cmegaRuntime) {
+        cmegaRuntime.updateLastCommand(text, state);
+        return;
+      }
       if (commandEntries.length === 0) { pushCommand(text, state); return; }
       const last = commandEntries[commandEntries.length - 1];
       last.text = text;
       last.state = state;
+      cmegaPendingCommands.push({ op: 'update', text, state });
       renderCommands();
+    }
+
+    function bindCMegaRuntime(rt) {
+      if (!rt || cmegaRuntime === rt) return;
+      cmegaRuntime = rt;
+      while (cmegaPendingCommands.length > 0) {
+        const cmd = cmegaPendingCommands.shift();
+        if (cmd.op === 'push') rt.pushCommand(cmd.text, cmd.state);
+        else rt.updateLastCommand(cmd.text, cmd.state);
+      }
+      rt.setTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'dark');
+      rt.setLanguage(currentLang);
+      rt.setFilters({
+        dangers: [...selectedDangers],
+        almond: selectedAlmond,
+        supplies: selectedSupplies,
+      });
+      rt.setSecurity({
+        challengeId: serverChallengeId,
+        token: serverToken,
+        blocked: accessBlocked,
+        forceMode: selectedForceMode,
+      });
+      rt.on('commands:update', renderCommands);
+      renderCommands();
+    }
+
+    if (window.CMegaRuntime) {
+      bindCMegaRuntime(window.CMegaRuntime);
+    } else {
+      window.addEventListener('cmega-runtime-ready', () => bindCMegaRuntime(window.CMegaRuntime), { once: true });
     }
 
     cmdMonitorBtn.addEventListener('click', () => {
@@ -4880,6 +4348,7 @@
     function showScreen(id) {
       document.querySelectorAll('.boot-screen, #screen-main').forEach((el) => el.classList.remove('active'));
       document.getElementById(id).classList.add('active');
+      if (cmegaRuntime) cmegaRuntime.setScreen(id);
       const isMain = id === 'screen-main';
       document.body.classList.toggle('main-open', isMain);
       if (isMain) {
@@ -4905,7 +4374,7 @@
     async function probeDataCenterWithFallback() {
       const primaryResponded = await pingUrl(DATACENTER_STATUS_URL, 2000);
       if (primaryResponded) return { responded: true, viaFallback: false };
-      const fallbackUrl = DATACENTER_STATUS_URL ? `${DATACENTER_STATUS_URL.replace(/\/+$/, '')}/fallback` : '';
+      const fallbackUrl = `${API_BASE}/api/connector/fallback`;
       const fallbackResponded = await pingUrl(fallbackUrl, 1500);
       return { responded: fallbackResponded, viaFallback: true, fallbackCode: CONNECTOR_FALLBACK_CODE };
     }
@@ -5239,6 +4708,7 @@
       selectedDangers.clear();
       selectedAlmond = 'all';
       selectedSupplies = 'all';
+      if (cmegaRuntime) cmegaRuntime.resetFilters();
       applyAllFilters();
     }
 
@@ -5271,6 +4741,7 @@
     function openTab(target) {
       drawerItems.forEach((el) => el.classList.toggle('active', el.dataset.tab === target));
       sectionPanels.forEach((panel) => panel.classList.toggle('active', panel.id === `tab-${target}`));
+      if (cmegaRuntime) cmegaRuntime.setTab(target);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -5289,139 +4760,104 @@
       jumpArticlesBtn.addEventListener('click', () => mainArticlesSection.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     }
 
-    const IS_OPERATOR_ALLOWED = (
-      window.location.hostname === 'localhost' ||
-      window.location.hostname === '127.0.0.1' ||
-      window.location.hostname.startsWith('ais-dev-')
-    );
-    let currentOsRole = 'user';
-    const osInfoBackdrop = document.getElementById('os-info-backdrop');
-    const osModalCloseBtn = document.getElementById('os-modal-close');
-    const osStatusToggleBtn = document.getElementById('os-status-toggle');
-    const osStatusOptionsEl = document.getElementById('os-status-options');
-    const osRoleUserBtn = document.getElementById('os-role-user-btn');
-    const osRoleOperatorBtn = document.getElementById('os-role-operator-btn');
-    const osCurrentRolePill = document.getElementById('os-current-role-pill');
-    const osCheckUser = document.getElementById('os-check-user');
-    const osCheckOperator = document.getElementById('os-check-operator');
-    const osInfoDeniedEl = document.getElementById('os-info-denied');
-    const osInfoOperatorEl = document.getElementById('os-info-operator');
-    const osGearButtons = document.querySelectorAll('[data-os-open]');
 
-    function renderOsInfoState() {
-      if (!IS_OPERATOR_ALLOWED && currentOsRole === 'operator') {
-        currentOsRole = 'user';
+    function waitForCMegaRuntime(timeoutMs = 2000) {
+      if (cmegaRuntime) return Promise.resolve(cmegaRuntime);
+      if (window.CMegaRuntime) {
+        bindCMegaRuntime(window.CMegaRuntime);
+        return Promise.resolve(cmegaRuntime);
       }
-      const isOp = currentOsRole === 'operator' && IS_OPERATOR_ALLOWED;
-      if (osCurrentRolePill) {
-        osCurrentRolePill.textContent = isOp ? t('osRoleOperator') : t('osRoleUser');
-        osCurrentRolePill.classList.toggle('is-operator', isOp);
-      }
-      if (osRoleUserBtn) {
-        osRoleUserBtn.classList.toggle('active', !isOp);
-      }
-      if (osCheckUser) osCheckUser.textContent = !isOp ? '✓' : '';
-      if (osRoleOperatorBtn) {
-        osRoleOperatorBtn.disabled = !IS_OPERATOR_ALLOWED;
-        osRoleOperatorBtn.classList.toggle('is-locked', !IS_OPERATOR_ALLOWED);
-        osRoleOperatorBtn.classList.toggle('active', isOp);
-        osRoleOperatorBtn.setAttribute('aria-disabled', String(!IS_OPERATOR_ALLOWED));
-      }
-      if (osCheckOperator) osCheckOperator.textContent = isOp ? '✓' : (!IS_OPERATOR_ALLOWED ? '🔒' : '');
-      if (osInfoDeniedEl) osInfoDeniedEl.hidden = isOp;
-      if (osInfoOperatorEl) osInfoOperatorEl.hidden = !isOp;
-      osGearButtons.forEach((btn) => {
-        btn.setAttribute('aria-label', t('osTooltip'));
+      return new Promise((resolve) => {
+        const timer = setTimeout(() => resolve(cmegaRuntime), timeoutMs);
+        window.addEventListener('cmega-runtime-ready', () => {
+          clearTimeout(timer);
+          bindCMegaRuntime(window.CMegaRuntime);
+          resolve(cmegaRuntime);
+        }, { once: true });
       });
     }
-    window.__syncOsInfoUi = renderOsInfoState;
-
-    function setOsModalOpen(open) {
-      if (!osInfoBackdrop) return;
-      osInfoBackdrop.classList.toggle('open', open);
-      osGearButtons.forEach((btn) => {
-        btn.setAttribute('aria-expanded', String(open));
-        const wrap = btn.closest('.os-gear-wrap');
-        if (wrap) wrap.classList.toggle('modal-open', open);
-      });
-      if (open) {
-        renderOsInfoState();
-      } else if (osStatusToggleBtn && osStatusOptionsEl) {
-        osStatusToggleBtn.setAttribute('aria-expanded', 'false');
-        osStatusOptionsEl.classList.remove('open');
-      }
-    }
-
-    osGearButtons.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setOsModalOpen(true);
-      });
-    });
-
-    if (osModalCloseBtn) {
-      osModalCloseBtn.addEventListener('click', () => setOsModalOpen(false));
-    }
-    if (osInfoBackdrop) {
-      osInfoBackdrop.addEventListener('click', (e) => {
-        if (e.target === osInfoBackdrop) setOsModalOpen(false);
-      });
-    }
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && osInfoBackdrop && osInfoBackdrop.classList.contains('open')) {
-        setOsModalOpen(false);
-      }
-    });
-    if (osStatusToggleBtn && osStatusOptionsEl) {
-      osStatusToggleBtn.addEventListener('click', () => {
-        const next = !osStatusOptionsEl.classList.contains('open');
-        osStatusOptionsEl.classList.toggle('open', next);
-        osStatusToggleBtn.setAttribute('aria-expanded', String(next));
-      });
-    }
-    if (osRoleUserBtn) {
-      osRoleUserBtn.addEventListener('click', () => {
-        currentOsRole = 'user';
-        renderOsInfoState();
-      });
-    }
-    if (osRoleOperatorBtn) {
-      osRoleOperatorBtn.addEventListener('click', () => {
-        if (!IS_OPERATOR_ALLOWED) return;
-        currentOsRole = 'operator';
-        renderOsInfoState();
-      });
-    }
-    renderOsInfoState();
 
     async function bootSequence() {
-      showScreen('screen-studio');
-      pushCommand('boot_splash --studio="ГАЛП STUDIO" (3400ms)', 'active');
-      await wait(3400);
-      updateLastCommand('boot_splash --studio="ГАЛП STUDIO" [завершено]', 'done');
+      const rt = await waitForCMegaRuntime(2000);
+      const steps = [
+        {
+          name: 'studio_splash',
+          async run() {
+            showScreen('screen-studio');
+            pushCommand('boot_splash --studio="ГАЛП STUDIO" (3400ms)', 'active');
+            await wait(3400);
+            updateLastCommand('boot_splash --studio="ГАЛП STUDIO" [завершено]', 'done');
+          },
+        },
+        {
+          name: 'antibot',
+          async run() {
+            await runAntiBot4();
+            if (rt) rt.setSecurity({ challengeId: serverChallengeId, token: serverToken, blocked: accessBlocked, forceMode: selectedForceMode });
+            if (accessBlocked) return { halt: true, reason: 'antibot_blocked' };
+          },
+        },
+        {
+          name: 'connector',
+          async run() {
+            await runConnectorCheck();
+          },
+        },
+        {
+          name: 'galp_launch',
+          async run() {
+            showScreen('screen-galp-app');
+            pushCommand('app_launch --target=GALP --version=0.9 (5000ms)', 'active');
+            await wait(5000);
+            updateLastCommand('app_launch --target=GALP [готово]', 'done');
+          },
+        },
+        {
+          name: 'token_verify',
+          async run() {
+            pushCommand('auth_token --verify', 'active');
+            const tokenCheck = await verifyTokenOnServer(serverToken);
+            if (!tokenCheck || !tokenCheck.ok) updateLastCommand('auth_token -> WARN', 'warn');
+            else updateLastCommand('auth_token -> OK', 'done');
+          },
+        },
+        {
+          name: 'ui_render',
+          async run() {
+            pushCommand('ui_render --screen=main (GALP v0.9 • CMegaRuntime)', 'done');
+            showScreen('screen-main');
+          },
+        },
+      ];
 
-      await runAntiBot4();
-      if (accessBlocked) return;
-
-      await runConnectorCheck();
-
-      showScreen('screen-galp-app');
-      pushCommand('app_launch --target=GALP --version=0.9 (5000ms)', 'active');
-      await wait(5000);
-      updateLastCommand('app_launch --target=GALP [готово]', 'done');
-
-      pushCommand('auth_token --verify', 'active');
-      const tokenCheck = await verifyTokenOnServer(serverToken);
-      if (!tokenCheck || !tokenCheck.ok) updateLastCommand('auth_token -> WARN', 'warn');
-      else updateLastCommand('auth_token -> OK', 'done');
-
-      pushCommand('ui_render --screen=main (GALP v0.9)', 'done');
-      showScreen('screen-main');
+      if (rt && typeof rt.boot === 'function') {
+        await rt.boot(steps);
+      } else {
+        for (const step of steps) {
+          const res = await step.run(null);
+          if (res && res.halt) return;
+        }
+      }
     }
 
     bootSequence();
   </script>
   <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+  <script type="module">
+  import { createRuntimeBridge } from '/CMegaRuntime/bridge.mjs';
+
+  let manifest = undefined;
+  try {
+    const res = await fetch('/CMegaRuntime/manifest.json', { cache: 'no-store' });
+    if (res.ok) manifest = await res.json();
+  } catch {}
+
+  const runtime = createRuntimeBridge({ manifest });
+  window.CMegaRuntime = runtime;
+  await runtime.init(manifest);
+  window.dispatchEvent(
+    new CustomEvent('cmega-runtime-ready', { detail: runtime.getDiagnostics() })
+  );
+</script>
 </body>
 </html>

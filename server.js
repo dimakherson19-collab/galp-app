@@ -11,7 +11,9 @@ const MAX_ATTEMPTS_PER_WINDOW = 5;
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const MIN_HOLD_DURATION_MS = 4500; // 5 поділок по ~1 сек
 
-const SERVER_SECRET = crypto.randomBytes(32);
+const SERVER_SECRET = process.env.SERVER_SECRET
+  ? Buffer.from(process.env.SERVER_SECRET, 'utf8')
+  : crypto.randomBytes(32);
 
 const challenges = new Map();
 const issuedTokens = new Map();
@@ -399,5 +401,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`[galpOS 0.6.7] Сервер GALP v0.5.7 запущено: http://${HOST}:${PORT}`);
+  console.log(`[galpOS 1.0] Сервер GALP v0.9 запущено: http://${HOST}:${PORT}`);
 });
