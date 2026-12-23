@@ -1,9 +1,3 @@
-/**
- * CMegaRuntime/core.mjs
- * Головне ядро: життєвий цикл, шина подій, реєстр модулів, стан і журнал команд.
- * Без зовнішніх залежностей — працює і в браузері (Vite), і в Node.js.
- */
-
 export const KERNEL_STATES = Object.freeze({
   IDLE: 'idle',
   INITIALIZING: 'initializing',
@@ -13,36 +7,30 @@ export const KERNEL_STATES = Object.freeze({
   STOPPED: 'stopped',
 });
 
-export class CMegaCore {
-  /** @type {string} */
+const STATUS_CODE = Object.freeze({
+  idle: 0,
+  initializing: 1,
+  booting: 2,
+  ready: 3,
+  degraded: 4,
+  stopped: 5,
+});
+
+export class CMegaCore2B {
   status = KERNEL_STATES.IDLE;
-
-  /** @type {number} */
   startedAt = 0;
-
-  /** @type {Record<string, any>} */
   manifest = {
-    name: 'CMegaRuntime',
-    version: '1.0.0',
+    name: 'CMegaRuntime2B',
+    version: '2.1.0-b',
+    codename: 'MEGA-CORE-2B',
     modules: {},
   };
 
-  /** @type {Map<string, Set<Function>>} */
   #listeners = new Map();
-
-  /** @type {Map<string, { name: string, enabled: boolean, instance: any, started: boolean }>} */
   #modules = new Map();
-
-  /** @type {Map<string, any>} */
   #state = new Map();
-
-  /** @type {Array<{ text: string, state: string, ts: number }>} */
   #commands = [];
-
-  /** @type {number} */
   #maxCommands = 120;
-
-  /** @type {{ kind: 'js' | 'wasm', exports: any }} */
   #backend = { kind: 'js', exports: null };
 
   constructor(manifest) {
@@ -53,9 +41,7 @@ export class CMegaCore {
 
   on(event, handler) {
     if (typeof handler !== 'function') return () => {};
-    if (!this.#listeners.has(event)) {
-      this.#listeners.set(event, new Set());
-    }
+    if (!this.#listeners.has(event)) this.#listeners.set(event, new Set());
     this.#listeners.get(event).add(handler);
     return () => this.off(event, handler);
   }
@@ -82,7 +68,7 @@ export class CMegaCore {
       try {
         handler(payload);
       } catch (err) {
-        console.error(`[CMegaRuntime] Помилка в обробнику події "${event}":`, err);
+        console.error(`[CMegaRuntime2B] Помилка в обробнику події "${event}":`, err);
       }
     }
   }
@@ -127,12 +113,7 @@ export class CMegaCore {
           ? manifestEntry.enabled
           : true;
 
-    this.#modules.set(name, {
-      name,
-      enabled,
-      instance: instance || null,
-      started: false,
-    });
+    this.#modules.set(name, { name, enabled, instance: instance || null, started: false });
     this.emit('module:registered', { name, enabled });
     return this;
   }
@@ -154,6 +135,9 @@ export class CMegaCore {
       kind: kind === 'wasm' && exportsObj ? 'wasm' : 'js',
       exports: exportsObj || null,
     };
+    if (this.#backend.kind === 'wasm' && typeof this.#backend.exports?.cmega_status_set === 'function') {
+      this.#backend.exports.cmega_status_set(STATUS_CODE[this.status] ?? 0);
+    }
     this.emit('backend:change', { kind: this.#backend.kind });
     return this.#backend.kind;
   }
@@ -175,20 +159,44 @@ export class CMegaCore {
     return value;
   }
 
+  #normalizeState(state, fallback = 'active') {
+    return state === 'active' || state === 'warn' || state === 'done' ? state : fallback;
+  }
+
   pushCommand(text, state = 'active') {
-    for (const item of this.#commands) {
-      if (item.state === 'active') item.state = 'done';
+    const finalizedIndices = [];
+    for (let i = 0; i < this.#commands.length; i += 1) {
+      if (this.#commands[i].state === 'active') {
+        this.#commands[i].state = 'done';
+        finalizedIndices.push(i);
+      }
     }
+
     const entry = {
       text: String(text),
-      state: state === 'active' || state === 'warn' || state === 'done' ? state : 'active',
+      state: this.#normalizeState(state, 'active'),
       ts: Date.now(),
     };
+
+    let trimmed = false;
     this.#commands.push(entry);
     if (this.#commands.length > this.#maxCommands) {
-      this.#commands = this.#commands.slice(this.#commands.length - this.#maxCommands);
+      this.#commands.shift();
+      trimmed = true;
     }
-    this.emit('commands:update', this.getCommands());
+
+    if (this.#backend.kind === 'wasm' && typeof this.#backend.exports?.cmega_cmd_push === 'function') {
+      const code = entry.state === 'active' ? 0 : entry.state === 'warn' ? 1 : 2;
+      this.#backend.exports.cmega_cmd_push(code);
+    }
+
+    this.emit('command:added', {
+      entry,
+      index: this.#commands.length - 1,
+      trimmed,
+      finalizedIndices,
+      count: this.#commands.length,
+    });
     return entry;
   }
 
@@ -196,16 +204,26 @@ export class CMegaCore {
     if (this.#commands.length === 0) {
       return this.pushCommand(text, state);
     }
-    const last = this.#commands[this.#commands.length - 1];
+    const lastIdx = this.#commands.length - 1;
+    const last = this.#commands[lastIdx];
     last.text = String(text);
-    last.state = state === 'active' || state === 'warn' || state === 'done' ? state : last.state;
+    last.state = this.#normalizeState(state, last.state);
     last.ts = Date.now();
-    this.emit('commands:update', this.getCommands());
+
+    this.emit('command:updated', {
+      entry: last,
+      index: lastIdx,
+      count: this.#commands.length,
+    });
     return last;
   }
 
   getCommands() {
     return this.#commands.map((c) => ({ ...c }));
+  }
+
+  getCommandCount() {
+    return this.#commands.length;
   }
 
   async runBootPipeline(steps = []) {
@@ -242,7 +260,7 @@ export class CMegaCore {
         try {
           await mod.instance.destroy(this);
         } catch (err) {
-          console.error(`[CMegaRuntime] Помилка зупинки модуля "${mod.name}":`, err);
+          console.error(`[CMegaRuntime2B] Помилка зупинки модуля "${mod.name}":`, err);
         }
       }
       mod.started = false;
@@ -252,12 +270,25 @@ export class CMegaCore {
   }
 
   getDiagnostics() {
+    const wasmCount =
+      this.#backend.kind === 'wasm' && typeof this.#backend.exports?.cmega_cmd_count === 'function'
+        ? this.#backend.exports.cmega_cmd_count()
+        : null;
+    const wasmVersion =
+      this.#backend.kind === 'wasm' &&
+      typeof this.#backend.exports?.cmega_version_major === 'function' &&
+      typeof this.#backend.exports?.cmega_version_minor === 'function'
+        ? `${this.#backend.exports.cmega_version_major()}.${this.#backend.exports.cmega_version_minor()}`
+        : null;
+
     return {
-      name: this.manifest?.name || 'CMegaRuntime',
-      version: this.manifest?.version || '1.0.0',
-      codename: this.manifest?.codename || 'MEGA-CORE',
+      name: this.manifest?.name || 'CMegaRuntime2B',
+      version: this.manifest?.version || '2.1.0-b',
+      codename: this.manifest?.codename || 'MEGA-CORE-2B',
       status: this.status,
       backend: this.#backend.kind,
+      wasmVersion,
+      wasmCommandCount: wasmCount,
       uptimeMs: this.startedAt ? Date.now() - this.startedAt : 0,
       commandCount: this.#commands.length,
       modules: this.listModules(),
@@ -268,6 +299,9 @@ export class CMegaCore {
   #setStatus(next) {
     const prev = this.status;
     this.status = next;
+    if (this.#backend.kind === 'wasm' && typeof this.#backend.exports?.cmega_status_set === 'function') {
+      this.#backend.exports.cmega_status_set(STATUS_CODE[next] ?? 0);
+    }
     if (prev !== next) {
       this.emit('core:status', { prev, next });
     }
@@ -275,5 +309,5 @@ export class CMegaCore {
 }
 
 export function createCore(manifest) {
-  return new CMegaCore(manifest);
+  return new CMegaCore2B(manifest);
 }

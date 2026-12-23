@@ -1871,6 +1871,25 @@
     .footer-os .powered-comma { font-size: 1.35rem; transform: translateY(3px); }
 
     body.main-open .boot-bottom-bar { display: none; }
+
+    /* CMegaRuntime2A: #1 оптимізація миттєвого відгуку на торкання */
+    button,
+    a,
+    summary,
+    [role="button"],
+    .drawer-item,
+    .filter-chip,
+    .danger-chip,
+    .almond-chip,
+    .supplies-chip,
+    .cmd-monitor-btn,
+    .mode-btn,
+    .tab-trigger,
+    input,
+    select {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
   </style>
 </head>
 <body class="theme-dark">
@@ -2736,8 +2755,22 @@
     const THEME_STORAGE_KEY = 'galp_theme';
     const LANG_STORAGE_KEY = 'galp_lang';
 
-    let cmegaRuntime = window.CMegaRuntime || null;
+    let cmegaRuntime = window.CMegaRuntime2B || window.CMegaRuntime2A || window.CMegaRuntime || null;
     const cmegaPendingCommands = [];
+    const getActiveCMegaRuntime = () => window.CMegaRuntime2B || window.CMegaRuntime2A || window.CMegaRuntime;
+
+    // CMegaRuntime2A: #3 пакетне планування оновлень UI в один кадр (rAF)
+    function scheduleUI(key, fn) {
+      if (cmegaRuntime && typeof cmegaRuntime.schedule === 'function') {
+        cmegaRuntime.schedule(key, fn);
+        return;
+      }
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(fn);
+        return;
+      }
+      fn();
+    }
 
     let selectedDangers = new Set();
     let selectedAlmond = 'all';
@@ -3941,7 +3974,6 @@
     }
 
     function applyAllFilters() {
-      syncChipsUI();
       if (cmegaRuntime) {
         cmegaRuntime.setFilters({
           dangers: [...selectedDangers],
@@ -3949,6 +3981,11 @@
           supplies: selectedSupplies,
         });
       }
+      scheduleUI('filters', applyAllFiltersNow);
+    }
+
+    function applyAllFiltersNow() {
+      syncChipsUI();
       const hasAnyFilter = selectedDangers.size > 0 || selectedAlmond !== 'all' || selectedSupplies !== 'all';
       drawerFilterBtn.classList.toggle('has-filter', hasAnyFilter);
       resetDangerFilterBtn.classList.toggle('visible', hasAnyFilter);
@@ -4265,17 +4302,74 @@
     modePart1Btn.addEventListener('click', () => applyForceMode('allow'));
     modePart2Btn.addEventListener('click', () => applyForceMode('0.5'));
 
+    function commandClass(state) {
+      return state === 'active' ? 'cmd-line active-cmd' : state === 'warn' ? 'cmd-line warn-cmd' : 'cmd-line done-cmd';
+    }
+
+    function commandPrefix(state) {
+      return state === 'active' ? '▶ ' : state === 'warn' ? '! ' : '✓ ';
+    }
+
+    function applyCommandNode(node, entry) {
+      node.className = commandClass(entry.state);
+      node.textContent = `${commandPrefix(entry.state)}${entry.text}`;
+      return node;
+    }
+
+    function createCommandNode(entry) {
+      return applyCommandNode(document.createElement('div'), entry);
+    }
+
     function renderCommands() {
       const list = cmegaRuntime ? cmegaRuntime.getCommands() : commandEntries;
+      cmdMonitorBody.textContent = '';
       if (list.length === 0) {
-        cmdMonitorBody.innerHTML = `<div class="cmd-line">${t('cmdWaiting')}</div>`;
+        const placeholder = document.createElement('div');
+        placeholder.className = 'cmd-line';
+        placeholder.dataset.emptyCmd = '1';
+        placeholder.textContent = t('cmdWaiting');
+        cmdMonitorBody.appendChild(placeholder);
         return;
       }
-      cmdMonitorBody.innerHTML = list.map((entry) => {
-        const cls = entry.state === 'active' ? 'cmd-line active-cmd' : entry.state === 'warn' ? 'cmd-line warn-cmd' : 'cmd-line done-cmd';
-        const prefix = entry.state === 'active' ? '▶ ' : entry.state === 'warn' ? '! ' : '✓ ';
-        return `<div class="${cls}">${prefix}${entry.text}</div>`;
-      }).join('');
+      const frag = document.createDocumentFragment();
+      for (const entry of list) frag.appendChild(createCommandNode(entry));
+      cmdMonitorBody.appendChild(frag);
+      cmdMonitorBody.scrollTop = cmdMonitorBody.scrollHeight;
+    }
+
+    function appendCommandNode(payload) {
+      const entry = payload && payload.entry ? payload.entry : payload;
+      if (!entry) return;
+      const placeholder = cmdMonitorBody.querySelector('[data-empty-cmd="1"]');
+      if (placeholder) placeholder.remove();
+
+      if (Array.isArray(payload?.finalizedIndices)) {
+        for (const idx of payload.finalizedIndices) {
+          const el = cmdMonitorBody.children[idx];
+          if (el && el.classList.contains('active-cmd')) {
+            el.className = 'cmd-line done-cmd';
+            if (el.textContent && el.textContent.startsWith('▶ ')) {
+              el.textContent = `✓ ${el.textContent.slice(2)}`;
+            }
+          }
+        }
+      }
+      if (payload?.trimmed && cmdMonitorBody.firstElementChild) {
+        cmdMonitorBody.firstElementChild.remove();
+      }
+      cmdMonitorBody.appendChild(createCommandNode(entry));
+      cmdMonitorBody.scrollTop = cmdMonitorBody.scrollHeight;
+    }
+
+    function updateLastCommandNode(payload) {
+      const entry = payload && payload.entry ? payload.entry : payload;
+      if (!entry) return;
+      const lastEl = cmdMonitorBody.lastElementChild;
+      if (!lastEl || lastEl.dataset.emptyCmd === '1') {
+        appendCommandNode({ entry });
+        return;
+      }
+      applyCommandNode(lastEl, entry);
       cmdMonitorBody.scrollTop = cmdMonitorBody.scrollHeight;
     }
 
@@ -4284,10 +4378,17 @@
         cmegaRuntime.pushCommand(text, state);
         return;
       }
-      commandEntries.forEach((item) => { if (item.state === 'active') item.state = 'done'; });
-      commandEntries.push({ text, state });
+      const finalizedIndices = [];
+      for (let i = 0; i < commandEntries.length; i += 1) {
+        if (commandEntries[i].state === 'active') {
+          commandEntries[i].state = 'done';
+          finalizedIndices.push(i);
+        }
+      }
+      const entry = { text, state };
+      commandEntries.push(entry);
       cmegaPendingCommands.push({ op: 'push', text, state });
-      renderCommands();
+      appendCommandNode({ entry, finalizedIndices });
     }
 
     function updateLastCommand(text, state = 'active') {
@@ -4300,7 +4401,7 @@
       last.text = text;
       last.state = state;
       cmegaPendingCommands.push({ op: 'update', text, state });
-      renderCommands();
+      updateLastCommandNode({ entry: last });
     }
 
     function bindCMegaRuntime(rt) {
@@ -4324,14 +4425,17 @@
         blocked: accessBlocked,
         forceMode: selectedForceMode,
       });
+      // #2: інкрементальні події ядра 2B (із запасною сумісністю для старіших ядер)
+      rt.on('command:added', appendCommandNode);
+      rt.on('command:updated', updateLastCommandNode);
       rt.on('commands:update', renderCommands);
       renderCommands();
     }
 
-    if (window.CMegaRuntime) {
-      bindCMegaRuntime(window.CMegaRuntime);
+    if (getActiveCMegaRuntime()) {
+      bindCMegaRuntime(getActiveCMegaRuntime());
     } else {
-      window.addEventListener('cmega-runtime-ready', () => bindCMegaRuntime(window.CMegaRuntime), { once: true });
+      window.addEventListener('cmega-runtime-ready', () => bindCMegaRuntime(getActiveCMegaRuntime()), { once: true });
     }
 
     cmdMonitorBtn.addEventListener('click', () => {
@@ -4346,21 +4450,26 @@
     });
 
     function showScreen(id) {
-      document.querySelectorAll('.boot-screen, #screen-main').forEach((el) => el.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
       if (cmegaRuntime) cmegaRuntime.setScreen(id);
-      const isMain = id === 'screen-main';
-      document.body.classList.toggle('main-open', isMain);
-      if (isMain) {
-        cmdMonitorPanel.classList.remove('open');
-        cmdMonitorBtn.setAttribute('aria-expanded', 'false');
-        setAntiBotModeBarVisible(false);
-      }
+      scheduleUI('screen', () => {
+        document.querySelectorAll('.boot-screen, #screen-main').forEach((el) => el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        const isMain = id === 'screen-main';
+        document.body.classList.toggle('main-open', isMain);
+        if (isMain) {
+          cmdMonitorPanel.classList.remove('open');
+          cmdMonitorBtn.setAttribute('aria-expanded', 'false');
+          setAntiBotModeBarVisible(false);
+        }
+      });
     }
 
     function wait(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
 
     async function pingUrl(url, timeoutMs = 2000) {
+      if (cmegaRuntime && cmegaRuntime.network && typeof cmegaRuntime.network.ping === 'function') {
+        return cmegaRuntime.network.ping(url, timeoutMs);
+      }
       if (!url || typeof url !== 'string' || !url.trim()) return false;
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
@@ -4372,6 +4481,9 @@
     }
 
     async function probeDataCenterWithFallback() {
+      if (cmegaRuntime && cmegaRuntime.network && typeof cmegaRuntime.network.probeDataCenterWithFallback === 'function') {
+        return cmegaRuntime.network.probeDataCenterWithFallback();
+      }
       const primaryResponded = await pingUrl(DATACENTER_STATUS_URL, 2000);
       if (primaryResponded) return { responded: true, viaFallback: false };
       const fallbackUrl = `${API_BASE}/api/connector/fallback`;
@@ -4434,6 +4546,9 @@
     trapForm.addEventListener('submit', (e) => { e.preventDefault(); trapTriggered = true; });
 
     async function fetchServerChallenge() {
+      if (cmegaRuntime && cmegaRuntime.network && typeof cmegaRuntime.network.requestChallenge === 'function') {
+        return cmegaRuntime.network.requestChallenge();
+      }
       try {
         const res = await fetch(`${API_BASE}/api/challenge`, { cache: 'no-store' });
         const data = await res.json().catch(() => null);
@@ -4443,6 +4558,9 @@
     }
 
     async function verifyWithServer(payload) {
+      if (cmegaRuntime && cmegaRuntime.network && typeof cmegaRuntime.network.verifyHuman === 'function') {
+        return cmegaRuntime.network.verifyHuman(payload);
+      }
       const endpoint = `${API_BASE}/api/verify-human`;
       try {
         const res = await fetch(endpoint, {
@@ -4466,6 +4584,9 @@
     }
 
     async function verifyTokenOnServer(token) {
+      if (cmegaRuntime && cmegaRuntime.network && typeof cmegaRuntime.network.verifyToken === 'function') {
+        return cmegaRuntime.network.verifyToken(token);
+      }
       if (!token) return { ok: false };
       try {
         const res = await fetch(`${API_BASE}/api/verify-token`, {
@@ -4739,10 +4860,12 @@
     }
 
     function openTab(target) {
-      drawerItems.forEach((el) => el.classList.toggle('active', el.dataset.tab === target));
-      sectionPanels.forEach((panel) => panel.classList.toggle('active', panel.id === `tab-${target}`));
       if (cmegaRuntime) cmegaRuntime.setTab(target);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scheduleUI('tab', () => {
+        drawerItems.forEach((el) => el.classList.toggle('active', el.dataset.tab === target));
+        sectionPanels.forEach((panel) => panel.classList.toggle('active', panel.id === `tab-${target}`));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     }
 
     openBtn.addEventListener('click', () => toggleDrawer(true));
@@ -4763,15 +4886,16 @@
 
     function waitForCMegaRuntime(timeoutMs = 2000) {
       if (cmegaRuntime) return Promise.resolve(cmegaRuntime);
-      if (window.CMegaRuntime) {
-        bindCMegaRuntime(window.CMegaRuntime);
+      const existing = getActiveCMegaRuntime();
+      if (existing) {
+        bindCMegaRuntime(existing);
         return Promise.resolve(cmegaRuntime);
       }
       return new Promise((resolve) => {
         const timer = setTimeout(() => resolve(cmegaRuntime), timeoutMs);
         window.addEventListener('cmega-runtime-ready', () => {
           clearTimeout(timer);
-          bindCMegaRuntime(window.CMegaRuntime);
+          bindCMegaRuntime(getActiveCMegaRuntime());
           resolve(cmegaRuntime);
         }, { once: true });
       });
@@ -4824,7 +4948,7 @@
         {
           name: 'ui_render',
           async run() {
-            pushCommand('ui_render --screen=main (GALP v0.9 • CMegaRuntime)', 'done');
+            pushCommand('ui_render --screen=main (GALP v0.9 • CMegaRuntime2B WASM)', 'done');
             showScreen('screen-main');
           },
         },
@@ -4844,17 +4968,22 @@
   </script>
   <div id="root"></div>
   <script type="module">
-  import { createRuntimeBridge } from '/CMegaRuntime/bridge.mjs';
+  import { createRuntimeBridge } from '/CMegaRuntime2B/bridge.mjs';
 
   let manifest = undefined;
   try {
-    const res = await fetch('/CMegaRuntime/manifest.json', { cache: 'no-store' });
+    const res = await fetch('/CMegaRuntime2B/manifest.json', { cache: 'no-store' });
     if (res.ok) manifest = await res.json();
   } catch {}
 
   const runtime = createRuntimeBridge({ manifest });
+  window.CMegaRuntime2B = runtime;
+  window.CMegaRuntime2A = runtime;
   window.CMegaRuntime = runtime;
+
   await runtime.init(manifest);
+  runtime.applyTouchOptimizations(document);
+  await runtime.tryAttachWasm('/CMegaRuntime2B/wasm/cmega_kernel.wasm');
   window.dispatchEvent(
     new CustomEvent('cmega-runtime-ready', { detail: runtime.getDiagnostics() })
   );

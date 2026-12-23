@@ -1,23 +1,17 @@
 {
-  "name": "CMegaRuntime",
-  "version": "1.0.0",
-  "codename": "MEGA-CORE",
-  "app": {
-    "name": "GALP",
-    "version": "0.9",
-    "os": "galpOS",
-    "osVersion": "1.0"
-  },
-  "backend": {
-    "default": "js",
-    "wasmEntry": "./wasm/cmega_kernel.wasm",
-    "fallbackToJs": true
-  },
-  "modules": {
-    "commands": { "enabled": true, "role": "Монітор команд та системний журнал" },
-    "ui": { "enabled": true, "role": "Стан екранів, вкладок, теми та мови" },
-    "filters": { "enabled": true, "role": "Фільтрація рівнів архіву" },
-    "security": { "enabled": true, "role": "Оркестрація антиботу та конектора" },
-    "wasm": { "enabled": false, "role": "Майбутнє ядро C/C++ (WebAssembly)" }
-  }
+  "name": "GALP - galpOS 1.0",
+  "short_name": "GALP",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "description": "GALP v0.9 powered by galpOS 1.0",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
