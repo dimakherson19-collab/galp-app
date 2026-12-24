@@ -11,8 +11,13 @@
   <meta property="og:description" content="Глобальний Архів Лімінальних Просторів (GALP) на базі galpOS 1.0." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GALP" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <style>
     :root {
       --bg-main: #090d16;
@@ -1890,6 +1895,424 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
+
+    /* Пошук по архіву */
+    .top-search-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-btn);
+      color: var(--text-main);
+      border: 1px solid var(--border-ctrl);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .top-search-toggle:hover,
+    .top-search-toggle.active {
+      border-color: #eab308;
+      background: var(--bg-elevated);
+    }
+
+    .top-search-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 48;
+      display: none;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .top-search-backdrop.open {
+      display: block;
+    }
+
+    .top-search-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 55;
+      display: none;
+      padding: 14px 22px 18px;
+      background: var(--bg-surface);
+      border-bottom: 2px solid #eab308;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-search-panel.open {
+      display: block;
+    }
+
+    .top-search-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .top-search-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-search-close-btn {
+      flex-shrink: 0;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-ctrl);
+      background: var(--bg-btn);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .top-search-close-btn:hover {
+      border-color: #eab308;
+      color: var(--text-strong);
+    }
+
+    .archive-search-outer {
+      position: relative;
+      margin-bottom: 16px;
+      width: 100%;
+    }
+
+    .archive-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .top-search-input-row .archive-search-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .archive-search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .archive-search-input {
+      width: 100%;
+      padding: 12px 42px 12px 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-main);
+      color: var(--text-strong);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .archive-search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .archive-search-input:focus {
+      border-color: #eab308;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.18);
+    }
+
+    .archive-search-input::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    .archive-search-clear {
+      position: absolute;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .archive-search-clear.visible {
+      display: inline-flex;
+    }
+
+    .archive-search-clear:hover {
+      background: var(--bg-elevated);
+      color: var(--text-strong);
+    }
+
+    .search-results-dropdown {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-main);
+    }
+
+    .inline-search-dropdown {
+      display: none;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .inline-search-dropdown.open {
+      display: flex;
+    }
+
+    .search-result-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-main);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+    }
+
+    .search-result-item:hover {
+      border-color: #eab308;
+      background: var(--bg-elevated);
+      transform: translateX(2px);
+    }
+
+    .search-result-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .search-result-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+
+    .search-result-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .search-result-badge {
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid var(--border-ctrl);
+      color: var(--text-main);
+      background: var(--bg-btn);
+    }
+
+    .search-result-badge.danger-safe {
+      border-color: rgba(34, 197, 94, 0.6);
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .search-result-badge.danger-high {
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    body.theme-light .search-result-badge.danger-safe,
+    body.theme-yellow .search-result-badge.danger-safe {
+      color: #15803d;
+    }
+
+    body.theme-light .search-result-badge.danger-high,
+    body.theme-yellow .search-result-badge.danger-high {
+      color: #b91c1c;
+    }
+
+    .search-results-empty {
+      padding: 14px 12px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .top-search-panel {
+        padding: 12px 14px 14px;
+      }
+      .search-result-desc {
+        white-space: normal;
+      }
+    }
+
+    /* Офлайн-повідомлення всередині AntiBot та індикатор знизу */
+    .antibot-offline-note {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    body.theme-light .antibot-offline-note,
+    body.theme-yellow .antibot-offline-note {
+      color: #92400e;
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .antibot-offline-note.active {
+      display: block;
+    }
+
+    .offline-banner {
+      position: fixed;
+      left: 14px;
+      bottom: 14px;
+      z-index: 950;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.65);
+      background: rgba(17, 24, 39, 0.94);
+      color: #fbbf24;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    body.theme-light .offline-banner,
+    body.theme-yellow .offline-banner {
+      background: rgba(255, 251, 235, 0.96);
+      color: #92400e;
+    }
+
+    .offline-banner.visible {
+      display: inline-flex;
+    }
+
+    .offline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #f59e0b;
+      flex-shrink: 0;
+    }
+
+    /* Кнопка встановлення PWA у бічному меню */
+    .drawer-pwa-install-btn {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #22c55e;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--text-strong);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .drawer-pwa-install-btn:hover {
+      background: rgba(34, 197, 94, 0.24);
+    }
+
+    .drawer-pwa-install-btn[hidden] {
+      display: none;
+    }
+
+    .ios-install-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .ios-install-modal.open {
+      display: flex;
+    }
+
+    .ios-install-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 20px;
+      color: var(--text-main);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .ios-install-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-strong);
+      margin-bottom: 10px;
+    }
+
+    .ios-install-body {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-copy);
+      margin-bottom: 16px;
+    }
+
+    .ios-install-close-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-ctrl);
+      background: var(--bg-btn);
+      color: var(--text-strong);
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body class="theme-dark">
@@ -2118,6 +2541,7 @@
           <span data-i18n="antibotWait">Очікування відповіді від сервера...</span>
         </div>
         <div id="antibot-error-msg" class="antibot-error-msg"></div>
+        <div id="antibot-offline-note" class="antibot-offline-note" role="status"></div>
       </div>
 
       <div id="connector-card" class="antibot-card connector-card is-dimmed">
@@ -2220,6 +2644,10 @@
       </div>
     </div>
 
+    <button id="btn-pwa-install" class="drawer-pwa-install-btn" type="button" hidden>
+      ⬇ Встановити GALP
+    </button>
+
     <button type="button" class="drawer-item active" data-tab="home">
       <span data-i18n="homePage">Головна сторінка</span>
     </button>
@@ -2261,6 +2689,12 @@
     <header class="top-bar">
       <div class="top-left">
         <button id="open-drawer" class="menu-toggle" type="button" aria-label="Відкрити меню">☰</button>
+        <button id="btn-top-search" class="top-search-toggle" type="button" aria-label="Пошук рівнів" aria-expanded="false" aria-controls="top-search-panel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
         <div class="brand-side">
           <div class="brand-powered-small">
             <span>Powered by</span>
@@ -2346,7 +2780,35 @@
           GALP v0.9 • <span class="os-brand"><span class="os-galp">galp</span><span class="os-letters">OS</span></span> 1.0
         </div>
       </div>
+
+      <div id="top-search-panel" class="top-search-panel" role="dialog" aria-label="Пошук рівнів">
+        <div class="top-search-inner">
+          <div class="top-search-input-row">
+            <div class="archive-search-wrap" role="search">
+              <span class="archive-search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                id="top-search-input"
+                class="archive-search-input"
+                type="search"
+                placeholder="Пошук рівнів або ключових слів..."
+                aria-label="Пошук рівнів"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button id="btn-top-search-clear" class="archive-search-clear" type="button" aria-label="Очистити пошук">✕</button>
+            </div>
+            <button id="btn-top-search-close" class="top-search-close-btn" type="button" aria-label="Закрити пошук">✕</button>
+          </div>
+          <div id="top-search-results" class="search-results-dropdown" role="listbox" aria-label="Результати пошуку рівнів"></div>
+        </div>
+      </div>
     </header>
+    <div id="top-search-backdrop" class="top-search-backdrop" aria-hidden="true"></div>
 
     <main class="full-content">
       <div id="tab-home" class="section-panel active">
@@ -2505,6 +2967,28 @@
           <div class="articles-header-row">
             <div id="articles-section-heading" class="articles-heading" data-i18n="articlesHeading">Розділи та статті архіву</div>
             <button id="btn-reset-danger-filter" class="active-filter-reset-btn" type="button" data-i18n="resetFiltersBtn">✕ Скинути фільтри</button>
+          </div>
+
+          <div id="archive-search-outer" class="archive-search-outer">
+            <div class="archive-search-wrap" role="search">
+              <span class="archive-search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                id="archive-search-input"
+                class="archive-search-input"
+                type="search"
+                placeholder="Пошук рівнів або ключових слів..."
+                aria-label="Пошук по архіву"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button id="btn-clear-search" class="archive-search-clear" type="button" aria-label="Очистити пошук">✕</button>
+            </div>
+            <div id="inline-search-results" class="search-results-dropdown inline-search-dropdown" role="listbox" aria-label="Список рівнів"></div>
           </div>
 
           <div id="filter-empty-note" class="filter-empty-note" data-i18n="filterEmpty">
@@ -2750,6 +3234,21 @@
     </div>
   </div>
 
+  <div id="offline-banner" class="offline-banner" role="status" aria-live="polite">
+    <span class="offline-dot" aria-hidden="true"></span>
+    <span id="offline-banner-text">Офлайн-режим — працює з кешу</span>
+  </div>
+
+  <div id="ios-install-modal" class="ios-install-modal" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
+    <div class="ios-install-card">
+      <div id="ios-install-title" class="ios-install-title">Встановити GALP на iPhone / iPad</div>
+      <div id="ios-install-body" class="ios-install-body">
+        1. Натисни кнопку <strong>Поділитися</strong> у панелі Safari.<br />
+        2. Обери <strong>На початковий екран</strong>.
+      </div>
+      <button id="btn-ios-install-close" class="ios-install-close-btn" type="button">Закрити</button>
+    </div>
+  </div>
 
   <script>
     const THEME_STORAGE_KEY = 'galp_theme';
@@ -2775,6 +3274,8 @@
     let selectedDangers = new Set();
     let selectedAlmond = 'all';
     let selectedSupplies = 'all';
+    let searchQuery = '';
+    let isOfflineMode = typeof navigator !== 'undefined' ? !navigator.onLine : false;
 
     const drawer = document.getElementById('side-drawer');
     const backdrop = document.getElementById('drawer-backdrop');
@@ -2798,6 +3299,25 @@
     const articlesSectionHeading = document.getElementById('articles-section-heading');
     const resetDangerFilterBtn = document.getElementById('btn-reset-danger-filter');
     const filterEmptyNote = document.getElementById('filter-empty-note');
+    const archiveSearchOuter = document.getElementById('archive-search-outer');
+    const archiveSearchInput = document.getElementById('archive-search-input');
+    const clearSearchBtn = document.getElementById('btn-clear-search');
+    const inlineSearchResults = document.getElementById('inline-search-results');
+    const topSearchBtn = document.getElementById('btn-top-search');
+    const topSearchPanel = document.getElementById('top-search-panel');
+    const topSearchBackdrop = document.getElementById('top-search-backdrop');
+    const topSearchInput = document.getElementById('top-search-input');
+    const topSearchClearBtn = document.getElementById('btn-top-search-clear');
+    const topSearchCloseBtn = document.getElementById('btn-top-search-close');
+    const topSearchResults = document.getElementById('top-search-results');
+    const offlineBanner = document.getElementById('offline-banner');
+    const offlineBannerText = document.getElementById('offline-banner-text');
+    const antibotOfflineNote = document.getElementById('antibot-offline-note');
+    const pwaInstallBtn = document.getElementById('btn-pwa-install');
+    const iosInstallModal = document.getElementById('ios-install-modal');
+    const iosInstallTitle = document.getElementById('ios-install-title');
+    const iosInstallBody = document.getElementById('ios-install-body');
+    const iosInstallCloseBtn = document.getElementById('btn-ios-install-close');
 
     const I18N = {
       uk: {
@@ -3950,12 +4470,207 @@
       return dict[key] !== undefined ? dict[key] : I18N.uk[key] || '';
     }
 
+    const UI_EXT_I18N = {
+      uk: {
+        searchPlaceholder: 'Пошук рівнів або ключових слів...',
+        searchClear: 'Очистити пошук',
+        searchLabel: 'Пошук',
+        offlineBanner: 'Офлайн-режим — працює з кешу',
+        offlineAntibot: 'Офлайн-режим: сервер недоступний. Натисни галочку, щоб відкрити кешований архів.',
+        offlineCheckDone: 'Офлайн-перевірка виконана (архів із кешу).',
+        installApp: '⬇ Встановити GALP',
+        installIOS: '⬇ Встановити на iPhone/iPad',
+        iosTitle: 'Встановити GALP на iPhone / iPad',
+        iosStep1: '1. Натисни кнопку Поділитися у панелі Safari.',
+        iosStep2: '2. Обери «На початковий екран».',
+        close: 'Закрити',
+      },
+      en: {
+        searchPlaceholder: 'Search levels or keywords...',
+        searchClear: 'Clear search',
+        searchLabel: 'Search',
+        offlineBanner: 'Offline mode — using cache',
+        offlineAntibot: 'Offline mode: server unavailable. Click the checkbox to open the cached archive.',
+        offlineCheckDone: 'Offline check complete (cached archive).',
+        installApp: '⬇ Install GALP',
+        installIOS: '⬇ Install on iPhone/iPad',
+        iosTitle: 'Install GALP on iPhone / iPad',
+        iosStep1: '1. Tap Share in the Safari toolbar.',
+        iosStep2: '2. Select Add to Home Screen.',
+        close: 'Close',
+      },
+      de: {
+        searchPlaceholder: 'Ebenen oder Stichwörter suchen...',
+        searchClear: 'Suche löschen',
+        searchLabel: 'Suche',
+        offlineBanner: 'Offline-Modus — aus dem Cache',
+        offlineAntibot: 'Offline-Modus: Server nicht erreichbar. Klicke das Feld an, um das Archiv aus dem Cache zu öffnen.',
+        offlineCheckDone: 'Offline-Prüfung abgeschlossen.',
+        installApp: '⬇ GALP installieren',
+        installIOS: '⬇ Auf iPhone/iPad installieren',
+        iosTitle: 'GALP auf iPhone / iPad installieren',
+        iosStep1: '1. Tippe in Safari auf Teilen.',
+        iosStep2: '2. Wähle Zum Home-Bildschirm.',
+        close: 'Schließen',
+      },
+      fr: {
+        searchPlaceholder: 'Rechercher des niveaux ou mots-clés...',
+        searchClear: 'Effacer la recherche',
+        searchLabel: 'Recherche',
+        offlineBanner: 'Mode hors ligne — depuis le cache',
+        offlineAntibot: 'Mode hors ligne : serveur indisponible. Clique la case pour ouvrir l’archive en cache.',
+        offlineCheckDone: 'Vérification hors ligne terminée.',
+        installApp: '⬇ Installer GALP',
+        installIOS: '⬇ Installer sur iPhone/iPad',
+        iosTitle: 'Installer GALP sur iPhone / iPad',
+        iosStep1: '1. Appuie sur Partager dans Safari.',
+        iosStep2: '2. Choisis Sur l’écran d’accueil.',
+        close: 'Fermer',
+      },
+      pl: {
+        searchPlaceholder: 'Szukaj poziomów lub słów kluczowych...',
+        searchClear: 'Wyczyść wyszukiwanie',
+        searchLabel: 'Szukaj',
+        offlineBanner: 'Tryb offline — z pamięci podręcznej',
+        offlineAntibot: 'Tryb offline: serwer niedostępny. Kliknij pole, aby otworzyć archiwum z pamięci podręcznej.',
+        offlineCheckDone: 'Weryfikacja offline zakończona.',
+        installApp: '⬇ Zainstaluj GALP',
+        installIOS: '⬇ Zainstaluj na iPhone/iPad',
+        iosTitle: 'Zainstaluj GALP na iPhone / iPad',
+        iosStep1: '1. Kliknij Udostępnij w Safari.',
+        iosStep2: '2. Wybierz Do ekranu początkowego.',
+        close: 'Zamknij',
+      },
+      ja: {
+        searchPlaceholder: 'レベルやキーワードを検索...',
+        searchClear: '検索をクリア',
+        searchLabel: '検索',
+        offlineBanner: 'オフラインモード — キャッシュ使用中',
+        offlineAntibot: 'オフラインモード：サーバーに接続できません。チェックボックスを押してキャッシュから開きます。',
+        offlineCheckDone: 'オフライン確認が完了しました。',
+        installApp: '⬇ GALPをインストール',
+        installIOS: '⬇ iPhone/iPadに追加',
+        iosTitle: 'GALPをホーム画面に追加',
+        iosStep1: '1. Safariで「共有」をタップ。',
+        iosStep2: '2. 「ホーム画面に追加」を選択。',
+        close: '閉じる',
+      },
+      zh: {
+        searchPlaceholder: '搜索层级或关键词...',
+        searchClear: '清除搜索',
+        searchLabel: '搜索',
+        offlineBanner: '离线模式 — 使用缓存',
+        offlineAntibot: '离线模式：服务器不可用。点击复选框即可打开缓存档案。',
+        offlineCheckDone: '离线验证完成。',
+        installApp: '⬇ 安装 GALP',
+        installIOS: '⬇ 安装到 iPhone/iPad',
+        iosTitle: '将 GALP 添加到主屏幕',
+        iosStep1: '1. 在 Safari 中点击“共享”。',
+        iosStep2: '2. 选择“添加到主屏幕”。',
+        close: '关闭',
+      },
+      es: {
+        searchPlaceholder: 'Buscar niveles o palabras clave...',
+        searchClear: 'Limpiar búsqueda',
+        searchLabel: 'Búsqueda',
+        offlineBanner: 'Modo sin conexión — usando caché',
+        offlineAntibot: 'Modo sin conexión: servidor no disponible. Marca la casilla para abrir el archivo guardado.',
+        offlineCheckDone: 'Verificación sin conexión completada.',
+        installApp: '⬇ Instalar GALP',
+        installIOS: '⬇ Instalar en iPhone/iPad',
+        iosTitle: 'Instalar GALP en iPhone / iPad',
+        iosStep1: '1. Pulsa Compartir en Safari.',
+        iosStep2: '2. Elige Añadir a pantalla de inicio.',
+        close: 'Cerrar',
+      },
+      pt: {
+        searchPlaceholder: 'Pesquisar níveis ou palavras-chave...',
+        searchClear: 'Limpar pesquisa',
+        searchLabel: 'Pesquisa',
+        offlineBanner: 'Modo offline — usando cache',
+        offlineAntibot: 'Modo offline: servidor indisponível. Clique na caixa para abrir o arquivo em cache.',
+        offlineCheckDone: 'Verificação offline concluída.',
+        installApp: '⬇ Instalar GALP',
+        installIOS: '⬇ Instalar no iPhone/iPad',
+        iosTitle: 'Instalar GALP no iPhone / iPad',
+        iosStep1: '1. Toque em Compartilhar no Safari.',
+        iosStep2: '2. Selecione Adicionar à Tela de Início.',
+        close: 'Fechar',
+      },
+      ko: {
+        searchPlaceholder: '레벨 또는 키워드 검색...',
+        searchClear: '검색 지우기',
+        searchLabel: '검색',
+        offlineBanner: '오프라인 모드 — 캐시 사용 중',
+        offlineAntibot: '오프라인 모드: 서버에 연결할 수 없습니다. 체크박스를 눌러 캐시된 아카이브를 여세요.',
+        offlineCheckDone: '오프라인 확인 완료.',
+        installApp: '⬇ GALP 설치',
+        installIOS: '⬇ iPhone/iPad에 설치',
+        iosTitle: 'iPhone / iPad에 GALP 설치',
+        iosStep1: '1. Safari에서 공유를 탭하세요.',
+        iosStep2: '2. 홈 화면에 추가를 선택하세요.',
+        close: '닫기',
+      },
+      it: {
+        searchPlaceholder: 'Cerca livelli o parole chiave...',
+        searchClear: 'Cancella ricerca',
+        searchLabel: 'Cerca',
+        offlineBanner: 'Modalità offline — da cache',
+        offlineAntibot: 'Modalità offline: server non disponibile. Premi la casella per aprire l’archivio dalla cache.',
+        offlineCheckDone: 'Verifica offline completata.',
+        installApp: '⬇ Installa GALP',
+        installIOS: '⬇ Installa su iPhone/iPad',
+        iosTitle: 'Installa GALP su iPhone / iPad',
+        iosStep1: '1. Tocca Condividi in Safari.',
+        iosStep2: '2. Scegli Aggiungi alla schermata Home.',
+        close: 'Chiudi',
+      },
+      tr: {
+        searchPlaceholder: 'Seviye veya anahtar kelime ara...',
+        searchClear: 'Aramayı temizle',
+        searchLabel: 'Arama',
+        offlineBanner: 'Çevrimdışı mod — önbellekten çalışıyor',
+        offlineAntibot: 'Çevrimdışı mod: sunucuya ulaşılamıyor. Önbellekteki arşivi açmak için kutuyu işaretle.',
+        offlineCheckDone: 'Çevrimdışı doğrulama tamamlandı.',
+        installApp: '⬇ GALP’i yükle',
+        installIOS: '⬇ iPhone/iPad’e yükle',
+        iosTitle: 'GALP’i iPhone / iPad’e yükle',
+        iosStep1: '1. Safari’de Paylaş’a dokun.',
+        iosStep2: '2. Ana Ekrana Ekle’yi seç.',
+        close: 'Kapat',
+      },
+    };
+
+    function tExt(key) {
+      const dict = UI_EXT_I18N[currentLang] || UI_EXT_I18N.uk;
+      return dict[key] !== undefined ? dict[key] : UI_EXT_I18N.uk[key] || '';
+    }
+
+    function normalizeSearchText(val) {
+      return String(val || '').toLowerCase().trim().replace(/\s+/g, ' ');
+    }
+
+    function matchesSearch(item) {
+      const q = normalizeSearchText(searchQuery);
+      if (!q) return true;
+      const tabId = item.dataset.tab;
+      if (tabId === 'home') return true;
+      const haystackParts = [item.textContent || ''];
+      if (tabId) {
+        const panel = document.getElementById(`tab-${tabId}`);
+        if (panel) haystackParts.push(panel.textContent || '');
+      }
+      const haystack = normalizeSearchText(haystackParts.join(' '));
+      return haystack.includes(q);
+    }
+
     function matchesFilters(item) {
       const itemDanger = item.dataset.dangerClass;
       const itemAlmond = item.dataset.almond;
       const itemSupplies = item.dataset.supplies;
-      const hasAnyFilter = selectedDangers.size > 0 || selectedAlmond !== 'all' || selectedSupplies !== 'all';
-      if (!itemDanger) return !hasAnyFilter;
+      const hasAnyChipFilter = selectedDangers.size > 0 || selectedAlmond !== 'all' || selectedSupplies !== 'all';
+      if (!matchesSearch(item)) return false;
+      if (!itemDanger) return !hasAnyChipFilter;
       if (selectedDangers.size > 0 && !selectedDangers.has(itemDanger)) return false;
       if (selectedAlmond !== 'all' && itemAlmond !== selectedAlmond) return false;
       if (selectedSupplies !== 'all' && itemSupplies !== selectedSupplies) return false;
@@ -3986,9 +4701,13 @@
 
     function applyAllFiltersNow() {
       syncChipsUI();
-      const hasAnyFilter = selectedDangers.size > 0 || selectedAlmond !== 'all' || selectedSupplies !== 'all';
-      drawerFilterBtn.classList.toggle('has-filter', hasAnyFilter);
+      const trimmedSearch = normalizeSearchText(searchQuery);
+      const hasSearch = trimmedSearch.length > 0;
+      const hasChipFilter = selectedDangers.size > 0 || selectedAlmond !== 'all' || selectedSupplies !== 'all';
+      const hasAnyFilter = hasChipFilter || hasSearch;
+      drawerFilterBtn.classList.toggle('has-filter', hasChipFilter);
       resetDangerFilterBtn.classList.toggle('visible', hasAnyFilter);
+      if (clearSearchBtn) clearSearchBtn.classList.toggle('visible', hasSearch);
 
       const waterShort =
         currentLang === 'en' ? 'Water' :
@@ -4039,51 +4758,54 @@
       articleCards.forEach((card) => {
         const visible = matchesFilters(card);
         card.classList.toggle('filtered-hidden', !visible);
-        if (visible && card.dataset.dangerClass) matchedCards += 1;
+        if (visible && (card.dataset.dangerClass || hasSearch)) matchedCards += 1;
       });
+
+      const summaryParts = [...badgeParts];
+      if (hasSearch) summaryParts.push(`${tExt('searchLabel')}: «${searchQuery.trim()}»`);
 
       if (!hasAnyFilter) {
         drawerFilterStatus.textContent = t('filtersOff');
         articlesSectionHeading.textContent = t('articlesHeading');
         filterEmptyNote.classList.remove('visible');
       } else {
-        const summary = badgeParts.join(' | ');
+        const summary = summaryParts.join(' | ');
         if (currentLang === 'en') {
-          drawerFilterStatus.textContent = `Active (${summary}): levels found — ${matchedCards}.`;
-          articlesSectionHeading.textContent = matchedCards > 0 ? `Filtered levels: ${matchedCards} (${summary})` : `Filtered levels (${summary})`;
+          drawerFilterStatus.textContent = `Active (${summary}): found — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Found articles: ${matchedCards} (${summary})` : `Found articles (${summary})`;
         } else if (currentLang === 'de') {
-          drawerFilterStatus.textContent = `Aktiv (${summary}): Ebenen gefunden — ${matchedCards}.`;
-          articlesSectionHeading.textContent = matchedCards > 0 ? `Gefilterte Ebenen: ${matchedCards} (${summary})` : `Gefilterte Ebenen (${summary})`;
+          drawerFilterStatus.textContent = `Aktiv (${summary}): gefunden — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Gefundene Artikel: ${matchedCards} (${summary})` : `Gefundene Artikel (${summary})`;
         } else if (currentLang === 'fr') {
-          drawerFilterStatus.textContent = `Actif (${summary}) : niveaux trouvés — ${matchedCards}.`;
-          articlesSectionHeading.textContent = matchedCards > 0 ? `Niveaux filtrés : ${matchedCards} (${summary})` : `Niveaux filtrés (${summary})`;
+          drawerFilterStatus.textContent = `Actif (${summary}) : trouvés — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Articles trouvés : ${matchedCards} (${summary})` : `Articles trouvés (${summary})`;
         } else if (currentLang === 'pl') {
-          drawerFilterStatus.textContent = `Aktywne (${summary}): znalezione poziomy — ${matchedCards}.`;
-          articlesSectionHeading.textContent = matchedCards > 0 ? `Odfiltrowane poziomy: ${matchedCards} (${summary})` : `Odfiltrowane poziomy (${summary})`;
+          drawerFilterStatus.textContent = `Aktywne (${summary}): znaleziono — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Znalezione artykuły: ${matchedCards} (${summary})` : `Znalezione artykuły (${summary})`;
         } else if (currentLang === 'ja') {
-          drawerFilterStatus.textContent = `有効 (${summary}): 見つかったレベル — ${matchedCards}件。`;
-          articlesSectionHeading.textContent = matchedCards > 0 ? `フィルター済みレベル: ${matchedCards} (${summary})` : `フィルター済みレベル (${summary})`;
+          drawerFilterStatus.textContent = `有効 (${summary}): 見つかった件数 — ${matchedCards}件。`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `検索・フィルター結果: ${matchedCards} (${summary})` : `検索・フィルター結果 (${summary})`;
         } else if (currentLang === 'zh') {
-          drawerFilterStatus.textContent = `已启用 (${summary})：找到层级 — ${matchedCards} 个。`;
-          articlesSectionHeading.textContent = matchedCards > 0 ? `已筛选层级：${matchedCards} (${summary})` : `已筛选层级 (${summary})`;
+          drawerFilterStatus.textContent = `已启用 (${summary})：找到 — ${matchedCards} 个。`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `匹配结果：${matchedCards} (${summary})` : `匹配结果 (${summary})`;
         } else if (currentLang === 'es') {
-          drawerFilterStatus.textContent = `Activo (${summary}): niveles encontrados — ${matchedCards}.`;
-          articlesSectionHeading.textContent = matchedCards > 0 ? `Niveles filtrados: ${matchedCards} (${summary})` : `Niveles filtrados (${summary})`;
+          drawerFilterStatus.textContent = `Activo (${summary}): encontrados — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Artículos encontrados: ${matchedCards} (${summary})` : `Artículos encontrados (${summary})`;
         } else if (currentLang === 'pt') {
-          drawerFilterStatus.textContent = `Ativo (${summary}): níveis encontrados — ${matchedCards}.`;
-          articlesSectionHeading.textContent = matchedCards > 0 ? `Níveis filtrados: ${matchedCards} (${summary})` : `Níveis filtrados (${summary})`;
+          drawerFilterStatus.textContent = `Ativo (${summary}): encontrados — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Artigos encontrados: ${matchedCards} (${summary})` : `Artigos encontrados (${summary})`;
         } else if (currentLang === 'ko') {
-          drawerFilterStatus.textContent = `활성 (${summary}): 찾은 레벨 — ${matchedCards}개.`;
-          articlesSectionHeading.textContent = matchedCards > 0 ? `필터링된 레벨: ${matchedCards} (${summary})` : `필터링된 레벨 (${summary})`;
+          drawerFilterStatus.textContent = `활성 (${summary}): 찾음 — ${matchedCards}개.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `찾은 문서: ${matchedCards} (${summary})` : `찾은 문서 (${summary})`;
         } else if (currentLang === 'it') {
-          drawerFilterStatus.textContent = `Attivo (${summary}): livelli trovati — ${matchedCards}.`;
-          articlesSectionHeading.textContent = matchedCards > 0 ? `Livelli filtrati: ${matchedCards} (${summary})` : `Livelli filtrati (${summary})`;
+          drawerFilterStatus.textContent = `Attivo (${summary}): trovati — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Articoli trovati: ${matchedCards} (${summary})` : `Articoli trovati (${summary})`;
         } else if (currentLang === 'tr') {
-          drawerFilterStatus.textContent = `Etkin (${summary}): bulunan seviyeler — ${matchedCards}.`;
-          articlesSectionHeading.textContent = matchedCards > 0 ? `Filtrelenen seviyeler: ${matchedCards} (${summary})` : `Filtrelenen seviyeler (${summary})`;
+          drawerFilterStatus.textContent = `Etkin (${summary}): bulunan — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Bulunan makaleler: ${matchedCards} (${summary})` : `Bulunan makaleler (${summary})`;
         } else {
-          drawerFilterStatus.textContent = `Активно (${summary}): знайдено рівнів — ${matchedCards}.`;
-          articlesSectionHeading.textContent = matchedCards > 0 ? `Відфільтровані рівні: ${matchedCards} (${summary})` : `Відфільтровані рівні (${summary})`;
+          drawerFilterStatus.textContent = `Активно (${summary}): знайдено — ${matchedCards}.`;
+          articlesSectionHeading.textContent = matchedCards > 0 ? `Знайдені статті: ${matchedCards} (${summary})` : `Знайдені статті (${summary})`;
         }
         filterEmptyNote.classList.toggle('visible', matchedCards === 0);
       }
@@ -4126,6 +4848,7 @@
 
       if (cmegaRuntime) cmegaRuntime.setLanguage(currentLang);
 
+      syncExtendedUI();
       applyAllFilters();
 
       try {
@@ -4244,6 +4967,189 @@
       } catch {}
     }
 
+    let deferredInstallPrompt = null;
+    let offlineTokenActive = false;
+    const isStandalonePWA = () =>
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+    const isIOSDevice = () => /iphone|ipad|ipod/i.test(window.navigator.userAgent || '');
+
+    function syncPWAInstallButton() {
+      if (!pwaInstallBtn) return;
+      if (isStandalonePWA()) {
+        pwaInstallBtn.hidden = true;
+        return;
+      }
+      if (deferredInstallPrompt) {
+        pwaInstallBtn.textContent = tExt('installApp');
+        pwaInstallBtn.hidden = false;
+      } else if (isIOSDevice()) {
+        pwaInstallBtn.textContent = tExt('installIOS');
+        pwaInstallBtn.hidden = false;
+      } else {
+        pwaInstallBtn.hidden = true;
+      }
+    }
+
+    function syncOnlineIndicator() {
+      const online = typeof navigator !== 'undefined' ? navigator.onLine : true;
+      if (offlineBannerText) offlineBannerText.textContent = tExt('offlineBanner');
+      if (offlineBanner) offlineBanner.classList.toggle('visible', !online);
+      if (online && isOfflineMode && !offlineTokenActive) {
+        isOfflineMode = false;
+      }
+    }
+
+    function getSearchClassShort() {
+      return currentLang === 'en' ? 'Class' :
+        currentLang === 'de' ? 'Klasse' :
+        currentLang === 'fr' ? 'Classe' :
+        currentLang === 'pl' ? 'Klasa' :
+        currentLang === 'ja' ? 'クラス' :
+        currentLang === 'zh' ? '等级' :
+        currentLang === 'es' ? 'Clase' :
+        currentLang === 'pt' ? 'Classe' :
+        currentLang === 'ko' ? '등급' :
+        currentLang === 'it' ? 'Classe' :
+        currentLang === 'tr' ? 'Sınıf' : 'Клас';
+    }
+
+    function getMatchingSearchCards(query) {
+      const q = normalizeSearchText(query);
+      const cards = Array.from(articleCards);
+      return cards.filter((card) => {
+        const isLevel = Boolean(card.dataset.dangerClass);
+        if (!q) return isLevel;
+        const tabId = card.dataset.tab;
+        const parts = [card.textContent || ''];
+        if (tabId) {
+          const panel = document.getElementById(`tab-${tabId}`);
+          if (panel) parts.push(panel.textContent || '');
+        }
+        return normalizeSearchText(parts.join(' ')).includes(q);
+      });
+    }
+
+    function renderSearchResultsList(container, query, onSelect) {
+      if (!container) return;
+      container.textContent = '';
+      const matches = getMatchingSearchCards(query);
+      if (matches.length === 0) {
+        const emptyEl = document.createElement('div');
+        emptyEl.className = 'search-results-empty';
+        emptyEl.textContent = t('filterEmpty') || 'Нічого не знайдено.';
+        container.appendChild(emptyEl);
+        return;
+      }
+
+      const clsShort = getSearchClassShort();
+      matches.forEach((card) => {
+        const tabId = card.dataset.tab;
+        const titleEl = card.querySelector('.article-card-title');
+        const descEl = card.querySelector('.article-card-desc');
+        const danger = card.dataset.dangerClass || '';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'search-result-item';
+        btn.setAttribute('role', 'option');
+
+        const main = document.createElement('div');
+        main.className = 'search-result-main';
+
+        const title = document.createElement('span');
+        title.className = 'search-result-title';
+        title.textContent = titleEl ? titleEl.textContent : tabId;
+        main.appendChild(title);
+
+        if (descEl && descEl.textContent) {
+          const desc = document.createElement('span');
+          desc.className = 'search-result-desc';
+          desc.textContent = descEl.textContent;
+          main.appendChild(desc);
+        }
+
+        btn.appendChild(main);
+
+        if (danger) {
+          const badge = document.createElement('span');
+          const isSafe = danger === '-1' || danger === '0' || danger === '1';
+          const isHigh = danger === '4' || danger === '5' || danger === '+5';
+          badge.className = `search-result-badge${isSafe ? ' danger-safe' : isHigh ? ' danger-high' : ''}`;
+          badge.textContent = `${clsShort}: ${danger}`;
+          btn.appendChild(badge);
+        }
+
+        btn.addEventListener('click', () => {
+          openTab(tabId);
+          if (typeof onSelect === 'function') onSelect(tabId);
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    function setTopSearchOpen(open) {
+      if (!topSearchPanel || !topSearchBtn) return;
+      topSearchPanel.classList.toggle('open', open);
+      topSearchBtn.classList.toggle('active', open);
+      topSearchBtn.setAttribute('aria-expanded', String(open));
+      if (topSearchBackdrop) topSearchBackdrop.classList.toggle('open', open);
+      if (open) {
+        if (topSearchInput) {
+          renderSearchResultsList(topSearchResults, topSearchInput.value, () => setTopSearchOpen(false));
+          if (topSearchClearBtn) topSearchClearBtn.classList.toggle('visible', Boolean(topSearchInput.value.trim()));
+          setTimeout(() => topSearchInput.focus(), 20);
+        }
+      }
+    }
+
+    function setInlineSearchOpen(open) {
+      if (!inlineSearchResults) return;
+      inlineSearchResults.classList.toggle('open', open);
+      if (open) {
+        renderSearchResultsList(inlineSearchResults, archiveSearchInput ? archiveSearchInput.value : '', () => setInlineSearchOpen(false));
+      }
+    }
+
+    function syncExtendedUI() {
+      const placeholder = tExt('searchPlaceholder');
+      const clearLabel = tExt('searchClear');
+      if (archiveSearchInput) {
+        archiveSearchInput.placeholder = placeholder;
+        archiveSearchInput.setAttribute('aria-label', placeholder);
+      }
+      if (topSearchInput) {
+        topSearchInput.placeholder = placeholder;
+        topSearchInput.setAttribute('aria-label', placeholder);
+      }
+      if (topSearchBtn) topSearchBtn.setAttribute('aria-label', placeholder);
+      if (clearSearchBtn) clearSearchBtn.setAttribute('aria-label', clearLabel);
+      if (topSearchClearBtn) topSearchClearBtn.setAttribute('aria-label', clearLabel);
+      if (topSearchCloseBtn) topSearchCloseBtn.setAttribute('aria-label', tExt('close'));
+      if (topSearchPanel && topSearchPanel.classList.contains('open')) {
+        renderSearchResultsList(topSearchResults, topSearchInput ? topSearchInput.value : '', () => setTopSearchOpen(false));
+      }
+      if (inlineSearchResults && inlineSearchResults.classList.contains('open')) {
+        renderSearchResultsList(inlineSearchResults, archiveSearchInput ? archiveSearchInput.value : '', () => setInlineSearchOpen(false));
+      }
+      if (iosInstallTitle) iosInstallTitle.textContent = tExt('iosTitle');
+      if (iosInstallBody) {
+        iosInstallBody.textContent = '';
+        const line1 = document.createElement('div');
+        line1.textContent = tExt('iosStep1');
+        const line2 = document.createElement('div');
+        line2.textContent = tExt('iosStep2');
+        iosInstallBody.append(line1, line2);
+      }
+      if (iosInstallCloseBtn) iosInstallCloseBtn.textContent = tExt('close');
+      if (antibotOfflineNote && antibotOfflineNote.classList.contains('active')) {
+        antibotOfflineNote.textContent = tExt('offlineAntibot');
+      }
+      syncOnlineIndicator();
+      syncPWAInstallButton();
+    }
+
     let savedTheme = 'dark';
     let savedLang = 'uk';
     try {
@@ -4252,6 +5158,7 @@
     } catch {}
     applyTheme(savedTheme);
     applyLanguage(savedLang);
+    syncExtendedUI();
 
     document.querySelectorAll('.theme-btn').forEach((btn) => {
       btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
@@ -4260,6 +5167,48 @@
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
     });
+
+    window.addEventListener('online', () => {
+      syncOnlineIndicator();
+      if (antibotOfflineNote) antibotOfflineNote.classList.remove('active');
+    });
+    window.addEventListener('offline', () => {
+      isOfflineMode = true;
+      syncOnlineIndicator();
+    });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      syncPWAInstallButton();
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      syncPWAInstallButton();
+    });
+
+    if (pwaInstallBtn) {
+      pwaInstallBtn.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          await deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice.catch(() => null);
+          if (choice && choice.outcome === 'accepted') {
+            deferredInstallPrompt = null;
+          }
+          syncPWAInstallButton();
+        } else if (isIOSDevice() && iosInstallModal) {
+          iosInstallModal.classList.add('open');
+        }
+      });
+    }
+    if (iosInstallCloseBtn && iosInstallModal) {
+      iosInstallCloseBtn.addEventListener('click', () => iosInstallModal.classList.remove('open'));
+    }
+    if (iosInstallModal) {
+      iosInstallModal.addEventListener('click', (e) => {
+        if (e.target === iosInstallModal) iosInstallModal.classList.remove('open');
+      });
+    }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -4505,7 +5454,13 @@
         probeEl.textContent = t('antibotWait');
 
         pushCommand('galpConnectorSystem 2.0 --ping-datacenter', 'active');
-        const [result] = await Promise.all([probeDataCenterWithFallback(), wait(4000)]);
+        let result;
+        if (isOfflineMode || !navigator.onLine) {
+          await wait(600);
+          result = { responded: false, viaFallback: true, fallbackCode: CONNECTOR_FALLBACK_CODE };
+        } else {
+          [result] = await Promise.all([probeDataCenterWithFallback(), wait(4000)]);
+        }
 
         if (result.responded) {
           probeEl.dataset.i18n = 'statusReply';
@@ -4604,6 +5559,7 @@
         setAntiBotModeBarVisible(true);
         applyForceMode(selectedForceMode);
         serverToken = null;
+        offlineTokenActive = false;
         accessBlocked = false;
 
         const antibotCard = document.getElementById('antibot-card');
@@ -4634,8 +5590,26 @@
         extraBox.classList.remove('active', 'is-dimmed');
         errorMsg.classList.remove('active');
         errorMsg.textContent = '';
+        if (antibotOfflineNote) {
+          antibotOfflineNote.classList.remove('active');
+          antibotOfflineNote.textContent = '';
+        }
 
         let pendingHoldChallengeId = null, holdStartTime = 0, holdRafId = null, holdSubmitting = false;
+
+        function enterOfflineAntiBotMode() {
+          isOfflineMode = true;
+          serverChallengeId = null;
+          squareBtn.disabled = false;
+          errorMsg.classList.remove('active');
+          errorMsg.textContent = '';
+          if (antibotOfflineNote) {
+            antibotOfflineNote.textContent = tExt('offlineAntibot');
+            antibotOfflineNote.classList.add('active');
+          }
+          syncOnlineIndicator();
+          updateLastCommand('galpAntiBot 4.0 -> OFFLINE_MODE (кеш)', 'warn');
+        }
 
         function updateDialVisual(filledCount, remainingSec) {
           dialSegments.forEach((seg, idx) => seg.setAttribute('stroke', idx < filledCount ? '#4ade80' : '#1f2937'));
@@ -4656,14 +5630,19 @@
 
         async function initChallenge() {
           pushCommand('galpAntiBot 4.0 --challenge', 'active');
+          if (!navigator.onLine) {
+            enterOfflineAntiBotMode();
+            return true;
+          }
           const res = await fetchServerChallenge();
           if (!res.ok) {
-            serverChallengeId = null;
-            squareBtn.disabled = false;
-            errorMsg.textContent = res.reason;
-            errorMsg.classList.add('active');
-            updateLastCommand(`galpAntiBot 4.0 -> ${res.reason}`, 'warn');
-            return false;
+            enterOfflineAntiBotMode();
+            return true;
+          }
+          isOfflineMode = false;
+          if (antibotOfflineNote) {
+            antibotOfflineNote.classList.remove('active');
+            antibotOfflineNote.textContent = '';
           }
           serverChallengeId = res.challengeId;
           squareBtn.disabled = false;
@@ -4764,7 +5743,35 @@
         holdBtn.onpointercancel = cancelHold;
 
         squareBtn.onclick = async () => {
-          if (!serverChallengeId) { const ok = await initChallenge(); if (!ok) return; }
+          if (isOfflineMode || !navigator.onLine) {
+            squareBtn.disabled = true;
+            squareBtn.classList.add('checked');
+            squareBtn.textContent = '✓';
+            errorMsg.classList.remove('active');
+            errorMsg.textContent = '';
+            waitRow.classList.add('active');
+            pushCommand('galpAntiBot 4.0 --offline-pass', 'active');
+            await wait(700);
+            waitRow.classList.remove('active');
+            isOfflineMode = true;
+            offlineTokenActive = true;
+            serverToken = 'offline-local-token';
+            setAntiBotModeBarVisible(false);
+            if (antibotOfflineNote) antibotOfflineNote.classList.remove('active');
+            updateLastCommand('galpAntiBot 4.0 -> OFFLINE_OK (кеш)', 'done');
+            resolve();
+            return;
+          }
+
+          if (!serverChallengeId) {
+            await initChallenge();
+            if (isOfflineMode) {
+              squareBtn.click();
+              return;
+            }
+            if (!serverChallengeId) return;
+          }
+
           squareBtn.disabled = true;
           squareBtn.classList.add('checked');
           squareBtn.textContent = '✓';
@@ -4790,12 +5797,17 @@
           serverChallengeId = null;
 
           if (!result.ok) {
+            const isNetworkFail = !navigator.onLine || /не вдалося з’єднатися|недоступний|offline/i.test(result.reason || '');
             squareBtn.classList.remove('checked');
             squareBtn.textContent = '';
             squareBtn.disabled = false;
-            errorMsg.textContent = result.reason;
-            errorMsg.classList.add('active');
-            updateLastCommand(`galpAntiBot 4.0 -> ${result.reason}`, 'warn');
+            if (isNetworkFail) {
+              enterOfflineAntiBotMode();
+            } else {
+              errorMsg.textContent = result.reason;
+              errorMsg.classList.add('active');
+              updateLastCommand(`galpAntiBot 4.0 -> ${result.reason}`, 'warn');
+            }
             return;
           }
           if (result.status === 'blocked') {
@@ -4829,9 +5841,118 @@
       selectedDangers.clear();
       selectedAlmond = 'all';
       selectedSupplies = 'all';
+      searchQuery = '';
+      if (archiveSearchInput) archiveSearchInput.value = '';
+      if (topSearchInput) topSearchInput.value = '';
+      if (topSearchClearBtn) topSearchClearBtn.classList.remove('visible');
+      if (inlineSearchResults && inlineSearchResults.classList.contains('open')) {
+        renderSearchResultsList(inlineSearchResults, '', () => setInlineSearchOpen(false));
+      }
+      if (topSearchPanel && topSearchPanel.classList.contains('open')) {
+        renderSearchResultsList(topSearchResults, '', () => setTopSearchOpen(false));
+      }
       if (cmegaRuntime) cmegaRuntime.resetFilters();
       applyAllFilters();
     }
+
+    if (archiveSearchInput) {
+      archiveSearchInput.addEventListener('focus', () => setInlineSearchOpen(true));
+      archiveSearchInput.addEventListener('click', () => setInlineSearchOpen(true));
+      archiveSearchInput.addEventListener('input', () => {
+        searchQuery = archiveSearchInput.value;
+        if (topSearchInput && topSearchInput.value !== searchQuery) {
+          topSearchInput.value = searchQuery;
+          if (topSearchClearBtn) topSearchClearBtn.classList.toggle('visible', Boolean(searchQuery.trim()));
+        }
+        setInlineSearchOpen(true);
+        applyAllFilters();
+      });
+      archiveSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setInlineSearchOpen(false);
+          if (archiveSearchInput.value) {
+            searchQuery = '';
+            archiveSearchInput.value = '';
+            if (topSearchInput) topSearchInput.value = '';
+            if (topSearchClearBtn) topSearchClearBtn.classList.remove('visible');
+            applyAllFilters();
+          }
+        }
+      });
+    }
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        if (archiveSearchInput) {
+          archiveSearchInput.value = '';
+          archiveSearchInput.focus();
+        }
+        if (topSearchInput) topSearchInput.value = '';
+        if (topSearchClearBtn) topSearchClearBtn.classList.remove('visible');
+        setInlineSearchOpen(true);
+        applyAllFilters();
+      });
+    }
+
+    if (topSearchBtn) {
+      topSearchBtn.addEventListener('click', () => {
+        const isOpen = topSearchPanel && topSearchPanel.classList.contains('open');
+        setTopSearchOpen(!isOpen);
+      });
+    }
+    if (topSearchCloseBtn) {
+      topSearchCloseBtn.addEventListener('click', () => setTopSearchOpen(false));
+    }
+    if (topSearchBackdrop) {
+      topSearchBackdrop.addEventListener('click', () => setTopSearchOpen(false));
+    }
+    if (topSearchInput) {
+      topSearchInput.addEventListener('input', () => {
+        const val = topSearchInput.value;
+        searchQuery = val;
+        if (topSearchClearBtn) topSearchClearBtn.classList.toggle('visible', Boolean(val.trim()));
+        if (archiveSearchInput && archiveSearchInput.value !== val) {
+          archiveSearchInput.value = val;
+        }
+        renderSearchResultsList(topSearchResults, val, () => setTopSearchOpen(false));
+        applyAllFilters();
+      });
+      topSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setTopSearchOpen(false);
+        }
+      });
+    }
+    if (topSearchClearBtn) {
+      topSearchClearBtn.addEventListener('click', () => {
+        searchQuery = '';
+        if (topSearchInput) {
+          topSearchInput.value = '';
+          topSearchInput.focus();
+        }
+        if (archiveSearchInput) archiveSearchInput.value = '';
+        topSearchClearBtn.classList.remove('visible');
+        renderSearchResultsList(topSearchResults, '', () => setTopSearchOpen(false));
+        applyAllFilters();
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (inlineSearchResults && inlineSearchResults.classList.contains('open') && archiveSearchOuter) {
+        if (!archiveSearchOuter.contains(e.target)) {
+          setInlineSearchOpen(false);
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (topSearchPanel && topSearchPanel.classList.contains('open')) setTopSearchOpen(false);
+        if (inlineSearchResults && inlineSearchResults.classList.contains('open')) setInlineSearchOpen(false);
+      }
+    });
 
     drawerFilterBtn.addEventListener('click', () => {
       const isOpen = drawerFilterOptions.classList.toggle('open');
@@ -4940,6 +6061,10 @@
           name: 'token_verify',
           async run() {
             pushCommand('auth_token --verify', 'active');
+            if (isOfflineMode || serverToken === 'offline-local-token' || !navigator.onLine) {
+              updateLastCommand('auth_token -> OFFLINE (кеш)', 'done');
+              return;
+            }
             const tokenCheck = await verifyTokenOnServer(serverToken);
             if (!tokenCheck || !tokenCheck.ok) updateLastCommand('auth_token -> WARN', 'warn');
             else updateLastCommand('auth_token -> OK', 'done');

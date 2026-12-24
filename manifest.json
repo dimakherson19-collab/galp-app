@@ -1,17 +1,33 @@
 {
-  "name": "GALP - galpOS 1.0",
+  "id": "/",
+  "name": "GALP v0.9 — galpOS 1.0",
   "short_name": "GALP",
-  "start_url": "./index.html",
+  "description": "Глобальний Архів Лімінальних Просторів (GALP) на базі galpOS 1.0 з підтримкою офлайн-режиму.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#090d16",
+  "orientation": "any",
   "theme_color": "#090d16",
-  "description": "GALP v0.9 powered by galpOS 1.0",
+  "background_color": "#090d16",
+  "lang": "uk",
   "icons": [
     {
-      "src": "./icon.png",
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
