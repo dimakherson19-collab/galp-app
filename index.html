@@ -6106,6 +6106,7 @@
       scheduleUI('tab', () => {
         drawerItems.forEach((el) => el.classList.toggle('active', el.dataset.tab === target));
         sectionPanels.forEach((panel) => panel.classList.toggle('active', panel.id === `tab-${target}`));
+        if (typeof renderAllGleamCards === 'function') renderAllGleamCards();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
@@ -6188,13 +6189,34 @@
       });
     }
 
+    function attachGleamRouter(mod) {
+      if (!mod || typeof mod.listAllLevelIds !== 'function') return false;
+      gleamRouterModule = mod;
+      window.galpGleamRouter = mod;
+      renderAllGleamCards();
+      return true;
+    }
+
+    window.addEventListener('galp-gleam-ready', (e) => {
+      attachGleamRouter((e && e.detail) || window.galpGleamRouter);
+    });
+
     (async function initGleamRouter() {
-      try {
-        const mod = await import('/galp_gleam/galp_router.mjs');
-        gleamRouterModule = mod;
-        window.galpGleamRouter = mod;
-        renderAllGleamCards();
-      } catch {}
+      if (attachGleamRouter(window.galpGleamRouter)) return;
+      const candidateUrls = [
+        '/galp_gleam/galp_router.mjs',
+        '../galp_gleam/galp_router.mjs',
+        './galp_gleam/galp_router.mjs',
+      ];
+      for (const url of candidateUrls) {
+        try {
+          const mod = await import(url);
+          if (attachGleamRouter(mod)) return;
+        } catch {}
+      }
+      if (!gleamRouterModule) {
+        console.warn('[GALP Gleam] Не вдалося завантажити galp_router.mjs — перевір, чи існує папка galp_gleam/ поруч із client/.');
+      }
     })();
 
     openBtn.addEventListener('click', () => toggleDrawer(true));

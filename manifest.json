@@ -1,33 +1,26 @@
 {
-  "id": "/",
-  "name": "GALP v0.9 — galpOS 1.0",
-  "short_name": "GALP",
-  "description": "Глобальний Архів Лімінальних Просторів (GALP) на базі galpOS 1.0 з підтримкою офлайн-режиму.",
-  "start_url": "/",
-  "scope": "/",
-  "display": "standalone",
-  "orientation": "any",
-  "theme_color": "#090d16",
-  "background_color": "#090d16",
-  "lang": "uk",
-  "icons": [
-    {
-      "src": "/pwa-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/pwa-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/pwa-maskable-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ]
+  "name": "CMegaRuntime2B",
+  "version": "2.1.0-b",
+  "codename": "MEGA-CORE-2B",
+  "app": {
+    "name": "GALP",
+    "version": "0.9",
+    "os": "galpOS",
+    "osVersion": "1.0"
+  },
+  "backend": {
+    "default": "wasm",
+    "cppSource": "./cpp/cmega_core_2b.cpp",
+    "wasmEntry": "./wasm/cmega_kernel.wasm",
+    "fallbackToJs": true
+  },
+  "modules": {
+    "commands": { "enabled": true, "role": "Інкрементальний журнал команд без зайвого клонування" },
+    "ui": { "enabled": true, "role": "Стан екранів, вкладок, теми та мови" },
+    "filters": { "enabled": true, "role": "Побітова фільтрація рівнів архіву" },
+    "security": { "enabled": true, "role": "Оркестрація антиботу та конектора" },
+    "perf": { "enabled": true, "role": "Планувальник кадрів (rAF) та оптимізація торкань" },
+    "network": { "enabled": true, "role": "Єдиний API-клієнт з таймаутами та автоповторами" },
+    "wasm": { "enabled": true, "role": "Активне WebAssembly ядро (cmega_kernel.wasm)" }
+  }
 }
