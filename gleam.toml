@@ -1,0 +1,4 @@
+name = "galp_router"
+version = "1.0.0"
+target = "javascript"
+description = "Аналізатор виживання та переходів між рівнями архіву GALP, написаний на Gleam."

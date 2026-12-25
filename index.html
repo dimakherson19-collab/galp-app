@@ -2313,6 +2313,111 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    /* Картка оцінки виживання та виходів (Gleam) */
+    .gleam-survival-card {
+      margin-top: 20px;
+      margin-bottom: 14px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gleam-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .gleam-card-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-strong);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gleam-lang-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 175, 243, 0.16);
+      border: 1px solid rgba(255, 175, 243, 0.55);
+      color: #ffaff3;
+      letter-spacing: 0.03em;
+    }
+
+    body.theme-light .gleam-lang-tag,
+    body.theme-yellow .gleam-lang-tag {
+      color: #9d174d;
+      background: rgba(236, 72, 153, 0.1);
+      border-color: rgba(190, 24, 93, 0.45);
+    }
+
+    .gleam-score-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-strong);
+    }
+
+    .gleam-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-main);
+      overflow: hidden;
+    }
+
+    .gleam-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .gleam-bar-fill.safe { background: #22c55e; }
+    .gleam-bar-fill.moderate { background: #eab308; }
+    .gleam-bar-fill.dangerous { background: #f97316; }
+    .gleam-bar-fill.critical { background: #ef4444; }
+
+    .gleam-exits-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gleam-exits-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .gleam-exit-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #eab308;
+      background: var(--bg-surface);
+      color: var(--text-strong);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .gleam-exit-btn:hover {
+      background: rgba(234, 179, 8, 0.16);
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body class="theme-dark">
@@ -4969,6 +5074,21 @@
 
     let deferredInstallPrompt = null;
     let offlineTokenActive = false;
+    let gleamRouterModule = null;
+    const GLEAM_LABELS = {
+      uk: { title: 'Оцінка виживання', exits: 'Виходи:', safe: 'Безпечно', moderate: 'Помірний ризик', dangerous: 'Небезпечно', critical: 'Критично' },
+      en: { title: 'Survival rating', exits: 'Exits:', safe: 'Safe', moderate: 'Moderate risk', dangerous: 'Dangerous', critical: 'Critical' },
+      de: { title: 'Überlebenswertung', exits: 'Ausgänge:', safe: 'Sicher', moderate: 'Mittleres Risiko', dangerous: 'Gefährlich', critical: 'Kritisch' },
+      fr: { title: 'Indice de survie', exits: 'Sorties :', safe: 'Sûr', moderate: 'Risque modéré', dangerous: 'Dangereux', critical: 'Critique' },
+      pl: { title: 'Ocena przeżycia', exits: 'Wyjścia:', safe: 'Bezpiecznie', moderate: 'Umiarkowane ryzyko', dangerous: 'Niebezpiecznie', critical: 'Krytycznie' },
+      ja: { title: '生存評価', exits: '出口:', safe: '安全', moderate: '中程度のリスク', dangerous: '危険', critical: '致命的' },
+      zh: { title: '生存评估', exits: '出口：', safe: '安全', moderate: '中等风险', dangerous: '危险', critical: '极危' },
+      es: { title: 'Índice de supervivencia', exits: 'Salidas:', safe: 'Seguro', moderate: 'Riesgo moderado', dangerous: 'Peligroso', critical: 'Crítico' },
+      pt: { title: 'Índice de sobrevivência', exits: 'Saídas:', safe: 'Seguro', moderate: 'Risco moderado', dangerous: 'Perigoso', critical: 'Crítico' },
+      ko: { title: '생존 평가', exits: '출구:', safe: '안전', moderate: '중간 위험', dangerous: '위험', critical: '치명적' },
+      it: { title: 'Indice di sopravvivenza', exits: 'Uscite:', safe: 'Sicuro', moderate: 'Rischio moderato', dangerous: 'Pericoloso', critical: 'Critico' },
+      tr: { title: 'Hayatta kalma puanı', exits: 'Çıkışlar:', safe: 'Güvenli', moderate: 'Orta risk', dangerous: 'Tehlikeli', critical: 'Kritik' },
+    };
     const isStandalonePWA = () =>
       window.matchMedia('(display-mode: standalone)').matches ||
       window.navigator.standalone === true;
@@ -5148,6 +5268,7 @@
       }
       syncOnlineIndicator();
       syncPWAInstallButton();
+      if (typeof renderAllGleamCards === 'function') renderAllGleamCards();
     }
 
     let savedTheme = 'dark';
@@ -5988,6 +6109,93 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
+
+    function getLevelTitleByTabId(tabId) {
+      const card = document.querySelector(`.article-card-btn[data-tab="${tabId}"] .article-card-title`);
+      return card ? card.textContent : tabId;
+    }
+
+    function renderAllGleamCards() {
+      if (!gleamRouterModule || typeof gleamRouterModule.listAllLevelIds !== 'function') return;
+      const labels = GLEAM_LABELS[currentLang] || GLEAM_LABELS.uk;
+      const ids = gleamRouterModule.listAllLevelIds();
+
+      ids.forEach((levelId) => {
+        const panel = document.getElementById(`tab-${levelId}`);
+        if (!panel) return;
+        const box = panel.querySelector('.article-view-box');
+        if (!box) return;
+
+        const reportRes = gleamRouterModule.analyzeLevel(levelId);
+        if (!reportRes || !reportRes.ok) return;
+        const report = reportRes.value;
+
+        let card = box.querySelector('.gleam-survival-card');
+        if (!card) {
+          card = document.createElement('div');
+          card.className = 'gleam-survival-card';
+          const backBtn = box.querySelector('.btn-back-home');
+          if (backBtn) box.insertBefore(card, backBtn);
+          else box.appendChild(card);
+        }
+        card.textContent = '';
+
+        const top = document.createElement('div');
+        top.className = 'gleam-card-top';
+
+        const titleWrap = document.createElement('div');
+        titleWrap.className = 'gleam-card-title';
+        const titleText = document.createElement('span');
+        titleText.textContent = labels.title;
+        const badge = document.createElement('span');
+        badge.className = 'gleam-lang-tag';
+        badge.textContent = 'Gleam';
+        titleWrap.append(titleText, badge);
+
+        const scoreLabel = document.createElement('div');
+        scoreLabel.className = 'gleam-score-label';
+        scoreLabel.textContent = `${report.score}% • ${labels[report.grade] || report.grade}`;
+        top.append(titleWrap, scoreLabel);
+
+        const track = document.createElement('div');
+        track.className = 'gleam-bar-track';
+        const fill = document.createElement('div');
+        fill.className = `gleam-bar-fill ${report.grade}`;
+        fill.style.width = `${report.score}%`;
+        track.appendChild(fill);
+
+        card.append(top, track);
+
+        if (Array.isArray(report.exits) && report.exits.length > 0) {
+          const exitsRow = document.createElement('div');
+          exitsRow.className = 'gleam-exits-row';
+          const exitsLbl = document.createElement('span');
+          exitsLbl.className = 'gleam-exits-label';
+          exitsLbl.textContent = labels.exits;
+          exitsRow.appendChild(exitsLbl);
+
+          report.exits.forEach((exitId) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'gleam-exit-btn';
+            btn.textContent = `→ ${getLevelTitleByTabId(exitId)}`;
+            btn.addEventListener('click', () => openTab(exitId));
+            exitsRow.appendChild(btn);
+          });
+
+          card.appendChild(exitsRow);
+        }
+      });
+    }
+
+    (async function initGleamRouter() {
+      try {
+        const mod = await import('/galp_gleam/galp_router.mjs');
+        gleamRouterModule = mod;
+        window.galpGleamRouter = mod;
+        renderAllGleamCards();
+      } catch {}
+    })();
 
     openBtn.addEventListener('click', () => toggleDrawer(true));
     closeBtn.addEventListener('click', () => toggleDrawer(false));

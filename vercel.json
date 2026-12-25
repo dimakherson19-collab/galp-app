@@ -2,12 +2,12 @@
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" },
     { "source": "/CMegaRuntime2B/(.*)", "destination": "/CMegaRuntime2B/$1" },
+    { "source": "/galp_gleam/(.*)", "destination": "/galp_gleam/$1" },
     { "source": "/sw.js", "destination": "/client/sw.js" },
     { "source": "/manifest.json", "destination": "/client/manifest.json" },
     { "source": "/icon.png", "destination": "/client/icon.png" },
     { "source": "/pwa-192x192.png", "destination": "/client/pwa-192x192.png" },
     { "source": "/pwa-512x512.png", "destination": "/client/pwa-512x512.png" },
-    { "source": "/pwa-maskable-512x512.png", "destination": "/client/pwa-maskable-512x512.png" },
     { "source": "/apple-touch-icon.png", "destination": "/client/apple-touch-icon.png" },
     { "source": "/", "destination": "/client/index.html" }
   ],
@@ -22,6 +22,12 @@
       "source": "/(.*)\\.wasm",
       "headers": [
         { "key": "Content-Type", "value": "application/wasm" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.gleam",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
     }
   ]

@@ -3,8 +3,8 @@
  * Забезпечує повну офлайн-роботу архіву, ядра CMegaRuntime2B та WASM.
  */
 
-const CACHE_VERSION = 'galp-offline-v2b-1';
-const RUNTIME_CACHE = 'galp-runtime-v2b-1';
+const CACHE_VERSION = 'galp-offline-v2b-2';
+const RUNTIME_CACHE = 'galp-runtime-v2b-2';
 
 const PRECACHE_URLS = [
   '/',
@@ -19,6 +19,7 @@ const PRECACHE_URLS = [
   '/CMegaRuntime2B/perf/scheduler.mjs',
   '/CMegaRuntime2B/network/client.mjs',
   '/CMegaRuntime2B/wasm/cmega_kernel.wasm',
+  '/galp_gleam/galp_router.mjs',
 ];
 
 self.addEventListener('install', (event) => {
@@ -108,6 +109,7 @@ self.addEventListener('fetch', (event) => {
   // Статика, CMegaRuntime2B (.mjs / .wasm), іконки, стилі: Cache-First + фонове оновлення
   const isCacheableStatic =
     url.pathname.startsWith('/CMegaRuntime2B/') ||
+    url.pathname.startsWith('/galp_gleam/') ||
     url.pathname.startsWith('/assets/') ||
     /\.(mjs|js|css|wasm|png|svg|ico|json|woff2?)$/i.test(url.pathname);
 
@@ -118,7 +120,10 @@ self.addEventListener('fetch', (event) => {
           .then((res) => {
             if (res && res.ok) {
               const copy = res.clone();
-              const bucket = url.pathname.startsWith('/CMegaRuntime2B/') ? CACHE_VERSION : RUNTIME_CACHE;
+              const bucket =
+                url.pathname.startsWith('/CMegaRuntime2B/') || url.pathname.startsWith('/galp_gleam/')
+                  ? CACHE_VERSION
+                  : RUNTIME_CACHE;
               caches.open(bucket).then((cache) => cache.put(req, copy)).catch(() => {});
             }
             return res;
